@@ -3,7 +3,7 @@ title TSTC Professional PDF Suite - Build EXE
 color 0A
 echo.
 echo  ================================================
-echo   TSTC Professional PDF Suite v4.0
+echo   TSTC Professional PDF Suite v5.0
 echo   Building standalone EXE with Titus logo icon
 echo  ================================================
 echo.
@@ -23,7 +23,11 @@ echo [1/4] Checking assets & dependencies...
 set "ICON_ARG="
 set "DATA_ARG="
 
-if exist "titus.ico" (
+if exist "app_icon.ico" (
+    echo          Found: app_icon.ico
+    set "ICON_ARG=--icon=app_icon.ico"
+    set "DATA_ARG=--add-data app_icon.ico;."
+) else if exist "titus.ico" (
     echo          Found: titus.ico
     set "ICON_ARG=--icon=titus.ico"
     set "DATA_ARG=--add-data titus.ico;."

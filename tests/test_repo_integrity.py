@@ -1,0 +1,53 @@
+"""Repository structure, Python AST, and skill integrity checks."""
+
+import ast
+import os
+import unittest
+
+REPO_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+
+
+class TestRepositoryIntegrity(unittest.TestCase):
+    def test_all_python_sources_parse_cleanly(self):
+        checked = 0
+        skip_dirs = {".git", "skills", "__pycache__", ".venv", "venv", ".pytest_cache"}
+        for root, dirs, files in os.walk(REPO_ROOT):
+            dirs[:] = [d for d in dirs if d not in skip_dirs]
+            for fname in files:
+                if fname.endswith(".py"):
+                    fpath = os.path.join(root, fname)
+                    with open(fpath, "r", encoding="utf-8-sig") as fh:
+                        source = fh.read()
+                    ast.parse(source, filename=fpath)
+                    checked += 1
+        self.assertGreater(checked, 10)
+
+    def test_all_skill_directories_have_non_empty_skill_md(self):
+        skills_dir = os.path.join(REPO_ROOT, "skills")
+        self.assertTrue(os.path.isdir(skills_dir))
+        skill_dirs = [
+            d for d in os.listdir(skills_dir) if os.path.isdir(os.path.join(skills_dir, d))
+        ]
+        self.assertGreater(len(skill_dirs), 400)
+
+        for d in skill_dirs:
+            skill_md = os.path.join(skills_dir, d, "SKILL.md")
+            self.assertTrue(os.path.isfile(skill_md), f"Missing SKILL.md in {d}")
+            self.assertGreater(os.path.getsize(skill_md), 0, f"Empty SKILL.md in {d}")
+
+    def test_core_repo_docs_and_pdf_spec_assets(self):
+        for required in ["README.md", "AGENTS.md", "CLAUDE.md", "RULES.md", ".gitignore", "requirements.txt"]:
+            self.assertTrue(
+                os.path.isfile(os.path.join(REPO_ROOT, required)),
+                f"Missing required repo file: {required}",
+            )
+        pdf_suite_dir = os.path.join(REPO_ROOT, "apps", "pdf_suite")
+        self.assertTrue(os.path.isfile(os.path.join(pdf_suite_dir, "app_icon.ico")))
+        with open(os.path.join(pdf_suite_dir, "App.spec"), "r", encoding="utf-8") as fh:
+            spec_text = fh.read()
+        self.assertNotIn("titus.ico", spec_text)
+        self.assertIn("app_icon.ico", spec_text)
+
+
+if __name__ == "__main__":
+    unittest.main()

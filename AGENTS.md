@@ -23,7 +23,7 @@ A personal agent workspace and skills hub, plus three Windows-oriented desktop a
 | Agent framework | `agent_core/` | `harness/agent_daemon.py` | stdlib only; providers in `providers/`, exe packaging in `packaging/` |
 | Skills | `skills/<name>/SKILL.md` | n/a | Single source of truth for skills. Do not create skill trees elsewhere |
 | SkillForge | `TitusSkillForge/` | see its README | Has its own `requirements.txt` |
-| Tests | `tests/` | `pytest` | Currently covers OmniSort `sorter_app.core` only |
+| Tests | `tests/` | `pytest` | Covers OmniSort core, `agent_core`, and repository integrity |
 
 ## Commands (run from the repo root)
 
@@ -50,8 +50,7 @@ App runtime deps are per app: `pip install -r apps/<app>/requirements.txt`. The 
 
 ## Known issues (pre-existing)
 - `Launch_Titus_Statistical_Analytical_Package.bat` at the repo root runs `server.py`, which does not exist.
-- `apps/pdf_suite/App.spec` references `titus.ico`, which is not in the repo.
-- Only OmniSort core has tests; PDF Suite, Book Wishlist and `agent_core` are untested.
+- PDF Suite (`apps/pdf_suite/`) and Book Wishlist (`apps/book_wishlist/`) GUI flows lack automated tests.
 
 ## Related docs
 - `RULES.md`: binding standing rules (see top of this file)

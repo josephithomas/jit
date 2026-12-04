@@ -1,7 +1,7 @@
 # -*- mode: python ; coding: utf-8 -*-
 from PyInstaller.utils.hooks import collect_all
 
-datas = [('titus.ico', '.'), ('logo.png', '.')]
+datas = [('app_icon.ico', '.'), ('logo.png', '.')]
 binaries = []
 hiddenimports = ['customtkinter', 'pypdf', 'fitz', 'pymupdf', 'PIL', 'requests']
 tmp_ret = collect_all('customtkinter')
@@ -44,5 +44,5 @@ exe = EXE(
     target_arch=None,
     codesign_identity=None,
     entitlements_file=None,
-    icon=['titus.ico'],
+    icon=['app_icon.ico'],
 )
