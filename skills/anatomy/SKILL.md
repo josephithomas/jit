@@ -1,0 +1,38 @@
+---
+name: anatomy
+description: "Agent skill for interactive isometric illustrations of machines and technical concepts, with SVG components, optional WebGL effects, and 3D motion."
+license: MIT
+metadata:
+  category: "Diagram and Visual Skills"
+  stars: "26.4k"
+  upstream: "https://github.com/wheresryan22/anatomy"
+  compliance: "SSW Clean Architecture, Karpathy Simplicity, St. Thomas Enterprise Data Security"
+---
+
+# anatomy
+
+Agent skill for interactive isometric illustrations of machines and technical concepts, with SVG components, optional WebGL effects, and 3D motion.
+
+## Overview & Scope
+- **Category**: Diagram and Visual Skills
+- **Upstream Source**: https://github.com/wheresryan22/anatomy
+- **Ecosystem Rating**: ⭐ 26.4k
+
+## Operational Directives & Core Workflow
+1. **Domain Execution**:
+   - Implement tasks according to the patterns and domain specifications of `anatomy`.
+   - Enforce Clean Architecture: isolate core domain logic from presentation and external infrastructure.
+   - Pass the "Bus Test": generate clear, self-documenting, and maintainable artifacts that any developer can understand and extend.
+
+2. **Security & Data Confidentiality (St. Thomas Standards)**:
+   - Never output, log, or commit private keys, secrets, credentials, or protected institutional/enterprise datasets.
+   - Execute strictly within sanctioned local boundaries and authorized development sandboxes.
+
+3. **Engineering Rigor & Verification (Karpathy & Superpowers)**:
+   - Plan and verify before committing modifications (`planning-with-files`).
+   - Make tight, surgical changes; avoid unrequested refactoring or cosmetic churn.
+   - Validate outcomes against observable evidence (compiler output, test suites, or execution telemetry).
+
+## Upstream Documentation & Reference
+Refer to the upstream repository for supplementary tools, schemas, and templates:
+https://github.com/wheresryan22/anatomy
