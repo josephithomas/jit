@@ -49,7 +49,6 @@ App runtime deps are per app: `pip install -r apps/<app>/requirements.txt`. The 
 - Hardcode API keys. Provider keys are read from environment variables (see `agent_core/README.md`).
 
 ## Known issues (pre-existing)
-- `Launch_Titus_Statistical_Analytical_Package.bat` at the repo root runs `server.py`, which does not exist.
 - PDF Suite (`apps/pdf_suite/`) and Book Wishlist (`apps/book_wishlist/`) GUI flows lack automated tests.
 
 ## Related docs

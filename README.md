@@ -60,7 +60,7 @@ Highest-leverage external harnesses. **Do not vendor the full trees** — use th
 
 | Power | What you get | How |
 |-------|--------------|-----|
-| **ECC** | Agent harness, skills, memory, security, research-first patterns (~310k★) | Claude Code plugin: `/plugin marketplace add https://github.com/affaan-m/ECC` then `/plugin install ecc` |
+| **ECC** | Agent harness, skills, memory, security, research-first patterns (~310k★) | Claude Code plugin: `/plugin marketplace add https://github.com/josephithomas/ecc` (fork of affaan-m/ECC) then `/plugin install ecc@ecc` |
 | **claude-swarm (affaan-m)** | Task decomposition + parallel agents + quality gate | `git clone https://github.com/affaan-m/claude-swarm && pip install -e .` |
 | **claude-swarm (PyPI)** | Session coordination, file claims, message bus | `pip install claude-swarm` |
 | **JARVIS** | OSINT / autonomous scraping pipeline | Clone only when the OSINT use-case appears |
@@ -140,7 +140,7 @@ jit/
 ├── docs/              Guides (Affaan powers, awesome-agents list)
 ├── hoppscotch/        API test collection + environments (run in CI)
 ├── skills/            Skills centre: skills/<name>/SKILL.md
-├── tests/             pytest suite (currently covers OmniSort core)
+├── tests/             pytest suite (OmniSort core, agent_core, repo integrity)
 ├── TitusSkillForge/   Skill creator tooling
 ├── AGENTS.md          Instructions for AI coding agents (CLAUDE.md points here)
 ├── RULES.md           Standing operating principles
