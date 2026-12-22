@@ -1,0 +1,67 @@
+# Titus Library Chatbot — configuration
+# Copy to config.yaml and edit as needed.
+
+site:
+  base_url: "https://tituslibrary.weebly.com"
+  sitemap_url: "https://tituslibrary.weebly.com/sitemap.xml"
+  # Optional: restrict crawl to these path prefixes (empty = all)
+  allow_prefixes: []
+  # Skip these path fragments
+  deny_fragments:
+    - "/search"
+    - "javascript:"
+    - "mailto:"
+
+crawler:
+  user_agent: "TitusLibraryBot/1.0 (+https://github.com/josephithomas/jit)"
+  timeout_seconds: 25
+  max_pages: 120
+  respect_robots: false          # Weebly is fine; set true if needed
+  sleep_between_requests: 0.4    # polite delay
+
+indexer:
+  chunk_size: 700                # characters
+  chunk_overlap: 120
+  embedding_model: "sentence-transformers/all-MiniLM-L6-v2"
+  collection_name: "titus_library"
+  persist_directory: "data/chroma"
+  hash_cache_path: "data/page_hashes.json"
+
+llm:
+  # FreeLLMAPI (OpenAI-compatible) is the recommended primary gateway
+  # See: https://github.com/tashfeenahmed/freellmapi
+  base_url: "https://api.freellmapi.com/v1"   # or your FreeLLMAPI / OpenRouter / Groq URL
+  api_key_env: "FREELLMAPI_KEY"              # env var name that holds the key (can be empty for some free endpoints)
+  model: "gpt-4o-mini"                       # change to whatever free model you prefer
+  temperature: 0.3
+  max_tokens: 1024
+  # Fallback chain (tried in order if primary fails)
+  fallbacks:
+    - base_url: "https://api.groq.com/openai/v1"
+      api_key_env: "GROQ_API_KEY"
+      model: "llama-3.3-70b-versatile"
+    - base_url: "http://localhost:11434/v1"   # local Ollama
+      api_key_env: ""
+      model: "llama3.2"
+
+rag:
+  top_k: 5
+  min_score: 0.25                # cosine similarity threshold (Chroma uses distance; converted)
+
+api:
+  host: "0.0.0.0"
+  port: 8000
+  cors_origins:
+    - "*"                        # tighten in production
+  rate_limit_per_minute: 30
+
+scheduler:
+  enabled: true
+  cron: "0 */6 * * *"            # every 6 hours
+  run_on_startup: false
+
+widget:
+  api_base_url: "http://localhost:8000"   # change to your public URL when deploying
+  title: "Titus Library Assistant"
+  placeholder: "Ask about library rules, staff, OPAC, syllabi, question papers..."
+  primary_color: "#1a365d"

@@ -1,0 +1,12 @@
+config.yaml
+data/
+*.pyc
+__pycache__/
+.venv/
+venv/
+.env
+*.log
+.DS_Store
+.chroma/
+.idea/
+.vscode/
