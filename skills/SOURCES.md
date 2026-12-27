@@ -85,3 +85,7 @@ Caveat emptor (Grok is responsible)
 - Prefer converting / adapting external skills into Grok-compatible `SKILL.md` format when installing.
 - Always act according to the guiding principles listed above.
 - Last updated: 2026-12-21
+
+## 2027 AI Engineer Roadmap (Added 2026-12-27)
+- **2027-ai-engineer-roadmap** — Master skill coordinating the 12 production AI Engineer pillars for 2027. Installed at `skills/2027-ai-engineer-roadmap/`.
+- Individual pillars: python-automation-skill · git-github-skill · sql-databases-skill · scikit-learn-ml-skill · pytorch-nn-skill · llms-api-skill · prompt-context-engineering-skill · embeddings-vector-skill · rag-knowledge-skill · ai-agents-tools-mcp-skill · ai-eval-monitoring-skill · docker-aws-deployment-skill

@@ -76,3 +76,7 @@ All resources below are treated as active standing capabilities for this workspa
 ## Operating Rule
 These are now default available capabilities installed in `skills/`.  
 When a task matches a skill, pattern, API, or tool from any of the above, it will be applied automatically following Karpathy simplicity and surgical execution standards.
+
+## 2027 AI Engineer Roadmap (Activated 2026-12-27)
+- **2027-ai-engineer-roadmap** master + 12 pillars fully activated under `skills/`.
+- python-automation-skill, git-github-skill, sql-databases-skill, scikit-learn-ml-skill, pytorch-nn-skill, llms-api-skill, prompt-context-engineering-skill, embeddings-vector-skill, rag-knowledge-skill, ai-agents-tools-mcp-skill, ai-eval-monitoring-skill, docker-aws-deployment-skill
