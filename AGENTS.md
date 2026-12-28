@@ -11,9 +11,17 @@ Guidance for AI coding agents working in this repository (Claude Code, Codex, Cu
 - **Token economy.** Use the facts in this file instead of re-discovering them. Read surgical line ranges of large files (`App.py`, `studio_*.py`), not whole files. Skip unused tools. Be concise.
 
 ## Skill usage
-- Load only the 2–4 task-relevant skills from `skills/<name>/SKILL.md`; never bulk-load the whole library.
+- Load only the 2–4 task-relevant skills from `skills/<name>/SKILL.md`; never bulk-load all 516 skills.
+- `.agents/skills.json` registers the curated 29-skill vibe-coding subset directly from `skills/` for Antigravity auto-discovery (manifest only; no parallel skill tree).
 - If a skill conflicts with `RULES.md`, this file, or observed repo state, `RULES.md` and reality win.
-- Apply skill workflows proportionally (per `RULES.md` canons) and keep `skills/` as the single source of truth.
+
+| Task | Start with |
+|------|------------|
+| Plan, test, debug, ship | `concise-planning`, `test-driven-development`, `systematic-debugging`, `lint-and-validate`, `git-pushing` |
+| Security review (standing) | `vibe-security-skill` (plus `firebase-security-rules-auditor` for Firebase rules) |
+| Python / FastAPI / API / DB | `python-pro`, `python-patterns`, `fastapi-pro`, `python-testing-patterns`, `api-design-principles`, `backend-architect`, `database-design` |
+| Firebase web/app backend | `firebase-basics`, `firebase-auth-basics`, `firebase-firestore`, `firestore-rules-creation`, `firebase-hosting-basics`, `firebase-app-hosting-basics`, `firebase-ai-logic-basics`, `firebase-ssr` |
+| AI agents (`adk.dev` / ADK) | `google-agents-cli-adk-code`, `google-agents-cli-scaffold`, `google-agents-cli-eval`, `google-agents-cli-deploy`, `google-agents-cli-observability`, `google-agents-cli-publish`, `google-agents-cli-workflow` |
 
 ## What this repo is
 A personal agent workspace and skills hub, plus three Windows-oriented desktop apps. It is **not** a single application. Identify which part you are touching before editing.
