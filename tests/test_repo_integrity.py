@@ -56,6 +56,22 @@ class TestRepositoryIntegrity(unittest.TestCase):
         self.assertNotIn("titus.ico", spec_text)
         self.assertIn("app_icon.ico", spec_text)
 
+    def test_antigravity_skills_manifest_valid(self):
+        import json
+
+        manifest_path = os.path.join(REPO_ROOT, ".agents", "skills.json")
+        self.assertTrue(os.path.isfile(manifest_path), "Missing .agents/skills.json")
+        with open(manifest_path, "r", encoding="utf-8") as fh:
+            manifest = json.load(fh)
+        entries = manifest.get("entries", [])
+        self.assertGreaterEqual(len(entries), 1)
+        for entry in entries:
+            base = os.path.join(REPO_ROOT, entry["path"])
+            self.assertTrue(os.path.isdir(base), f"Missing skills path: {entry['path']}")
+            for skill_name in entry.get("include_only", []):
+                skill_md = os.path.join(base, skill_name, "SKILL.md")
+                self.assertTrue(os.path.isfile(skill_md), f"Manifest references missing skill: {skill_name}")
+
 
 if __name__ == "__main__":
     unittest.main()
