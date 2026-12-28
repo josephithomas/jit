@@ -33,7 +33,6 @@ class FreeAIProviderRouter:
         freellmapi_url = os.environ.get(
             "FREELLMAPI_URL", "http://localhost:3001/v1/chat/completions"
         )
-        freellmapi_key = os.environ.get("FREELLMAPI_API_KEY", "")
 
         self.providers = [
             {
@@ -100,7 +99,7 @@ class FreeAIProviderRouter:
         for provider in candidates:
             provider_name = provider["name"]
             key_name = provider["env_key"]
-            api_key = os.environ.get(key_name) if key_name else ""
+            api_key = os.environ.get(key_name, "") if key_name else ""
             optional_key = provider.get("optional_key", False)
 
             # Skip if key is required but missing

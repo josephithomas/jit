@@ -21,7 +21,7 @@
                                          }
                                      ],
                          "preRequestScript":  "",
-                         "testScript":  "pw.test(\"Status is 200\", () =\u003e {\n  pw.expect(pw.response.status).toBe(200);\n});\npw.test(\"Repo is a fork of affaan-m/ECC\", () =\u003e {\n  pw.expect(pw.response.body.parent.full_name).toBe(\"affaan-m/ECC\");\n});",
+                         "testScript":  "pw.test(\"Status is 200\", () =\u003e {\n  pw.expect(pw.response.status).toBe(200);\n});\npw.test(\"Repo is a fork of affaan-m/ECC\", () =\u003e {\n  const parentName = pw.response.body \u0026\u0026 pw.response.body.parent ? pw.response.body.parent.full_name : undefined;\n  pw.expect(parentName).toBe(\"affaan-m/ECC\");\n});",
                          "auth":  {
                                       "authType":  "none",
                                       "authActive":  true

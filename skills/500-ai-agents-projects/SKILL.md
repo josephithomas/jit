@@ -1,5 +1,5 @@
 ---
-ame: 500-ai-agents-projects
+name: 500-ai-agents-projects
 description: Curated collection of 500+ AI agent projects and use cases across industries with working implementations. Use when looking for real agent examples, industry patterns, or ready-to-adapt agent code (LangGraph, CrewAI, LangChain, AutoGen, etc.).
 ---
 
