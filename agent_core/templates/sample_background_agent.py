@@ -6,7 +6,6 @@ using agent_core/packaging/build_agent_exe.py.
 
 import os
 import sys
-import time
 
 # Ensure project root is in sys.path
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "../..")))

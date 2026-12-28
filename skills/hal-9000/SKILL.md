@@ -1,3 +1,13 @@
+---
+name: hal-9000
+description: >-
+  Opinionated daily-use agentic skills from vinta/hal-9000 (atomic commits, PR
+  workflows, pros/cons comparison, anti-over-engineering, best-practices lookup,
+  blindspot discovery, plain English rewriting, settings audits, and AGENTS.md/memory/skill
+  refactoring).
+source: https://github.com/vinta/hal-9000
+---
+
 # vinta/hal-9000 Skills Collection
 
 Opinionated agentic skills from Vinta Chen's HAL-9000 project, sharpened by daily use for Claude Code, Codex, and other coding agents.

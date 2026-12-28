@@ -34,6 +34,14 @@ class TestRepositoryIntegrity(unittest.TestCase):
             skill_md = os.path.join(skills_dir, d, "SKILL.md")
             self.assertTrue(os.path.isfile(skill_md), f"Missing SKILL.md in {d}")
             self.assertGreater(os.path.getsize(skill_md), 0, f"Empty SKILL.md in {d}")
+            with open(skill_md, "r", encoding="utf-8") as fh:
+                content = fh.read(4096)
+            self.assertTrue(content.startswith("---"), f"Missing frontmatter in {d}/SKILL.md")
+            parts = content.split("---", 2)
+            self.assertGreaterEqual(len(parts), 3, f"Unclosed frontmatter in {d}/SKILL.md")
+            frontmatter = parts[1]
+            self.assertIn("\nname:", "\n" + frontmatter.lstrip("\r\n"), f"Missing name: in {d}/SKILL.md")
+            self.assertIn("\ndescription:", "\n" + frontmatter.lstrip("\r\n"), f"Missing description: in {d}/SKILL.md")
 
     def test_core_repo_docs_and_pdf_spec_assets(self):
         for required in ["README.md", "AGENTS.md", "CLAUDE.md", "RULES.md", ".gitignore", "requirements.txt"]:

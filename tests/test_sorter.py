@@ -5,8 +5,7 @@ import tempfile
 import unittest
 
 from sorter_app.core.classifier import (
-    get_file_category, get_size_bracket, get_date_brackets, 
-    get_alphabetical_bucket, format_file_size
+    get_file_category, get_size_bracket, get_alphabetical_bucket
 )
 from sorter_app.core.rule_engine import RuleEngine, Rule, Condition, RuleAction
 from sorter_app.core.undo_manager import UndoManager
