@@ -751,7 +751,7 @@ class BookWishlistProApp:
                         data = json.loads(response.read().decode())
                         if data["status"] == "success":
                             loc = f"{data['city']}, {data['regionName']}"
-                except:
+                except (OSError, ValueError, KeyError):
                     loc = ""
             
             if self.search_title_only_var.get() or not author:

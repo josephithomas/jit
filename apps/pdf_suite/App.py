@@ -503,7 +503,7 @@ class PDFEngine:
         for page in doc:
             rects = page.search_for(search_query)
             for rect in rects:
-                annot = page.add_redact_annot(rect, fill=(0, 0, 0))
+                page.add_redact_annot(rect, fill=(0, 0, 0))
                 count += 1
             page.apply_redactions()
         doc.save(output_path)
@@ -637,7 +637,7 @@ class PDFEngine:
                 word = ocr_data["text"][i].strip()
                 if not word:
                     continue
-                x, y, w, h = (ocr_data["left"][i], ocr_data["top"][i],
+                x, y, _, h = (ocr_data["left"][i], ocr_data["top"][i],
                               ocr_data["width"][i], ocr_data["height"][i])
                 pdf_x = x * scale_x
                 pdf_y = (y + h) * scale_y
@@ -722,7 +722,7 @@ class PDFEngine:
         for page in doc:
             rects = page.search_for(find_query)
             for rect in rects:
-                annot = page.add_redact_annot(rect, text=replace_query)
+                page.add_redact_annot(rect, text=replace_query)
                 match_count += 1
             if rects:
                 page.apply_redactions()
