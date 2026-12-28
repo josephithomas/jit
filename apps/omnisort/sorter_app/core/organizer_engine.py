@@ -92,7 +92,6 @@ class OrganizerEngine:
 
             # Determine base destination directory
             base_dir = destination_root if destination_root else os.path.dirname(src)
-            subfolder = ""
             matched_name = preset_mode
             cur_action = action
 
