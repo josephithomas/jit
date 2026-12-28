@@ -92,3 +92,8 @@ Installed under `skills/` from `sickn33/agentic-awesome-skills` (`v23.6.0`, comm
 Installed under `skills/` from `firebase/agent-skills` (Apache-2.0, commit `0cda37b501bfe644b95e821bbf872de4f6efe820`):
 - `extension-to-functions-codebase`, `firebase-ai-logic-basics`, `firebase-analytics`, `firebase-app-hosting-basics`, `firebase-auth-basics`, `firebase-basics`, `firebase-crashlytics`, `firebase-data-connect-basics`, `firebase-firestore`, `firebase-hosting-basics`, `firebase-remote-config-basics`, `firebase-security-rules-auditor`, `firebase-ssr`, `firestore-rules-creation`, `xcode-project-setup`
 - Use only the 2–4 relevant skills per task (per `AGENTS.md` / `RULES.md`). CLI command: `npx skills add firebase/agent-skills --agent antigravity`
+
+## Google ADK / `agents-cli` (Activated 2026-12-28)
+Docs: https://adk.dev/ — Installed under `skills/` from `google/agents-cli` (Apache-2.0, commit `e03bee121cbfe5761964b3ddbdc1ac252f45b756`):
+- `google-agents-cli-adk-code`, `google-agents-cli-scaffold`, `google-agents-cli-eval`, `google-agents-cli-deploy`, `google-agents-cli-observability`, `google-agents-cli-publish`, `google-agents-cli-workflow` (hub: `skills/agents-cli/`)
+- Model-agnostic multi-language agent framework (Python, TypeScript, Go, Java, Kotlin; Gemini, Claude, GPT, LiteLLM, Ollama, MCP, A2A). Use only the 2–4 relevant skills per task (per `AGENTS.md` / `RULES.md`). CLI command: `npx skills add google/agents-cli --agent antigravity`
