@@ -89,3 +89,7 @@ Caveat emptor (Grok is responsible)
 ## 2027 AI Engineer Roadmap (Added 2026-12-27)
 - **2027-ai-engineer-roadmap** — Master skill coordinating the 12 production AI Engineer pillars for 2027. Installed at `skills/2027-ai-engineer-roadmap/`.
 - Individual pillars: python-automation-skill · git-github-skill · sql-databases-skill · scikit-learn-ml-skill · pytorch-nn-skill · llms-api-skill · prompt-context-engineering-skill · embeddings-vector-skill · rag-knowledge-skill · ai-agents-tools-mcp-skill · ai-eval-monitoring-skill · docker-aws-deployment-skill
+
+## Firebase Agent Skills (Added 2026-12-28)
+- **firebase/agent-skills** (Apache-2.0, commit `0cda37b501bfe644b95e821bbf872de4f6efe820`) — Official Firebase agent skills (15 skills) installed under `skills/`: `extension-to-functions-codebase`, `firebase-ai-logic-basics`, `firebase-analytics`, `firebase-app-hosting-basics`, `firebase-auth-basics`, `firebase-basics`, `firebase-crashlytics`, `firebase-data-connect-basics`, `firebase-firestore`, `firebase-hosting-basics`, `firebase-remote-config-basics`, `firebase-security-rules-auditor`, `firebase-ssr`, `firestore-rules-creation`, `xcode-project-setup`.
+- CLI install command (Antigravity): `npx skills add firebase/agent-skills --agent antigravity`
