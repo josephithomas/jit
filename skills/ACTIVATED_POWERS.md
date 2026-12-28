@@ -87,3 +87,8 @@ Installed under `skills/` from `sickn33/agentic-awesome-skills` (`v23.6.0`, comm
 - **Python:** `python-pro`, `python-patterns`, `fastapi-pro`, `python-testing-patterns`
 - **Backend & API:** `api-design-principles`, `backend-architect`, `database-design`
 - Install command (Antigravity): `npx skills add sickn33/agentic-awesome-skills --agent antigravity --skill <skill-name>`
+
+## Firebase Agent Skills (Activated 2026-12-28)
+Installed under `skills/` from `firebase/agent-skills` (Apache-2.0, commit `0cda37b501bfe644b95e821bbf872de4f6efe820`):
+- `extension-to-functions-codebase`, `firebase-ai-logic-basics`, `firebase-analytics`, `firebase-app-hosting-basics`, `firebase-auth-basics`, `firebase-basics`, `firebase-crashlytics`, `firebase-data-connect-basics`, `firebase-firestore`, `firebase-hosting-basics`, `firebase-remote-config-basics`, `firebase-security-rules-auditor`, `firebase-ssr`, `firestore-rules-creation`, `xcode-project-setup`
+- Use only the 2–4 relevant skills per task (per `AGENTS.md` / `RULES.md`). CLI command: `npx skills add firebase/agent-skills --agent antigravity`
