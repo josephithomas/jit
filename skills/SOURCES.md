@@ -93,3 +93,7 @@ Caveat emptor (Grok is responsible)
 ## Firebase Agent Skills (Added 2026-12-28)
 - **firebase/agent-skills** (Apache-2.0, commit `0cda37b501bfe644b95e821bbf872de4f6efe820`) — Official Firebase agent skills (15 skills) installed under `skills/`: `extension-to-functions-codebase`, `firebase-ai-logic-basics`, `firebase-analytics`, `firebase-app-hosting-basics`, `firebase-auth-basics`, `firebase-basics`, `firebase-crashlytics`, `firebase-data-connect-basics`, `firebase-firestore`, `firebase-hosting-basics`, `firebase-remote-config-basics`, `firebase-security-rules-auditor`, `firebase-ssr`, `firestore-rules-creation`, `xcode-project-setup`.
 - CLI install command (Antigravity): `npx skills add firebase/agent-skills --agent antigravity`
+
+## Google ADK / `agents-cli` (Added 2026-12-28)
+- **adk.dev** & **google/agents-cli** (Apache-2.0, commit `e03bee121cbfe5761964b3ddbdc1ac252f45b756`) — Official Agent Development Kit docs ([adk.dev](https://adk.dev/)) and 7 lifecycle skills installed under `skills/`: `google-agents-cli-adk-code`, `google-agents-cli-scaffold`, `google-agents-cli-eval`, `google-agents-cli-deploy`, `google-agents-cli-observability`, `google-agents-cli-publish`, `google-agents-cli-workflow`.
+- Hub entry: `skills/agents-cli/`. CLI install command (Antigravity): `npx skills add google/agents-cli --agent antigravity`
