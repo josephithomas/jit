@@ -10,6 +10,11 @@ Guidance for AI coding agents working in this repository (Claude Code, Codex, Cu
 - **Loop guard.** Never repeat an identical failing command. Diagnose the root cause and pivot within two attempts.
 - **Token economy.** Use the facts in this file instead of re-discovering them. Read surgical line ranges of large files (`App.py`, `studio_*.py`), not whole files. Skip unused tools. Be concise.
 
+## Skill usage
+- Load only the 2–4 task-relevant skills from `skills/<name>/SKILL.md`; never bulk-load the whole library.
+- If a skill conflicts with `RULES.md`, this file, or observed repo state, `RULES.md` and reality win.
+- Apply skill workflows proportionally (per `RULES.md` canons) and keep `skills/` as the single source of truth.
+
 ## What this repo is
 A personal agent workspace and skills hub, plus three Windows-oriented desktop apps. It is **not** a single application. Identify which part you are touching before editing.
 
