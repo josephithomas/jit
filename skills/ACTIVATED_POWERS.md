@@ -80,3 +80,10 @@ When a task matches a skill, pattern, API, or tool from any of the above, it wil
 ## 2027 AI Engineer Roadmap (Activated 2026-12-27)
 - **2027-ai-engineer-roadmap** master + 12 pillars fully activated under `skills/`.
 - python-automation-skill, git-github-skill, sql-databases-skill, scikit-learn-ml-skill, pytorch-nn-skill, llms-api-skill, prompt-context-engineering-skill, embeddings-vector-skill, rag-knowledge-skill, ai-agents-tools-mcp-skill, ai-eval-monitoring-skill, docker-aws-deployment-skill
+
+## Agentic Awesome Skills — Coding Packs (Activated 2026-12-28)
+Installed under `skills/` from `sickn33/agentic-awesome-skills` (`v23.6.0`, commit `ea59dc0e35a4330bef9577d1414a90a2c366abec`):
+- **Essentials:** `concise-planning`, `test-driven-development`, `lint-and-validate`, `systematic-debugging`, `git-pushing`
+- **Python:** `python-pro`, `python-patterns`, `fastapi-pro`, `python-testing-patterns`
+- **Backend & API:** `api-design-principles`, `backend-architect`, `database-design`
+- Install command (Antigravity): `npx skills add sickn33/agentic-awesome-skills --agent antigravity --skill <skill-name>`

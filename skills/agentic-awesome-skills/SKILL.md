@@ -46,6 +46,16 @@ Official site: https://aaskills.tech/
    ```
 3. Point the agent at specific skill folders or use AAS Core tooling for stack composition.
 
+**Install individual skills for Antigravity (via `skills` CLI):**
+```bash
+npx skills add sickn33/agentic-awesome-skills --agent antigravity --skill <skill-name>
+```
+
+**Installed coding skills in `jit/skills/` (pinned from `v23.6.0` / `ea59dc0e35a4330bef9577d1414a90a2c366abec`):**
+- **Essentials:** `concise-planning`, `test-driven-development`, `lint-and-validate`, `systematic-debugging`, `git-pushing`
+- **Python:** `python-pro`, `python-patterns`, `fastapi-pro`, `python-testing-patterns`
+- **Backend & API:** `api-design-principles`, `backend-architect`, `database-design`
+
 **Install notes (upstream):** see the project’s getting-started and harness-specific docs (Codex / Claude Code).
 npm publishing is currently paused; use GitHub for the latest skills.
 
