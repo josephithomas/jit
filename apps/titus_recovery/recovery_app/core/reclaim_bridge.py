@@ -1,0 +1,362 @@
+"""Unified RecoveryEngine bridging Rust `sudo-py-dev/reclaim` CLI and Python Carver."""
+
+from __future__ import annotations
+
+import csv
+import json
+import os
+import shutil
+import subprocess
+import sys
+import threading
+import time
+from typing import Callable, List, Optional, Tuple
+
+from .models import (
+    DriveInfo,
+    FoundFile,
+    NtfsMetadata,
+    ScanMedia,
+    ScanStats,
+    ValidationStatus,
+)
+from .python_carver import (
+    read_sector_bytes,
+    recover_item,
+    scan_file_python,
+)
+
+
+def find_reclaim_binary() -> Optional[str]:
+    """Locate a compiled `titus-reclaim-engine` binary if present."""
+    env_bin = os.environ.get("TITUS_RECLAIM_BIN", "").strip()
+    if env_bin and os.path.isfile(env_bin) and os.access(env_bin, os.X_OK):
+        return env_bin
+
+    candidates: List[str] = []
+    meipass = getattr(sys, "_MEIPASS", None)
+    if meipass:
+        candidates.extend([
+            os.path.join(meipass, "titus-reclaim-engine.exe"),
+            os.path.join(meipass, "titus-reclaim-engine"),
+        ])
+
+    exe_dir = os.path.dirname(os.path.abspath(sys.executable))
+    candidates.extend([
+        os.path.join(exe_dir, "titus-reclaim-engine.exe"),
+        os.path.join(exe_dir, "titus-reclaim-engine"),
+    ])
+
+    app_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+    candidates.extend([
+        os.path.join(app_dir, "engine", "target", "release", "titus-reclaim-engine"),
+        os.path.join(app_dir, "engine", "target", "release", "titus-reclaim-engine.exe"),
+        os.path.join(app_dir, "engine", "target", "debug", "titus-reclaim-engine"),
+        os.path.join(app_dir, "engine", "target", "debug", "titus-reclaim-engine.exe"),
+    ])
+    for path in candidates:
+        if os.path.isfile(path) and (os.name == "nt" or os.access(path, os.X_OK)):
+            return path
+
+    on_path = shutil.which("titus-reclaim-engine")
+    return on_path
+
+
+def parse_reclaim_json_event(
+    line: str,
+    next_index: int,
+    source_path: Optional[str] = None,
+) -> Tuple[Optional[str], object]:
+    """Parse one JSON-line event emitted by `titus-reclaim-engine`."""
+    payload = json.loads(line)
+    kind = payload.get("event")
+
+    if kind == "progress":
+        return "progress", int(payload.get("bytes", 0))
+
+    if kind == "unused_space":
+        return "unused_space", (
+            int(payload.get("bytes", 0)),
+            str(payload.get("filesystem", "Unknown")),
+        )
+
+    if kind == "unreadable":
+        return "unreadable", (
+            int(payload.get("offset", 0)),
+            int(payload.get("bytes", 0)),
+        )
+
+    if kind == "found":
+        val_raw = str(payload.get("validation", "StructureChecked"))
+        try:
+            validation = ValidationStatus(val_raw)
+        except ValueError:
+            validation = ValidationStatus.STRUCTURE_CHECKED
+
+        ntfs_raw = payload.get("ntfs")
+        ntfs = None
+        if isinstance(ntfs_raw, dict):
+            ntfs = NtfsMetadata(
+                created=ntfs_raw.get("created"),
+                modified=ntfs_raw.get("modified"),
+                record_changed=ntfs_raw.get("record_changed"),
+                accessed=ntfs_raw.get("accessed"),
+                record_number=int(ntfs_raw.get("record_number", 0)),
+                sequence_number=int(ntfs_raw.get("sequence_number", 0)),
+            )
+
+        extents_raw = payload.get("extents")
+        extents = None
+        if isinstance(extents_raw, list):
+            extents = [(int(pair[0]), int(pair[1])) for pair in extents_raw if len(pair) == 2]
+
+        found = FoundFile(
+            index=next_index,
+            offset=int(payload.get("offset", 0)),
+            size=int(payload.get("size", 0)),
+            kind=str(payload.get("kind", "bin")),
+            validation=validation,
+            original_name=payload.get("original_name"),
+            ntfs=ntfs,
+            extents=extents,
+            source_path=source_path,
+        )
+        return "found", found
+
+    if kind == "done":
+        return "done", payload
+
+    return None, payload
+
+
+class RecoveryEngine:
+    """High-level recovery facade backed by `reclaim` Rust CLI or Python Carver fallback."""
+
+    def __init__(self, reclaim_bin: Optional[str] = None, auto_detect: bool = True):
+        if reclaim_bin is not None:
+            self.reclaim_bin: Optional[str] = reclaim_bin or None
+        elif auto_detect:
+            self.reclaim_bin = find_reclaim_binary()
+        else:
+            self.reclaim_bin = None
+
+    @property
+    def active_backend_name(self) -> str:
+        if self.reclaim_bin:
+            return "Reclaim Rust Engine (sudo-py-dev/reclaim)"
+        return "Built-in Carver (Python Fallback)"
+
+    def refresh_backend(self) -> str:
+        self.reclaim_bin = find_reclaim_binary()
+        return self.active_backend_name
+
+    def scan(
+        self,
+        source_path: str,
+        media: ScanMedia = ScanMedia.ALL,
+        unused_only: bool = False,
+        cancel_event: Optional[threading.Event] = None,
+        progress_cb: Optional[Callable[[int, int], None]] = None,
+        found_cb: Optional[Callable[[FoundFile], None]] = None,
+        status_cb: Optional[Callable[[str], None]] = None,
+    ) -> Tuple[List[FoundFile], ScanStats]:
+        """Run a read-only scan on `source_path` using Rust `reclaim` if available, else Python."""
+        if self.reclaim_bin:
+            try:
+                return self._scan_with_rust(
+                    source_path=source_path,
+                    media=media,
+                    unused_only=unused_only,
+                    cancel_event=cancel_event,
+                    progress_cb=progress_cb,
+                    found_cb=found_cb,
+                    status_cb=status_cb,
+                )
+            except Exception as exc:
+                if status_cb:
+                    status_cb(f"Rust engine fallback ({exc}); using built-in carver")
+
+        return scan_file_python(
+            source_path=source_path,
+            media=media,
+            cancel_event=cancel_event,
+            progress_cb=progress_cb,
+            found_cb=found_cb,
+        )
+
+    def _scan_with_rust(
+        self,
+        source_path: str,
+        media: ScanMedia,
+        unused_only: bool,
+        cancel_event: Optional[threading.Event],
+        progress_cb: Optional[Callable[[int, int], None]],
+        found_cb: Optional[Callable[[FoundFile], None]],
+        status_cb: Optional[Callable[[str], None]],
+    ) -> Tuple[List[FoundFile], ScanStats]:
+        assert self.reclaim_bin is not None
+        total_bytes = os.path.getsize(source_path) if os.path.isfile(source_path) else 0
+        cmd = [
+            self.reclaim_bin,
+            "scan",
+            "--source",
+            source_path,
+            "--media",
+            str(int(media)),
+        ]
+        if unused_only:
+            cmd.append("--unused-only")
+
+        start_time = time.monotonic()
+        stats = ScanStats(
+            total_bytes=total_bytes,
+            engine_name="Reclaim Rust Engine (sudo-py-dev/reclaim)",
+        )
+        items: List[FoundFile] = []
+
+        proc = subprocess.Popen(
+            cmd,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
+            text=True,
+            bufsize=1,
+        )
+
+        try:
+            assert proc.stdout is not None
+            for raw_line in proc.stdout:
+                if cancel_event and cancel_event.is_set():
+                    proc.terminate()
+                    stats.cancelled = True
+                    break
+                line = raw_line.strip()
+                if not line:
+                    continue
+                ev_type, data = parse_reclaim_json_event(
+                    line,
+                    next_index=len(items) + 1,
+                    source_path=source_path,
+                )
+                if ev_type == "progress":
+                    stats.bytes_scanned = int(data)
+                    if progress_cb:
+                        progress_cb(stats.bytes_scanned, stats.total_bytes)
+                elif ev_type == "unused_space":
+                    bytes_val, fs_name = data
+                    stats.unused_space_bytes = bytes_val
+                    stats.filesystem = fs_name
+                    if status_cb:
+                        status_cb(f"Detected {fs_name} filesystem ({bytes_val} unused bytes)")
+                elif ev_type == "unreadable":
+                    stats.unreadable_ranges += 1
+                elif ev_type == "found":
+                    assert isinstance(data, FoundFile)
+                    items.append(data)
+                    if found_cb:
+                        found_cb(data)
+                elif ev_type == "done":
+                    if isinstance(data, dict) and data.get("error"):
+                        raise RuntimeError(str(data["error"]))
+        finally:
+            try:
+                ret = proc.wait(timeout=5)
+                err_text = proc.stderr.read().strip() if proc.stderr else ""
+            finally:
+                if proc.stdout is not None:
+                    proc.stdout.close()
+                if proc.stderr is not None:
+                    proc.stderr.close()
+            if ret != 0 and not stats.cancelled and not items:
+                raise RuntimeError(err_text or f"reclaim engine exited with code {ret}")
+
+        stats.found_count = len(items)
+        stats.elapsed_seconds = time.monotonic() - start_time
+        return items, stats
+
+    def recover_items(
+        self,
+        source_path: str,
+        dest_dir: str,
+        items: List[FoundFile],
+        progress_cb: Optional[Callable[[int, int, str], None]] = None,
+    ) -> Tuple[List[str], List[Tuple[str, str]]]:
+        """Recover selected items safely into `dest_dir` without overwriting existing files."""
+        recovered_paths: List[str] = []
+        failures: List[Tuple[str, str]] = []
+        total = len(items)
+
+        for idx, item in enumerate(items, start=1):
+            try:
+                out_path = recover_item(source_path, dest_dir, item)
+                recovered_paths.append(out_path)
+                if progress_cb:
+                    progress_cb(idx, total, f"Recovered {os.path.basename(out_path)}")
+            except Exception as exc:
+                failures.append((item.display_name, str(exc)))
+                if progress_cb:
+                    progress_cb(idx, total, f"Failed {item.display_name}: {exc}")
+
+        return recovered_paths, failures
+
+    def inspect_bytes(self, source_path: str, offset: int, length: int = 512) -> bytes:
+        return read_sector_bytes(source_path, offset, length)
+
+
+def export_scan_report_json(
+    output_path: str,
+    source_path: str,
+    items: List[FoundFile],
+    stats: ScanStats,
+) -> str:
+    """Export scan findings and summary metrics to a JSON report."""
+    payload = {
+        "software": "Titus Recovery Software",
+        "engine": stats.engine_name,
+        "source": source_path,
+        "summary": {
+            "total_bytes": stats.total_bytes,
+            "bytes_scanned": stats.bytes_scanned,
+            "found_count": len(items),
+            "unreadable_ranges": stats.unreadable_ranges,
+            "filesystem": stats.filesystem,
+            "elapsed_seconds": round(stats.elapsed_seconds, 3),
+        },
+        "files": [
+            {
+                "index": f.index,
+                "name": f.display_name,
+                "kind": f.kind,
+                "category": f.category,
+                "offset": f.offset,
+                "offset_hex": f.offset_hex,
+                "size": f.size,
+                "validation": f.validation.value,
+                "validation_label": f.validation.label,
+                "original_name": f.original_name,
+                "recovered_path": f.recovered_path,
+            }
+            for f in items
+        ],
+    }
+    with open(output_path, "w", encoding="utf-8") as fh:
+        json.dump(payload, fh, indent=2)
+    return output_path
+
+
+def export_scan_report_csv(output_path: str, items: List[FoundFile]) -> str:
+    """Export scan findings to CSV."""
+    with open(output_path, "w", encoding="utf-8", newline="") as fh:
+        writer = csv.writer(fh)
+        writer.writerow(["Index", "Name", "Extension", "Category", "Offset", "SizeBytes", "Validation", "RecoveredPath"])
+        for f in items:
+            writer.writerow([
+                f.index,
+                f.display_name,
+                f.kind,
+                f.category,
+                f.offset_hex,
+                f.size,
+                f.validation.label,
+                f.recovered_path or "",
+            ])
+    return output_path

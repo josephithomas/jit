@@ -10,6 +10,7 @@ __pycache__/
 build/
 develop-eggs/
 dist/
+target/
 downloads/
 eggs/
 .eggs/

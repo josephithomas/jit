@@ -1,0 +1,243 @@
+"""Tests for Titus Recovery Software core logic, reclaim bridge, chatbot, and headless UI."""
+
+import json
+import os
+import tempfile
+import unittest
+
+from recovery_app.core.chatbot_service import RecoveryChatbotService, RecoveryContext
+from recovery_app.core.models import (
+    FoundFile,
+    ScanMedia,
+    ScanStats,
+    SearchQuery,
+    ValidationStatus,
+    category_index,
+    filter_and_sort_files,
+    format_bytes,
+    sanitize_recovery_name,
+)
+from recovery_app.core.python_carver import (
+    create_demo_disk_image,
+    format_hex_dump,
+    read_sector_bytes,
+    recover_item,
+    scan_file_python,
+)
+from recovery_app.core.reclaim_bridge import (
+    RecoveryEngine,
+    export_scan_report_csv,
+    export_scan_report_json,
+    find_reclaim_binary,
+    parse_reclaim_json_event,
+)
+
+
+class TestRecoveryModels(unittest.TestCase):
+    def test_scan_media_categories(self):
+        pics = ScanMedia.from_category_index(1)
+        self.assertTrue(pics.allows_kind("png"))
+        self.assertTrue(pics.allows_kind("jpg"))
+        self.assertFalse(pics.allows_kind("pdf"))
+        self.assertTrue(ScanMedia.ALL.allows_kind("pdf"))
+        self.assertEqual(category_index("docx"), 2)
+        self.assertEqual(category_index("mp4"), 5)
+
+    def test_sanitize_recovery_name_handles_reserved_and_unsafe(self):
+        self.assertEqual(sanitize_recovery_name("CON.txt"), "_CON.txt")
+        self.assertEqual(sanitize_recovery_name("a/b:c*?.pdf"), "a_b_c__.pdf")
+        self.assertEqual(sanitize_recovery_name("   "), "Recovered file")
+
+    def test_format_bytes(self):
+        self.assertEqual(format_bytes(512), "512 B")
+        self.assertEqual(format_bytes(2048), "2.00 KiB")
+
+
+class TestPythonCarverAndRecovery(unittest.TestCase):
+    def test_demo_image_carve_and_non_overwriting_recover(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            img_path = os.path.join(tmp, "demo.img")
+            out_dir = os.path.join(tmp, "recovered")
+            create_demo_disk_image(img_path)
+            self.assertTrue(os.path.isfile(img_path))
+
+            items, stats = scan_file_python(img_path, media=ScanMedia.ALL)
+            kinds = [item.kind for item in items]
+            self.assertEqual(kinds, ["png", "pdf", "wav", "docx", "sqlite"])
+            self.assertEqual(stats.found_count, 5)
+            self.assertEqual(items[0].validation, ValidationStatus.IMAGE_DECODED)
+
+            # Recover first item twice -> second must get unique "(1)" suffix without overwriting
+            first_out = recover_item(img_path, out_dir, items[0])
+            second_out = recover_item(img_path, out_dir, items[0])
+            self.assertNotEqual(first_out, second_out)
+            self.assertTrue(os.path.isfile(first_out))
+            self.assertTrue(os.path.isfile(second_out))
+            with open(first_out, "rb") as fh:
+                self.assertTrue(fh.read(8).startswith(b"\x89PNG\r\n\x1a\n"))
+
+            # Hex dump & sector read
+            sector = read_sector_bytes(img_path, 0, 32)
+            dump = format_hex_dump(sector, base_offset=0)
+            self.assertIn("TITUS-DEMO-DISK-", dump)
+            self.assertIn("IMAGE-V1", dump)
+            self.assertTrue(dump.startswith("00000000"))
+
+    def test_search_filter_and_sort(self):
+        items = [
+            FoundFile(index=1, offset=1024, size=5000, kind="jpg", validation=ValidationStatus.UNVERIFIED),
+            FoundFile(index=2, offset=512, size=25000, kind="pdf", validation=ValidationStatus.STRUCTURE_CHECKED, original_name="report.pdf"),
+            FoundFile(index=3, offset=4096, size=12000, kind="png", validation=ValidationStatus.IMAGE_DECODED),
+        ]
+        q_val = SearchQuery(validation_filter="VALIDATED", sort_by="size_desc")
+        filtered = filter_and_sort_files(items, q_val)
+        self.assertEqual([f.kind for f in filtered], ["pdf", "png"])
+
+        q_text = SearchQuery(text="report")
+        self.assertEqual([f.kind for f in filter_and_sort_files(items, q_text)], ["pdf"])
+
+
+class TestReclaimBridgeAndReports(unittest.TestCase):
+    def test_parse_reclaim_json_events(self):
+        ev_type, data = parse_reclaim_json_event(
+            json.dumps({
+                "event": "found",
+                "offset": 4096,
+                "size": 8192,
+                "kind": "pdf",
+                "validation": "MetadataChecked",
+                "original_name": "deleted_notes.pdf",
+                "ntfs": {"record_number": 42, "sequence_number": 3, "created": 1700000000},
+                "extents": [[4096, 4096], [16384, 4096]],
+            }),
+            next_index=1,
+            source_path="/dev/sdb1",
+        )
+        self.assertEqual(ev_type, "found")
+        self.assertEqual(data.display_name, "deleted_notes.pdf")
+        self.assertEqual(data.validation, ValidationStatus.METADATA_CHECKED)
+        self.assertEqual(data.ntfs.record_number, 42)
+        self.assertEqual(data.extents, [(4096, 4096), (16384, 4096)])
+
+        p_type, p_val = parse_reclaim_json_event('{"event":"progress","bytes":1048576}', next_index=1)
+        self.assertEqual((p_type, p_val), ("progress", 1048576))
+
+    def test_engine_scan_and_export_reports(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            img_path = os.path.join(tmp, "demo.img")
+            create_demo_disk_image(img_path)
+            engine = RecoveryEngine(auto_detect=False)
+            items, stats = engine.scan(img_path)
+            self.assertEqual(len(items), 5)
+
+            rust_bin = find_reclaim_binary()
+            if rust_bin:
+                rust_engine = RecoveryEngine(reclaim_bin=rust_bin)
+                rust_items, rust_stats = rust_engine.scan(img_path)
+                self.assertGreaterEqual(len(rust_items), 4)
+                self.assertIn("Reclaim Rust Engine", rust_stats.engine_name)
+
+            json_out = export_scan_report_json(os.path.join(tmp, "report.json"), img_path, items, stats)
+            csv_out = export_scan_report_csv(os.path.join(tmp, "report.csv"), items)
+            self.assertTrue(os.path.isfile(json_out))
+            self.assertTrue(os.path.isfile(csv_out))
+
+
+class TestChatbotService(unittest.TestCase):
+    def test_offline_context_answers_and_actions(self):
+        bot = RecoveryChatbotService(enable_remote_llm=False)
+        found = FoundFile(index=1, offset=2048, size=10240, kind="png", validation=ValidationStatus.IMAGE_DECODED)
+        ctx = RecoveryContext(
+            source_path="/tmp/demo.img",
+            dest_dir="/tmp/out",
+            engine_name="Reclaim Rust Engine",
+            found_files=[found],
+            selected_file=found,
+        )
+
+        r1 = bot.ask("Show validated photos", ctx)
+        action_ids = {a.action_id for a in r1.actions}
+        self.assertIn("filter_category", action_ids)
+        self.assertIn("filter_validation", action_ids)
+        self.assertIn("select_validated", action_ids)
+
+        r2 = bot.ask("Inspect selected file", ctx)
+        self.assertIn("0x00000800", r2.text)
+        self.assertIn("open_hex", {a.action_id for a in r2.actions})
+
+        r3 = bot.ask("Explain SSD TRIM", ctx)
+        self.assertIn("TRIM", r3.text)
+
+
+try:
+    import PyQt6.QtWidgets  # noqa: F401
+    _HAS_PYQT6 = True
+except ImportError:
+    _HAS_PYQT6 = False
+
+
+@unittest.skipUnless(_HAS_PYQT6, "PyQt6 not installed in base CI environment")
+class TestHeadlessPyQtUI(unittest.TestCase):
+    def test_main_window_has_all_bars_and_chatbot(self):
+        os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
+        from PyQt6.QtWidgets import QApplication
+        from recovery_app.ui.main_window import TitusRecoveryMainWindow
+
+        app = QApplication.instance() or QApplication([])
+        win = TitusRecoveryMainWindow(use_frameless_titlebar=False)
+        self.assertEqual(win.windowTitle(), "Titus Recovery Software")
+        self.assertIsNotNone(win.title_bar)
+        self.assertIsNotNone(win.menu_bar)
+        self.assertGreaterEqual(len(win.menu_bar.actions()), 6)
+        self.assertIsNotNone(win.toolbar)
+        self.assertIsNotNone(win.search_bar)
+        self.assertIsNotNone(win.statusBar())
+        self.assertIsNotNone(win.chatbot_panel)
+        self.assertIsNotNone(win.results_table.verticalScrollBar())
+        self.assertIsNotNone(win.results_table.horizontalScrollBar())
+        self.assertIsNotNone(win.inspector.hex_view.verticalScrollBar())
+        self.assertIsNotNone(win.chatbot_panel.scroll_area.verticalScrollBar())
+
+        # Mount demo image and apply chatbot filter action
+        with tempfile.TemporaryDirectory() as tmp:
+            demo_path = os.path.join(tmp, "ui_demo.img")
+            create_demo_disk_image(demo_path)
+            win.mount_image_path(demo_path)
+            self.assertEqual(win.source_path, demo_path)
+            win._handle_chatbot_action("filter_category", {"category_index": 1})
+            self.assertEqual(win.search_bar.category_combo.currentIndex(), 1)
+            win._handle_chatbot_action("clear_filters", {})
+            self.assertEqual(win.search_bar.category_combo.currentIndex(), 0)
+
+        win.close()
+        app.processEvents()
+
+
+class TestPackagingAssets(unittest.TestCase):
+    def test_windows_packaging_files_and_icons_exist(self):
+        app_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "apps", "titus_recovery"))
+        for fname in (
+            "app_icon.ico",
+            "app_icon.png",
+            "Titus_Recovery_Software.spec",
+            "Titus_Recovery_Software.iss",
+            "build_recovery_release.bat",
+            "run_recovery.py",
+        ):
+            fpath = os.path.join(app_dir, fname)
+            self.assertTrue(os.path.isfile(fpath), f"Missing packaging file: {fname}")
+            self.assertGreater(os.path.getsize(fpath), 0)
+
+        with open(os.path.join(app_dir, "Titus_Recovery_Software.spec"), "r", encoding="utf-8") as fh:
+            spec_text = fh.read()
+        self.assertIn("Titus_Recovery_Software", spec_text)
+        self.assertIn("app_icon.ico", spec_text)
+
+        with open(os.path.join(app_dir, "Titus_Recovery_Software.iss"), "r", encoding="utf-8") as fh:
+            iss_text = fh.read()
+        self.assertIn("Titus_Recovery_Software_Setup", iss_text)
+        self.assertIn("Titus_Recovery_Software.exe", iss_text)
+
+
+if __name__ == "__main__":
+    unittest.main()
