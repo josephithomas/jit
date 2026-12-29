@@ -1,3 +1,0 @@
-# Titus Recovery Software
-PyQt6
-Pillow
