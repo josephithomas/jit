@@ -305,6 +305,7 @@ fn cmd_scan(args: &[String]) -> Result<(), String> {
     let mut source: Option<PathBuf> = None;
     let mut media_bits: u8 = ScanMedia::ALL.bits();
     let mut unused_only = false;
+    let mut metadata_only = false;
 
     let mut i = 0;
     while i < args.len() {
@@ -320,6 +321,10 @@ fn cmd_scan(args: &[String]) -> Result<(), String> {
                 }
             }
             "--unused-only" => unused_only = true,
+            "--metadata-only" => {
+                unused_only = true;
+                metadata_only = true;
+            }
             _ => {}
         }
         i += 1;
@@ -356,6 +361,10 @@ fn cmd_scan(args: &[String]) -> Result<(), String> {
             "Volume size is unknown; unused-space scanning requires a sized volume.".to_string()
         })?;
         scan_unused_reader(&mut reader, total, media, &cancel, |ev| {
+            if metadata_only && matches!(ev, Event::Checking { .. } | Event::Progress(_)) {
+                cancel.store(true, std::sync::atomic::Ordering::Relaxed);
+                return;
+            }
             emit_event(ev, &mut next_index);
         })
     } else {
@@ -371,7 +380,14 @@ fn cmd_scan(args: &[String]) -> Result<(), String> {
 
     match res {
         Ok(()) => {
-            println!("{}", json!({ "event": "done", "found": next_index.saturating_sub(1) }));
+            println!(
+                "{}",
+                json!({
+                    "event": "done",
+                    "found": next_index.saturating_sub(1),
+                    "metadata_only": metadata_only,
+                })
+            );
             Ok(())
         }
         Err(e) => {

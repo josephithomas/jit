@@ -19,6 +19,7 @@ from .models import (
     ScanMedia,
     ScanStats,
     ValidationStatus,
+    resolve_recycle_bin_names,
 )
 from .python_carver import (
     read_sector_bytes,
@@ -170,6 +171,7 @@ class RecoveryEngine:
         source_path: str,
         media: ScanMedia = ScanMedia.ALL,
         unused_only: bool = False,
+        metadata_only: bool = False,
         total_bytes_hint: int = 0,
         cancel_event: Optional[threading.Event] = None,
         progress_cb: Optional[Callable[[int, int], None]] = None,
@@ -183,6 +185,7 @@ class RecoveryEngine:
                     source_path=source_path,
                     media=media,
                     unused_only=unused_only,
+                    metadata_only=metadata_only,
                     total_bytes_hint=total_bytes_hint,
                     cancel_event=cancel_event,
                     progress_cb=progress_cb,
@@ -197,6 +200,7 @@ class RecoveryEngine:
                         source_path=source_path,
                         media=media,
                         unused_only=False,
+                        metadata_only=False,
                         total_bytes_hint=total_bytes_hint,
                         cancel_event=cancel_event,
                         progress_cb=progress_cb,
@@ -227,6 +231,7 @@ class RecoveryEngine:
         source_path: str,
         media: ScanMedia,
         unused_only: bool,
+        metadata_only: bool,
         total_bytes_hint: int,
         cancel_event: Optional[threading.Event],
         progress_cb: Optional[Callable[[int, int], None]],
@@ -243,7 +248,9 @@ class RecoveryEngine:
             "--media",
             str(int(media)),
         ]
-        if unused_only:
+        if metadata_only:
+            cmd.append("--metadata-only")
+        elif unused_only:
             cmd.append("--unused-only")
 
         start_time = time.monotonic()
@@ -300,10 +307,13 @@ class RecoveryEngine:
                     if found_cb:
                         found_cb(data)
                 elif ev_type == "done":
-                    if isinstance(data, dict) and data.get("error"):
-                        if data.get("unsupported"):
-                            raise _UnsupportedUnusedError(str(data["error"]))
-                        raise RuntimeError(str(data["error"]))
+                    if isinstance(data, dict):
+                        if data.get("error"):
+                            if data.get("unsupported"):
+                                raise _UnsupportedUnusedError(str(data["error"]))
+                            raise RuntimeError(str(data["error"]))
+                        if data.get("metadata_only") and stats.total_bytes > 0:
+                            stats.bytes_scanned = stats.total_bytes
         finally:
             try:
                 ret = proc.wait(timeout=5)
@@ -326,6 +336,7 @@ class RecoveryEngine:
                     raise _UnsupportedUnusedError(err_text)
                 raise RuntimeError(err_text or f"reclaim engine exited with code {ret}")
 
+        resolve_recycle_bin_names(items)
         stats.found_count = len(items)
         stats.elapsed_seconds = time.monotonic() - start_time
         return items, stats

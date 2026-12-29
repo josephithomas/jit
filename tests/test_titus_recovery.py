@@ -15,6 +15,8 @@ from recovery_app.core.models import (
     category_index,
     filter_and_sort_files,
     format_bytes,
+    parse_recycle_bin_i_file,
+    resolve_recycle_bin_names,
     sanitize_recovery_name,
 )
 from recovery_app.core.python_carver import (
@@ -130,7 +132,7 @@ class TestPythonCarverAndRecovery(unittest.TestCase):
             FoundFile(index=4, offset=8192, size=150000, kind="dll"),
             FoundFile(index=5, offset=9000, size=512, kind="png"),
         ]
-        q_useful = SearchQuery(hide_system_and_tiny=True)
+        q_useful = SearchQuery(hide_system_and_tiny=True, sort_by="offset")
         self.assertEqual([f.index for f in filter_and_sort_files(items_with_dll, q_useful)], [2, 1, 3])
 
 
@@ -350,6 +352,79 @@ class TestLayeredRecoveryFeatures(unittest.TestCase):
                 reader.materialize_image(assembled)
                 with open(assembled, "rb") as fh:
                     self.assertEqual(fh.read(), d0 + d1 + d2 + d3)
+
+
+class TestExactFileRecovery(unittest.TestCase):
+    def test_parse_recycle_bin_i_file_and_resolve_names(self):
+        import struct
+
+        win_path = "D:\\Docs\\MyThesis.docx\x00"
+        encoded_path = win_path.encode("utf-16-le")
+        i_payload = (
+            struct.pack("<QQQ", 2, 123456, 133500000000000000)
+            + struct.pack("<I", len(win_path))
+            + encoded_path
+        )
+        self.assertEqual(parse_recycle_bin_i_file(i_payload), "MyThesis.docx")
+
+        i_item = FoundFile(
+            index=1,
+            kind="bin",
+            offset=4096,
+            size=len(i_payload),
+            validation=ValidationStatus.METADATA_CHECKED,
+            original_name="$IABC123.docx",
+            resident_data=i_payload,
+        )
+        r_item = FoundFile(
+            index=2,
+            kind="docx",
+            offset=8192,
+            size=45000,
+            validation=ValidationStatus.METADATA_CHECKED,
+            original_name="$RABC123.docx",
+        )
+        resolved = resolve_recycle_bin_names([i_item, r_item])
+        self.assertEqual(resolved[1].original_name, "MyThesis.docx")
+        self.assertEqual(resolved[1].display_name, "MyThesis.docx")
+
+    def test_exact_first_sorting_prioritizes_fs_metadata(self):
+        carved = FoundFile(
+            index=1,
+            kind="docx",
+            offset=512,
+            size=500000,
+            validation=ValidationStatus.STRUCTURE_CHECKED,
+            original_name=None,
+        )
+        exact_mft = FoundFile(
+            index=2,
+            kind="docx",
+            offset=900000,
+            size=18000,
+            validation=ValidationStatus.METADATA_CHECKED,
+            original_name="Contract_Final.docx",
+        )
+        self.assertEqual(carved.recovery_layer, "Raw Carved")
+        self.assertEqual(exact_mft.recovery_layer, "FS Metadata")
+        q = SearchQuery(sort_by="exact_first")
+        self.assertEqual(q.sort_by, "exact_first")
+        ordered = filter_and_sort_files([carved, exact_mft], q)
+        self.assertEqual([f.index for f in ordered], [2, 1])
+
+    def test_metadata_only_scan_fallback_and_rust_flag(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            img_path = os.path.join(tmp, "demo.img")
+            create_demo_disk_image(img_path)
+            engine = RecoveryEngine(reclaim_bin=find_reclaim_binary())
+            items, stats = engine.scan(
+                img_path,
+                media=ScanMedia.ALL,
+                unused_only=True,
+                metadata_only=True,
+            )
+            self.assertGreaterEqual(stats.total_bytes, 0)
+            self.assertIsInstance(items, list)
 
 
 if __name__ == "__main__":

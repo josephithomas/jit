@@ -231,7 +231,7 @@ class SearchQuery:
     category_index: int = 0  # 0 = All files
     validation_filter: str = "ALL"  # ALL, VALIDATED, ImageDecoded, MetadataChecked, StructureChecked, Unverified
     min_size_bytes: int = 0
-    sort_by: str = "offset"  # offset, size_desc, size_asc, name, kind, confidence
+    sort_by: str = "exact_first"  # exact_first, offset, size_desc, size_asc, name, kind, confidence
     hide_system_and_tiny: bool = False
 
     def matches(self, item: FoundFile) -> bool:
@@ -272,7 +272,16 @@ def filter_and_sort_files(items: List[FoundFile], query: SearchQuery) -> List[Fo
     """Filter found files using SearchQuery and return a sorted copy."""
     filtered = [item for item in items if query.matches(item)]
 
-    if query.sort_by == "size_desc":
+    if query.sort_by == "exact_first":
+        filtered.sort(
+            key=lambda f: (
+                0 if f.recovery_layer == "FS Metadata" else 1,
+                -f.validation.confidence_rank,
+                -f.size,
+                f.offset,
+            )
+        )
+    elif query.sort_by == "size_desc":
         filtered.sort(key=lambda f: (-f.size, f.offset))
     elif query.sort_by == "size_asc":
         filtered.sort(key=lambda f: (f.size, f.offset))
@@ -286,6 +295,50 @@ def filter_and_sort_files(items: List[FoundFile], query: SearchQuery) -> List[Fo
         filtered.sort(key=lambda f: (f.offset, f.index))
 
     return filtered
+
+
+def parse_recycle_bin_i_file(data: bytes) -> Optional[str]:
+    """Extract the original filename from a Windows Recycle Bin $I metadata file."""
+    import struct as _st
+
+    if len(data) < 28:
+        return None
+    version = _st.unpack_from("<Q", data, 0)[0]
+    if version == 2 and len(data) >= 30:
+        char_len = _st.unpack_from("<I", data, 24)[0]
+        raw = data[28:28 + char_len * 2]
+        path = raw.decode("utf-16-le", errors="ignore").rstrip("\x00")
+    elif version == 1 and len(data) >= 26:
+        path = data[24:].decode("utf-16-le", errors="ignore").split("\x00", 1)[0]
+    else:
+        return None
+    if not path:
+        return None
+    # Return basename regardless of Windows/POSIX host
+    return path.replace("\\", "/").rsplit("/", 1)[-1] or None
+
+
+def resolve_recycle_bin_names(items: List[FoundFile]) -> List[FoundFile]:
+    """Match deleted Windows Recycle Bin $I<id> metadata with $R<id> data files."""
+    i_map: Dict[str, str] = {}
+    for item in items:
+        name = item.original_name or ""
+        if name.startswith("$I") and item.resident_data:
+            stem = name[2:].split(".", 1)[0].upper()
+            orig = parse_recycle_bin_i_file(item.resident_data)
+            if stem and orig:
+                i_map[stem] = orig
+
+    if not i_map:
+        return items
+
+    for item in items:
+        name = item.original_name or ""
+        if name.startswith("$R"):
+            stem = name[2:].split(".", 1)[0].upper()
+            if stem in i_map:
+                item.original_name = i_map[stem]
+    return items
 
 
 _WINDOWS_RESERVED = re.compile(r"^(CON|PRN|AUX|NUL|COM[1-9]|LPT[1-9])$", re.IGNORECASE)

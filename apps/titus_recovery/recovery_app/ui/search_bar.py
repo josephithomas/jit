@@ -73,6 +73,7 @@ class SearchFilterBar(QWidget):
         layout.addWidget(self.useful_only_chk)
 
         self.sort_combo = QComboBox()
+        self.sort_combo.addItem("Sort: Exact Files First", "exact_first")
         self.sort_combo.addItem("Sort: Offset", "offset")
         self.sort_combo.addItem("Sort: Size (Largest)", "size_desc")
         self.sort_combo.addItem("Sort: Size (Smallest)", "size_asc")

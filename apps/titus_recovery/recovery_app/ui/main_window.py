@@ -51,6 +51,7 @@ from ..core.models import (
     filter_and_sort_files,
     format_bytes,
     is_same_volume,
+    resolve_recycle_bin_names,
 )
 from ..core.python_carver import create_demo_disk_image
 from ..core.reclaim_bridge import (
@@ -79,6 +80,7 @@ class ScanWorker(QThread):
         source_path: str,
         media: ScanMedia,
         unused_only: bool,
+        metadata_only: bool = False,
         total_bytes_hint: int = 0,
         parent=None,
     ):
@@ -87,6 +89,7 @@ class ScanWorker(QThread):
         self.source_path = source_path
         self.media = media
         self.unused_only = unused_only
+        self.metadata_only = metadata_only
         self.total_bytes_hint = total_bytes_hint
         self.cancel_event = threading.Event()
         self._start = time.monotonic()
@@ -100,6 +103,7 @@ class ScanWorker(QThread):
                 source_path=self.source_path,
                 media=self.media,
                 unused_only=self.unused_only,
+                metadata_only=self.metadata_only,
                 total_bytes_hint=self.total_bytes_hint,
                 cancel_event=self.cancel_event,
                 progress_cb=lambda cur, tot: self.progress.emit(
@@ -390,10 +394,12 @@ class TitusRecoveryMainWindow(QMainWindow):
 
         tb.addWidget(QLabel(" Mode: "))
         self.tb_mode_combo = QComboBox()
-        self.tb_mode_combo.addItem("Deleted Files + Free Space (FS Map)", True)
-        self.tb_mode_combo.addItem("Deep Signature Scan (All Sectors)", False)
+        self.tb_mode_combo.addItem("Quick Scan: Exact Deleted Files (NTFS/FAT)", (True, True))
+        self.tb_mode_combo.addItem("Deleted Files + Free Space (FS Map)", (True, False))
+        self.tb_mode_combo.addItem("Deep Signature Scan (All Sectors)", (False, False))
         self.tb_mode_combo.setToolTip(
-            "Deleted Files + Free Space scans NTFS MFT/FAT/ext metadata & unallocated clusters (best for drives). "
+            "Quick Scan reads NTFS MFT / FAT / ext4 metadata to recover exact deleted filenames & folder trees in seconds. "
+            "Deleted Files + Free Space also carves unallocated clusters. "
             "Deep Signature Scan carves every sector (best for formatted/raw disk images)."
         )
         tb.addWidget(self.tb_mode_combo)
@@ -675,9 +681,9 @@ class TitusRecoveryMainWindow(QMainWindow):
         self.drive_info_lbl.setText(
             f"Path: {drv.path}\nType: {drv.kind}\nSize: {format_bytes(drv.size)}\nLocation: {drv.location}\n{warn}".strip()
         )
-        # Prefer FS Map mode on mounted formatted drives, Deep Signature Scan on raw .img files
+        # Prefer Quick Scan (exact MFT/FAT metadata) on mounted drives, Deep Signature Scan on raw .img files
         if drv.is_image:
-            self.tb_mode_combo.setCurrentIndex(1)
+            self.tb_mode_combo.setCurrentIndex(2)
         else:
             self.tb_mode_combo.setCurrentIndex(0)
         self._refresh_destination_safety()
@@ -757,7 +763,11 @@ class TitusRecoveryMainWindow(QMainWindow):
             return
 
         media = ScanMedia.from_category_index(self.tb_media_combo.currentIndex())
-        unused_only = bool(self.tb_mode_combo.currentData())
+        mode_data = self.tb_mode_combo.currentData()
+        if isinstance(mode_data, tuple) and len(mode_data) == 2:
+            unused_only, metadata_only = bool(mode_data[0]), bool(mode_data[1])
+        else:
+            unused_only, metadata_only = bool(mode_data), False
 
         self.all_found.clear()
         self.filtered_found.clear()
@@ -772,6 +782,7 @@ class TitusRecoveryMainWindow(QMainWindow):
             source_path=self.source_path,
             media=media,
             unused_only=unused_only,
+            metadata_only=metadata_only,
             total_bytes_hint=self._selected_drive_size,
             parent=self,
         )
@@ -846,6 +857,8 @@ class TitusRecoveryMainWindow(QMainWindow):
 
         if items and not self.all_found:
             self.all_found = items
+
+        self.all_found = resolve_recycle_bin_names(self.all_found)
 
         if stats.cancelled:
             pct = stats.progress_percent
