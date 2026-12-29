@@ -487,6 +487,67 @@ fn cmd_recover_batch(args: &[String]) -> Result<(), String> {
     Ok(())
 }
 
+fn cmd_probe(args: &[String]) -> Result<(), String> {
+    let mut source: Option<PathBuf> = None;
+    let mut i = 0;
+    while i < args.len() {
+        if args[i] == "--source" {
+            i += 1;
+            source = args.get(i).map(PathBuf::from);
+        }
+        i += 1;
+    }
+    let source_path = source.ok_or_else(|| "missing --source <path>".to_string())?;
+    let (file, alignment, known_size) = open_source_aligned(&source_path).map_err(|e| e.to_string())?;
+    let total = known_size.unwrap_or(0);
+    let mut reader = SourceReader::new(file, alignment, known_size).map_err(|e| e.to_string())?;
+    let fs_name = reclaim::partition::filesystem(&mut reader, 0, total.max(2048)).unwrap_or("Unrecognized");
+
+    // Check MBR / Primary GPT / Backup GPT signatures
+    let mut sec0 = [0u8; 512];
+    let has_mbr_sig = reader.seek(SeekFrom::Start(0)).is_ok()
+        && reader.read_exact(&mut sec0).is_ok()
+        && sec0[510] == 0x55
+        && sec0[511] == 0xAA;
+
+    let mut gpt_hdr = [0u8; 8];
+    let has_primary_gpt = reader.seek(SeekFrom::Start(512)).is_ok()
+        && reader.read_exact(&mut gpt_hdr).is_ok()
+        && &gpt_hdr == b"EFI PART";
+
+    let has_backup_gpt = if total >= 1024 {
+        let mut b_hdr = [0u8; 8];
+        reader.seek(SeekFrom::Start(total - 512)).is_ok()
+            && reader.read_exact(&mut b_hdr).is_ok()
+            && &b_hdr == b"EFI PART"
+    } else {
+        false
+    };
+
+    let has_ntfs_backup = if total >= 1024 {
+        let mut b_boot = [0u8; 16];
+        reader.seek(SeekFrom::Start(total - 512)).is_ok()
+            && reader.read_exact(&mut b_boot).is_ok()
+            && b_boot.get(3..11) == Some(b"NTFS    ")
+    } else {
+        false
+    };
+
+    println!(
+        "{}",
+        json!({
+            "source": source_path,
+            "size": total,
+            "filesystem": fs_name,
+            "mbr_signature": has_mbr_sig,
+            "primary_gpt": has_primary_gpt,
+            "backup_gpt": has_backup_gpt,
+            "ntfs_backup_boot": has_ntfs_backup,
+        })
+    );
+    Ok(())
+}
+
 fn main() {
     let args: Vec<String> = env::args().skip(1).collect();
     let result = match args.first().map(String::as_str) {
@@ -494,12 +555,13 @@ fn main() {
             println!("{}", json!({ "categories": reclaim::FILE_CATEGORIES }));
             Ok(())
         }
+        Some("probe") => cmd_probe(&args[1..]),
         Some("scan") => cmd_scan(&args[1..]),
         Some("inspect") => cmd_inspect(&args[1..]),
         Some("recover-one") => cmd_recover_one(&args[1..]),
         Some("recover-batch") => cmd_recover_batch(&args[1..]),
         _ => {
-            eprintln!("Usage: titus-reclaim-engine <categories|scan|inspect|recover-one|recover-batch> [options]");
+            eprintln!("Usage: titus-reclaim-engine <categories|probe|scan|inspect|recover-one|recover-batch> [options]");
             Err("unknown or missing subcommand".to_string())
         }
     };

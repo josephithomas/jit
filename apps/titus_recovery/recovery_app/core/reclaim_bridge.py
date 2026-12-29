@@ -291,14 +291,88 @@ class RecoveryEngine:
         stats.elapsed_seconds = time.monotonic() - start_time
         return items, stats
 
+    def probe_source(self, source_path: str) -> dict:
+        """Inspect filesystem, MBR/GPT partition headers, and backup boot sectors (read-only)."""
+        if self.reclaim_bin:
+            try:
+                proc = subprocess.run(
+                    [self.reclaim_bin, "probe", "--source", source_path],
+                    capture_output=True,
+                    text=True,
+                    timeout=5,
+                    check=False,
+                )
+                if proc.returncode == 0 and proc.stdout.strip():
+                    return json.loads(proc.stdout.strip())
+            except Exception:
+                pass
+
+        # Pure-Python fallback probe
+        from .python_carver import get_source_size, read_sector_bytes
+        total = get_source_size(source_path)
+        head = read_sector_bytes(source_path, 0, 2048)
+        fs_name = "Unrecognized"
+        if head[3:11] == b"NTFS    ":
+            fs_name = "NTFS"
+        elif head[3:11] == b"EXFAT   ":
+            fs_name = "exFAT"
+        elif len(head) >= 1082 and head[1080:1082] == b"\x53\xef":
+            fs_name = "ext2/3/4"
+        elif head[32:36] == b"NXSB":
+            fs_name = "APFS"
+        elif head[:4] == b"XFSB":
+            fs_name = "XFS"
+        elif b"FAT32" in head[:90]:
+            fs_name = "FAT32"
+
+        mbr_sig = len(head) >= 512 and head[510:512] == b"\x55\xaa"
+        primary_gpt = len(head) >= 520 and head[512:520] == b"EFI PART"
+        tail = read_sector_bytes(source_path, max(0, total - 512), 512) if total >= 1024 else b""
+        backup_gpt = tail[:8] == b"EFI PART"
+        ntfs_backup = tail[3:11] == b"NTFS    "
+        return {
+            "source": source_path,
+            "size": total,
+            "filesystem": fs_name,
+            "mbr_signature": mbr_sig,
+            "primary_gpt": primary_gpt,
+            "backup_gpt": backup_gpt,
+            "ntfs_backup_boot": ntfs_backup,
+        }
+
     def recover_items(
         self,
         source_path: str,
         dest_dir: str,
         items: List[FoundFile],
         progress_cb: Optional[Callable[[int, int, str], None]] = None,
+        group_by_type: bool = False,
     ) -> Tuple[List[str], List[Tuple[str, str]]]:
         """Recover selected items safely into `dest_dir` without overwriting existing files."""
+        if group_by_type and items:
+            recovered_paths: List[str] = []
+            failures: List[Tuple[str, str]] = []
+            grouped: dict[str, List[FoundFile]] = {}
+            for item in items:
+                if item.recovery_layer == "FS Metadata":
+                    sub = os.path.join(dest_dir, "Filesystem_Metadata", item.category)
+                else:
+                    ext_dir = (item.kind or "other").lower().lstrip(".")
+                    sub = os.path.join(dest_dir, "Orphaned_Carved", ext_dir)
+                grouped.setdefault(sub, []).append(item)
+
+            for sub_dir, group_items in grouped.items():
+                rec, fail = self.recover_items(
+                    source_path=source_path,
+                    dest_dir=sub_dir,
+                    items=group_items,
+                    progress_cb=progress_cb,
+                    group_by_type=False,
+                )
+                recovered_paths.extend(rec)
+                failures.extend(fail)
+            return recovered_paths, failures
+
         if self.reclaim_bin and items:
             try:
                 return self._recover_with_rust(source_path, dest_dir, items, progress_cb)
@@ -307,8 +381,8 @@ class RecoveryEngine:
             except Exception:
                 pass
 
-        recovered_paths: List[str] = []
-        failures: List[Tuple[str, str]] = []
+        recovered_paths = []
+        failures = []
         total = len(items)
 
         for idx, item in enumerate(items, start=1):

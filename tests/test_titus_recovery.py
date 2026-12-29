@@ -283,5 +283,67 @@ class TestPackagingAssets(unittest.TestCase):
         self.assertIsInstance(is_admin(), bool)
 
 
+class TestLayeredRecoveryFeatures(unittest.TestCase):
+    def test_non_destructive_disk_imager_and_probe(self):
+        from recovery_app.core.disk_imager import create_sector_image
+
+        with tempfile.TemporaryDirectory() as tmp:
+            src_img = os.path.join(tmp, "source.img")
+            clone_img = os.path.join(tmp, "clone.img")
+            create_demo_disk_image(src_img)
+            rep = create_sector_image(src_img, clone_img, block_size=2048)
+            self.assertEqual(rep.bytes_copied, os.path.getsize(src_img))
+            self.assertEqual(rep.bad_sectors, [])
+            self.assertGreater(rep.zero_ratio_percent, 0.0)
+
+            eng = RecoveryEngine()
+            probe = eng.probe_source(clone_img)
+            self.assertEqual(probe["size"], os.path.getsize(clone_img))
+            self.assertIn("filesystem", probe)
+
+            items, _ = eng.scan(clone_img)
+            grouped_out = os.path.join(tmp, "grouped")
+            recovered, failures = eng.recover_items(clone_img, grouped_out, items, group_by_type=True)
+            self.assertEqual(failures, [])
+            self.assertTrue(any("Orphaned_Carved" in p for p in recovered))
+
+    def test_virtual_raid_0_and_raid_5_degraded_reconstruction(self):
+        from recovery_app.core.virtual_raid import RaidConfig, RaidLevel, VirtualRaidReader
+
+        with tempfile.TemporaryDirectory() as tmp:
+            # 3-disk RAID-5 with 64-byte stripes; disk1 is missing -> must reconstruct via XOR
+            stripe = 64
+            d0 = b"AAAA" * 16  # stripe 0 data (row 0, col 0 -> disk 0)
+            d1 = b"BBBB" * 16  # stripe 1 data (row 0, col 1 -> disk 1)
+            p0 = bytes(a ^ b for a, b in zip(d0, d1))  # parity on disk 2
+
+            # Row 1: parity on disk 1, data2 on disk 2, data3 on disk 0
+            d2 = b"CCCC" * 16
+            d3 = b"DDDD" * 16
+            p1 = bytes(a ^ b for a, b in zip(d2, d3))
+
+            p_disk0 = os.path.join(tmp, "disk0.img")
+            p_disk2 = os.path.join(tmp, "disk2.img")
+            with open(p_disk0, "wb") as f0:
+                f0.write(d0 + d3)
+            with open(p_disk2, "wb") as f2:
+                f2.write(p0 + d2)
+
+            cfg = RaidConfig(
+                level=RaidLevel.RAID5,
+                members=[p_disk0, None, p_disk2],
+                stripe_size=stripe,
+            )
+            with VirtualRaidReader(cfg) as reader:
+                self.assertEqual(reader.total_size, stripe * 4)
+                reconstructed = reader.read_at(0, stripe * 4)
+                self.assertEqual(reconstructed, d0 + d1 + d2 + d3)
+
+                assembled = os.path.join(tmp, "raid_virtual.img")
+                reader.materialize_image(assembled)
+                with open(assembled, "rb") as fh:
+                    self.assertEqual(fh.read(), d0 + d1 + d2 + d3)
+
+
 if __name__ == "__main__":
     unittest.main()

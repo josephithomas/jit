@@ -184,6 +184,18 @@ class FoundFile:
     def offset_hex(self) -> str:
         return f"0x{self.offset:08X}"
 
+    @property
+    def recovery_layer(self) -> str:
+        if self.original_name or self.ntfs is not None:
+            return "FS Metadata"
+        return "Raw Carved"
+
+    @property
+    def fragmentation_label(self) -> str:
+        if self.extents and len(self.extents) > 1:
+            return f"Fragmented ({len(self.extents)} parts)"
+        return "Contiguous"
+
 
 @dataclass
 class ScanStats:

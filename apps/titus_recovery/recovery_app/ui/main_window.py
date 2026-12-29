@@ -28,9 +28,12 @@ from PyQt6.QtWidgets import (
     QScrollArea,
     QSplitter,
     QStatusBar,
+    QTabWidget,
     QTableWidget,
     QTableWidgetItem,
     QToolBar,
+    QTreeWidget,
+    QTreeWidgetItem,
     QVBoxLayout,
     QWidget,
 )
@@ -55,6 +58,7 @@ from ..core.reclaim_bridge import (
     export_scan_report_csv,
     export_scan_report_json,
 )
+from .advanced_dialogs import DiskImagerDialog, PartitionProbeDialog, VirtualRaidDialog
 from .assets import get_app_icon
 from .chatbot_panel import ChatbotPanel
 from .hex_preview_widget import HexPreviewWidget
@@ -135,6 +139,7 @@ class RecoverWorker(QThread):
         source_path: str,
         dest_dir: str,
         items: List[FoundFile],
+        group_by_type: bool = False,
         parent=None,
     ):
         super().__init__(parent)
@@ -142,6 +147,7 @@ class RecoverWorker(QThread):
         self.source_path = source_path
         self.dest_dir = dest_dir
         self.items = items
+        self.group_by_type = group_by_type
 
     def run(self) -> None:
         recovered, failures = self.engine.recover_items(
@@ -149,6 +155,7 @@ class RecoverWorker(QThread):
             dest_dir=self.dest_dir,
             items=self.items,
             progress_cb=lambda cur, tot, msg: self.progress.emit(cur, tot, msg),
+            group_by_type=self.group_by_type,
         )
         self.finished_recover.emit(recovered, failures)
 
@@ -324,6 +331,19 @@ class TitusRecoveryMainWindow(QMainWindow):
         act_hex.triggered.connect(self._focus_hex_inspector)
         tools_menu.addAction(act_hex)
 
+        act_probe = QAction("Partition & Backup Header Probe...", self)
+        act_probe.triggered.connect(self.open_partition_probe_dialog)
+        tools_menu.addAction(act_probe)
+
+        act_imager = QAction("Non-Destructive Disk Imager (Sector Clone)...", self)
+        act_imager.triggered.connect(self.open_disk_imager_dialog)
+        tools_menu.addAction(act_imager)
+
+        act_raid = QAction("Virtual RAID Assembly (RAID-0/1/5/JBOD)...", self)
+        act_raid.triggered.connect(self.open_virtual_raid_dialog)
+        tools_menu.addAction(act_raid)
+
+        tools_menu.addSeparator()
         act_diag = QAction("Engine Diagnostics (Reclaim Rust / Python)", self)
         act_diag.triggered.connect(self.show_engine_diagnostics)
         tools_menu.addAction(act_diag)
@@ -530,17 +550,24 @@ class TitusRecoveryMainWindow(QMainWindow):
         btn_sel_val.clicked.connect(self.select_all_validated)
         top_row.addWidget(btn_sel_val)
 
+        self.group_by_type_chk = QCheckBox("Group into Folders")
+        self.group_by_type_chk.setToolTip("Organize recovered files into Filesystem_Metadata and Orphaned_Carved/<ext> subfolders")
+        top_row.addWidget(self.group_by_type_chk)
+
         top_row.addStretch(1)
         self.selection_summary_lbl = QLabel("0 selected (0 B)")
         self.selection_summary_lbl.setObjectName("BadgeCount")
         top_row.addWidget(self.selection_summary_lbl)
         layout.addLayout(top_row)
 
-        self.results_table = QTableWidget(0, 6)
+        self.results_tabs = QTabWidget()
+
+        self.results_table = QTableWidget(0, 7)
         self.results_table.setHorizontalHeaderLabels([
             "Sel",
             "Name",
             "Type",
+            "Layer",
             "Category",
             "Size",
             "Validation & Offset",
@@ -559,11 +586,22 @@ class TitusRecoveryMainWindow(QMainWindow):
         header.setSectionResizeMode(2, QHeaderView.ResizeMode.ResizeToContents)
         header.setSectionResizeMode(3, QHeaderView.ResizeMode.ResizeToContents)
         header.setSectionResizeMode(4, QHeaderView.ResizeMode.ResizeToContents)
-        header.setSectionResizeMode(5, QHeaderView.ResizeMode.Stretch)
+        header.setSectionResizeMode(5, QHeaderView.ResizeMode.ResizeToContents)
+        header.setSectionResizeMode(6, QHeaderView.ResizeMode.Stretch)
 
         self.results_table.itemSelectionChanged.connect(self._on_result_row_selected)
         self.results_table.itemChanged.connect(self._on_table_item_changed)
-        layout.addWidget(self.results_table, 1)
+        self.results_tabs.addTab(self.results_table, "Files Table")
+
+        self.results_tree = QTreeWidget()
+        self.results_tree.setHeaderLabels(["Folder / File", "Size", "Validation", "Offset"])
+        self.results_tree.setAlternatingRowColors(True)
+        self.results_tree.setVerticalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOn)
+        self.results_tree.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAsNeeded)
+        self.results_tree.itemSelectionChanged.connect(self._on_tree_item_selected)
+        self.results_tabs.addTab(self.results_tree, "Folder Tree (Metadata & Orphaned)")
+
+        layout.addWidget(self.results_tabs, 1)
         return panel
 
     # ------------------------------------------------------------------
@@ -783,6 +821,46 @@ class TitusRecoveryMainWindow(QMainWindow):
         for item in items:
             self._append_table_row(item)
         self._updating_table = False
+        self._populate_tree(items)
+
+    def _populate_tree(self, items: List[FoundFile]) -> None:
+        self.results_tree.clear()
+        fs_root = QTreeWidgetItem(["Filesystem Metadata", "", "", ""])
+        carved_root = QTreeWidgetItem(["Orphaned Carved (by Extension)", "", "", ""])
+        fs_buckets: dict[str, QTreeWidgetItem] = {}
+        carved_buckets: dict[str, QTreeWidgetItem] = {}
+
+        for item in items:
+            leaf = QTreeWidgetItem([
+                item.display_name,
+                format_bytes(item.size),
+                item.validation.label,
+                item.offset_hex,
+            ])
+            leaf.setData(0, Qt.ItemDataRole.UserRole, item)
+            if item.recovery_layer == "FS Metadata":
+                cat = item.category
+                if cat not in fs_buckets:
+                    bucket = QTreeWidgetItem([cat, "", "", ""])
+                    fs_buckets[cat] = bucket
+                    fs_root.addChild(bucket)
+                fs_buckets[cat].addChild(leaf)
+            else:
+                ext = f".{item.kind.lower()}"
+                if ext not in carved_buckets:
+                    bucket = QTreeWidgetItem([ext, "", "", ""])
+                    carved_buckets[ext] = bucket
+                    carved_root.addChild(bucket)
+                carved_buckets[ext].addChild(leaf)
+
+        if fs_root.childCount() > 0:
+            fs_root.setText(1, f"{sum(b.childCount() for b in fs_buckets.values())} files")
+            self.results_tree.addTopLevelItem(fs_root)
+            fs_root.setExpanded(True)
+        if carved_root.childCount() > 0:
+            carved_root.setText(1, f"{sum(b.childCount() for b in carved_buckets.values())} files")
+            self.results_tree.addTopLevelItem(carved_root)
+            carved_root.setExpanded(True)
 
     def _append_table_row(self, item: FoundFile) -> None:
         was_updating = self._updating_table
@@ -797,6 +875,10 @@ class TitusRecoveryMainWindow(QMainWindow):
 
         name_item = QTableWidgetItem(item.display_name)
         type_item = QTableWidgetItem(item.kind.upper())
+        layer_text = item.recovery_layer
+        if item.extents and len(item.extents) > 1:
+            layer_text = f"{layer_text} ({len(item.extents)} exts)"
+        layer_item = QTableWidgetItem(layer_text)
         cat_item = QTableWidgetItem(item.category)
         size_item = QTableWidgetItem(format_bytes(item.size))
         val_item = QTableWidgetItem(f"{item.validation.label} • {item.offset_hex}")
@@ -804,9 +886,10 @@ class TitusRecoveryMainWindow(QMainWindow):
         self.results_table.setItem(row, 0, chk_item)
         self.results_table.setItem(row, 1, name_item)
         self.results_table.setItem(row, 2, type_item)
-        self.results_table.setItem(row, 3, cat_item)
-        self.results_table.setItem(row, 4, size_item)
-        self.results_table.setItem(row, 5, val_item)
+        self.results_table.setItem(row, 3, layer_item)
+        self.results_table.setItem(row, 4, cat_item)
+        self.results_table.setItem(row, 5, size_item)
+        self.results_table.setItem(row, 6, val_item)
         self._updating_table = was_updating
 
     def _on_table_item_changed(self, tbl_item: QTableWidgetItem) -> None:
@@ -826,6 +909,14 @@ class TitusRecoveryMainWindow(QMainWindow):
         if chk is None:
             return
         found: Optional[FoundFile] = chk.data(Qt.ItemDataRole.UserRole)
+        if found is not None:
+            self.inspector.inspect_item(self.source_path, found)
+
+    def _on_tree_item_selected(self) -> None:
+        selected = self.results_tree.selectedItems()
+        if not selected:
+            return
+        found: Optional[FoundFile] = selected[0].data(0, Qt.ItemDataRole.UserRole)
         if found is not None:
             self.inspector.inspect_item(self.source_path, found)
 
@@ -888,6 +979,7 @@ class TitusRecoveryMainWindow(QMainWindow):
             source_path=self.source_path,
             dest_dir=self.dest_dir,
             items=selected,
+            group_by_type=self.group_by_type_chk.isChecked(),
             parent=self,
         )
         self._recover_worker.progress.connect(
@@ -989,6 +1081,28 @@ class TitusRecoveryMainWindow(QMainWindow):
         else:
             self.showMaximized()
             self.title_bar.set_maximized_state(True)
+
+    def open_disk_imager_dialog(self) -> None:
+        dlg = DiskImagerDialog(default_source=self.source_path, parent=self)
+        dlg.image_created.connect(self.mount_image_path)
+        dlg.exec()
+
+    def open_virtual_raid_dialog(self) -> None:
+        dlg = VirtualRaidDialog(parent=self)
+        dlg.raid_assembled.connect(self.mount_image_path)
+        dlg.exec()
+
+    def open_partition_probe_dialog(self) -> None:
+        if not self.source_path:
+            QMessageBox.information(self, "No Source Selected", "Select a drive or open a disk image first.")
+            return
+        try:
+            data = self.engine.probe_source(self.source_path)
+        except Exception as exc:
+            QMessageBox.warning(self, "Probe Failed", str(exc))
+            return
+        dlg = PartitionProbeDialog(data, parent=self)
+        dlg.exec()
 
     def relaunch_elevated(self) -> None:
         if is_admin():
