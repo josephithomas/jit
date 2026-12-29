@@ -28,13 +28,14 @@ from ..core.python_carver import format_hex_dump, read_sector_bytes
 class HexPreviewWidget(QFrame):
     """Bottom inspector offering Visual/Text Preview, Hex Sector Viewer, and File Metadata."""
 
-    def __init__(self, parent: QWidget | None = None):
+    def __init__(self, parent: QWidget | None = None, inspect_fn=None):
         super().__init__(parent)
         self.setObjectName("InspectorPanel")
         self._source_path: str = ""
         self._current_item: Optional[FoundFile] = None
         self._current_offset: int = 0
         self._sector_bytes: int = 512
+        self._inspect_fn = inspect_fn or read_sector_bytes
 
         layout = QVBoxLayout(self)
         layout.setContentsMargins(8, 6, 8, 8)
@@ -143,16 +144,29 @@ class HexPreviewWidget(QFrame):
         self._render_hex()
         self._render_details(item)
 
+    def _source_accessible(self, source_path: str) -> bool:
+        if not source_path:
+            return False
+        if source_path.startswith("\\\\.\\") or source_path.startswith("\\\\?\\") or source_path.startswith("/dev/"):
+            return True
+        return os.path.exists(source_path)
+
+    def _read_bytes(self, source_path: str, offset: int, length: int, item: Optional[FoundFile] = None) -> bytes:
+        if item is not None and item.resident_data is not None:
+            rel = max(0, offset - item.offset)
+            return item.resident_data[rel:rel + length]
+        return self._inspect_fn(source_path, offset, length)
+
     def _render_preview(self, source_path: str, item: FoundFile) -> None:
         self.preview_label.setPixmap(QPixmap())
-        if not source_path or not os.path.exists(source_path):
+        if item.resident_data is None and not self._source_accessible(source_path):
             self.preview_label.setText("Source not accessible for direct preview.")
             return
 
         kind = item.kind.lower()
         try:
             if kind in ("png", "jpg", "jpeg", "gif", "bmp", "webp", "ico") and item.size <= 16 * 1024 * 1024:
-                raw = read_sector_bytes(source_path, item.offset, item.size)
+                raw = self._read_bytes(source_path, item.offset, item.size, item)
                 pix = QPixmap()
                 if pix.loadFromData(raw):
                     scaled = pix.scaled(420, 220, Qt.AspectRatioMode.KeepAspectRatio, Qt.TransformationMode.SmoothTransformation)
@@ -162,12 +176,12 @@ class HexPreviewWidget(QFrame):
                 return
 
             if kind in ("txt", "csv", "json", "xml", "md", "html", "log", "pdf"):
-                sample = read_sector_bytes(source_path, item.offset, min(4096, item.size))
+                sample = self._read_bytes(source_path, item.offset, min(4096, item.size), item)
                 text = sample.decode("utf-8", errors="replace")
                 self.preview_label.setText(text[:1500])
                 return
 
-            sample = read_sector_bytes(source_path, item.offset, min(128, item.size))
+            sample = self._read_bytes(source_path, item.offset, min(128, item.size), item)
             hex_sig = " ".join(f"{b:02X}" for b in sample[:16])
             self.preview_label.setText(
                 f"{item.display_name}\nType: {kind.upper()} ({item.category})\n"
@@ -180,11 +194,11 @@ class HexPreviewWidget(QFrame):
 
     def _render_hex(self) -> None:
         self.offset_lbl.setText(f"Offset: 0x{self._current_offset:08X} ({self._current_offset:,} B)")
-        if not self._source_path or not os.path.exists(self._source_path):
+        if (self._current_item is None or self._current_item.resident_data is None) and not self._source_accessible(self._source_path):
             self.hex_view.setPlainText("(source path unavailable for direct sector read)")
             return
         try:
-            data = read_sector_bytes(self._source_path, self._current_offset, self._sector_bytes)
+            data = self._read_bytes(self._source_path, self._current_offset, self._sector_bytes, self._current_item)
             self.hex_view.setPlainText(format_hex_dump(data, base_offset=self._current_offset))
         except OSError as exc:
             self.hex_view.setPlainText(f"Sector read error: {exc}")

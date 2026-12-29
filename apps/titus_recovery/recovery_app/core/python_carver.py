@@ -446,6 +446,13 @@ def recover_item(source_path: str, dest_dir: str, item: FoundFile) -> str:
     raw_dev = _is_raw_device(source_path)
 
     try:
+        if item.resident_data is not None:
+            with open(tmp_path, "wb") as dst:
+                dst.write(item.resident_data)
+            os.replace(tmp_path, out_path)
+            item.recovered_path = out_path
+            return out_path
+
         with open(source_path, "rb", buffering=0 if raw_dev else -1) as src, open(tmp_path, "wb") as dst:
             if item.extents:
                 written = 0
@@ -515,53 +522,121 @@ def format_hex_dump(data: bytes, base_offset: int = 0, width: int = 16) -> str:
 
 
 def create_demo_disk_image(output_path: str) -> str:
-    """Generate a safe, realistic sample raw disk image (.img) containing recoverable files."""
+    """Generate a safe, realistic sample raw disk image (.img) containing valid openable files."""
+    import math as _math
+    import sqlite3 as _sqlite3
     import struct as _st
+    import tempfile as _tf
     import zlib as _zl
 
-    def _make_png(w: int = 16, h: int = 16) -> bytes:
+    def _make_png(w: int = 64, h: int = 64) -> bytes:
         def _chunk(tag: bytes, payload: bytes) -> bytes:
             return _st.pack(">I", len(payload)) + tag + payload + _st.pack(">I", _zl.crc32(tag + payload) & 0xFFFFFFFF)
 
-        # Build flat RGB scanlines cleanly
         rows = bytearray()
         for y in range(h):
             rows.append(0)
             for x in range(w):
-                rows.extend([(x * 16) % 256, (y * 16) % 256, 210])
+                rows.extend([int(37 + x * 3) % 256, int(99 + y * 2) % 256, 235])
         ihdr = _st.pack(">IIBBBBB", w, h, 8, 2, 0, 0, 0)
         idat = _zl.compress(bytes(rows))
         return b"\x89PNG\r\n\x1a\n" + _chunk(b"IHDR", ihdr) + _chunk(b"IDAT", idat) + _chunk(b"IEND", b"")
 
+    def _make_pdf() -> bytes:
+        stream_data = (
+            b"BT\n/F1 18 Tf\n72 720 Td\n"
+            b"(Titus Recovery Software - Recovered Demo PDF) Tj\n"
+            b"0 -28 Td\n/F1 12 Tf\n"
+            b"(This PDF was carved cleanly from titus_demo_disk.img.) Tj\nET\n"
+        )
+        objects = [
+            b"1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n",
+            b"2 0 obj\n<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n",
+            b"3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >>\nendobj\n",
+            b"4 0 obj\n<< /Length " + str(len(stream_data)).encode("ascii") + b" >>\nstream\n" + stream_data + b"endstream\nendobj\n",
+            b"5 0 obj\n<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>\nendobj\n",
+        ]
+        pdf = bytearray(b"%PDF-1.4\n")
+        offsets = []
+        for obj in objects:
+            offsets.append(len(pdf))
+            pdf.extend(obj)
+        xref_start = len(pdf)
+        pdf.extend(f"xref\n0 {len(objects) + 1}\n0000000000 65535 f \n".encode("ascii"))
+        for off in offsets:
+            pdf.extend(f"{off:010d} 00000 n \n".encode("ascii"))
+        pdf.extend(
+            f"trailer\n<< /Size {len(objects) + 1} /Root 1 0 R >>\nstartxref\n{xref_start}\n%%EOF\n".encode("ascii")
+        )
+        return bytes(pdf)
+
     def _make_wav() -> bytes:
-        samples = b"\x00\x10\x00\x20\x00\x30\x00\x10" * 64
+        sample_rate = 8000
+        num_samples = 2000  # 0.25s 440Hz audible tone
+        samples = bytearray()
+        for i in range(num_samples):
+            val = int(12000 * _math.sin(2 * _math.pi * 440 * i / sample_rate))
+            samples.extend(_st.pack("<h", val))
         riff_size = 36 + len(samples)
         return (
             b"RIFF"
             + _st.pack("<I", riff_size)
             + b"WAVEfmt "
-            + _st.pack("<IHHIIHH", 16, 1, 1, 8000, 16000, 2, 16)
+            + _st.pack("<IHHIIHH", 16, 1, 1, sample_rate, sample_rate * 2, 2, 16)
             + b"data"
             + _st.pack("<I", len(samples))
-            + samples
+            + bytes(samples)
         )
 
     def _make_docx() -> bytes:
         buf = io.BytesIO()
+        content_types = (
+            '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+            '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">'
+            '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>'
+            '<Default Extension="xml" ContentType="application/xml"/>'
+            '<Override PartName="/word/document.xml" '
+            'ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/>'
+            '</Types>'
+        )
+        rels = (
+            '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+            '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'
+            '<Relationship Id="rId1" '
+            'Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" '
+            'Target="word/document.xml"/>'
+            '</Relationships>'
+        )
+        doc_xml = (
+            '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+            '<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">'
+            '<w:body><w:p><w:r><w:t>'
+            'Titus Recovery Software - Verified Demo Word Document'
+            '</w:t></w:r></w:p></w:body></w:document>'
+        )
         with zipfile.ZipFile(buf, "w", compression=zipfile.ZIP_DEFLATED) as zf:
-            zf.writestr("[Content_Types].xml", "<Types/>")
-            zf.writestr("word/document.xml", "<w:document><w:body><w:p><w:r><w:t>Titus Recovery Demo Doc</w:t></w:r></w:p></w:body></w:document>")
+            zf.writestr("[Content_Types].xml", content_types)
+            zf.writestr("_rels/.rels", rels)
+            zf.writestr("word/document.xml", doc_xml)
         return buf.getvalue()
 
     def _make_sqlite() -> bytes:
-        page = bytearray(512)
-        page[:16] = b"SQLite format 3\x00"
-        _st.pack_into(">H", page, 16, 512)
-        _st.pack_into(">I", page, 28, 1)
-        return bytes(page)
+        with _tf.NamedTemporaryFile(suffix=".sqlite", delete=False) as tf:
+            tmp_db = tf.name
+        try:
+            conn = _sqlite3.connect(tmp_db)
+            conn.execute("CREATE TABLE recovered_notes (id INTEGER PRIMARY KEY, note TEXT)")
+            conn.execute("INSERT INTO recovered_notes (note) VALUES ('Titus Recovery Software Demo Record')")
+            conn.commit()
+            conn.close()
+            with open(tmp_db, "rb") as fh:
+                return fh.read()
+        finally:
+            if os.path.exists(tmp_db):
+                os.remove(tmp_db)
 
-    pdf_bytes = b"%PDF-1.7\n1 0 obj\n<< /Type /Catalog >>\nendobj\n%%EOF\n"
-    png_bytes = _make_png(24, 24)
+    pdf_bytes = _make_pdf()
+    png_bytes = _make_png(64, 64)
     wav_bytes = _make_wav()
     docx_bytes = _make_docx()
     sqlite_bytes = _make_sqlite()
@@ -571,7 +646,6 @@ def create_demo_disk_image(output_path: str) -> str:
     for payload in (png_bytes, pdf_bytes, wav_bytes, docx_bytes, sqlite_bytes):
         img.extend(b"\x00" * 512)
         img.extend(payload)
-        # Pad to 512-byte sector boundary
         rem = len(img) % 512
         if rem:
             img.extend(b"\x00" * (512 - rem))

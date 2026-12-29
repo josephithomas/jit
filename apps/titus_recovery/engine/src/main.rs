@@ -1,16 +1,16 @@
 //! JSON-lines CLI bridge wrapping `sudo-py-dev/reclaim` for Titus Recovery Software.
 
 use reclaim::{
-    Event, Found, ScanMedia, SourceReader, Validation, recover_reader, scan_reader,
-    scan_unused_reader,
+    Event, Found, NtfsMetadata, ScanMedia, SourceReader, Validation, recover_reader,
+    recover_unique, scan_reader, scan_unused_reader,
 };
-use serde_json::json;
+use serde_json::{Value, json};
 use std::{
     env,
     fs::File,
     io::{self, Read, Seek, SeekFrom, Write},
     path::{Path, PathBuf},
-    sync::atomic::AtomicBool,
+    sync::{Arc, atomic::AtomicBool},
 };
 
 fn is_raw_device_path(path: &Path) -> bool {
@@ -100,6 +100,37 @@ fn validation_key(v: Validation) -> &'static str {
     }
 }
 
+fn parse_validation(s: &str) -> Validation {
+    match s {
+        "ImageDecoded" => Validation::ImageDecoded,
+        "MetadataChecked" => Validation::MetadataChecked,
+        "StructureChecked" => Validation::StructureChecked,
+        _ => Validation::Unverified,
+    }
+}
+
+fn encode_hex(bytes: &[u8]) -> String {
+    let mut out = String::with_capacity(bytes.len() * 2);
+    for b in bytes {
+        use std::fmt::Write as _;
+        let _ = write!(out, "{b:02x}");
+    }
+    out
+}
+
+fn decode_hex(hex: &str) -> Option<Vec<u8>> {
+    let clean = hex.trim();
+    if clean.len() % 2 != 0 {
+        return None;
+    }
+    let mut out = Vec::with_capacity(clean.len() / 2);
+    for i in (0..clean.len()).step_by(2) {
+        let byte = u8::from_str_radix(clean.get(i..i + 2)?, 16).ok()?;
+        out.push(byte);
+    }
+    Some(out)
+}
+
 fn emit_event(event: Event, next_index: &mut usize) {
     match event {
         Event::Progress(bytes) => {
@@ -141,6 +172,7 @@ fn emit_event(event: Event, next_index: &mut usize) {
                     .map(|(off, len)| vec![*off, *len])
                     .collect::<Vec<_>>()
             });
+            let resident_hex = found.resident_data.as_ref().map(|b| encode_hex(b));
             println!(
                 "{}",
                 json!({
@@ -152,6 +184,7 @@ fn emit_event(event: Event, next_index: &mut usize) {
                     "validation": validation_key(found.validation),
                     "original_name": found.original_name,
                     "display_name": found.recovery_name(idx),
+                    "resident_hex": resident_hex,
                     "ntfs": ntfs_json,
                     "extents": extents_json,
                 })
@@ -192,7 +225,10 @@ fn cmd_scan(args: &[String]) -> Result<(), String> {
 
     let (file, alignment, known_size) = open_source_aligned(&source_path).map_err(|e| {
         if e.kind() == io::ErrorKind::PermissionDenied {
-            format!("Permission denied opening {}: Run Titus Recovery Software as Administrator.", source_path.display())
+            format!(
+                "Permission denied opening {}: Run Titus Recovery Software as Administrator.",
+                source_path.display()
+            )
         } else {
             e.to_string()
         }
@@ -261,7 +297,7 @@ fn cmd_inspect(args: &[String]) -> Result<(), String> {
     let mut buf = vec![0u8; length.min(65536)];
     let n = reader.read(&mut buf).map_err(|e| e.to_string())?;
     buf.truncate(n);
-    let hex: String = buf.iter().map(|b| format!("{b:02x}")).collect();
+    let hex = encode_hex(&buf);
     println!("{}", json!({ "offset": offset, "length": n, "hex": hex }));
     Ok(())
 }
@@ -324,6 +360,133 @@ fn cmd_recover_one(args: &[String]) -> Result<(), String> {
     Ok(())
 }
 
+fn cmd_recover_batch(args: &[String]) -> Result<(), String> {
+    let mut source: Option<PathBuf> = None;
+    let mut dest_dir: Option<PathBuf> = None;
+
+    let mut i = 0;
+    while i < args.len() {
+        match args[i].as_str() {
+            "--source" => {
+                i += 1;
+                source = args.get(i).map(PathBuf::from);
+            }
+            "--dest" => {
+                i += 1;
+                dest_dir = args.get(i).map(PathBuf::from);
+            }
+            _ => {}
+        }
+        i += 1;
+    }
+
+    let source_path = source.ok_or_else(|| "missing --source".to_string())?;
+    let dest_path = dest_dir.ok_or_else(|| "missing --dest".to_string())?;
+    std::fs::create_dir_all(&dest_path).map_err(|e| e.to_string())?;
+
+    let mut stdin_buf = String::new();
+    io::stdin().read_to_string(&mut stdin_buf).map_err(|e| e.to_string())?;
+    let manifest: Vec<Value> = serde_json::from_str(&stdin_buf).map_err(|e| e.to_string())?;
+
+    let (file, alignment, known_size) = open_source_aligned(&source_path).map_err(|e| {
+        if e.kind() == io::ErrorKind::PermissionDenied {
+            format!(
+                "Permission denied opening {}: Run Titus Recovery Software as Administrator.",
+                source_path.display()
+            )
+        } else {
+            e.to_string()
+        }
+    })?;
+    let mut reader = SourceReader::new(file, alignment, known_size).map_err(|e| e.to_string())?;
+
+    for item in manifest {
+        let index = item.get("index").and_then(Value::as_u64).unwrap_or(1) as usize;
+        let offset = item.get("offset").and_then(Value::as_u64).unwrap_or(0);
+        let size = item.get("size").and_then(Value::as_u64).unwrap_or(0);
+        let kind_str = item
+            .get("kind")
+            .and_then(Value::as_str)
+            .unwrap_or("bin")
+            .to_string();
+        let static_kind: &'static str = Box::leak(kind_str.into_boxed_str());
+        let val_str = item
+            .get("validation")
+            .and_then(Value::as_str)
+            .unwrap_or("StructureChecked");
+        let original_name = item
+            .get("original_name")
+            .and_then(Value::as_str)
+            .map(ToOwned::to_owned);
+        let resident_data = item
+            .get("resident_hex")
+            .and_then(Value::as_str)
+            .and_then(decode_hex)
+            .map(Arc::<[u8]>::from);
+        let extents = item
+            .get("extents")
+            .and_then(Value::as_array)
+            .map(|arr| {
+                arr.iter()
+                    .filter_map(|pair| {
+                        let a = pair.as_array()?;
+                        Some((a.first()?.as_u64()?, a.get(1)?.as_u64()?))
+                    })
+                    .collect::<Vec<_>>()
+            })
+            .filter(|v| !v.is_empty())
+            .map(Arc::<[(u64, u64)]>::from);
+        let ntfs = item.get("ntfs").and_then(Value::as_object).map(|m| NtfsMetadata {
+            created: m.get("created").and_then(Value::as_i64),
+            modified: m.get("modified").and_then(Value::as_i64),
+            record_changed: m.get("record_changed").and_then(Value::as_i64),
+            accessed: m.get("accessed").and_then(Value::as_i64),
+            record_number: m.get("record_number").and_then(Value::as_u64).unwrap_or(0) as u32,
+            sequence_number: m.get("sequence_number").and_then(Value::as_u64).unwrap_or(0) as u16,
+        });
+
+        let found = Found {
+            offset,
+            size,
+            kind: static_kind,
+            selected: true,
+            validation: parse_validation(val_str),
+            original_name,
+            resident_data,
+            ntfs,
+            extents,
+        };
+        let label = found.recovery_name(index);
+        match recover_unique(&mut reader, &dest_path, &found, index) {
+            Ok(out_path) => {
+                println!(
+                    "{}",
+                    json!({
+                        "event": "recovered",
+                        "index": index,
+                        "name": label,
+                        "path": out_path,
+                    })
+                );
+            }
+            Err(err) => {
+                println!(
+                    "{}",
+                    json!({
+                        "event": "failed",
+                        "index": index,
+                        "name": label,
+                        "error": err.to_string(),
+                    })
+                );
+            }
+        }
+        let _ = io::stdout().flush();
+    }
+
+    Ok(())
+}
+
 fn main() {
     let args: Vec<String> = env::args().skip(1).collect();
     let result = match args.first().map(String::as_str) {
@@ -334,8 +497,9 @@ fn main() {
         Some("scan") => cmd_scan(&args[1..]),
         Some("inspect") => cmd_inspect(&args[1..]),
         Some("recover-one") => cmd_recover_one(&args[1..]),
+        Some("recover-batch") => cmd_recover_batch(&args[1..]),
         _ => {
-            eprintln!("Usage: titus-reclaim-engine <categories|scan|inspect|recover-one> [options]");
+            eprintln!("Usage: titus-reclaim-engine <categories|scan|inspect|recover-one|recover-batch> [options]");
             Err("unknown or missing subcommand".to_string())
         }
     };

@@ -164,6 +164,7 @@ class FoundFile:
     selected: bool = False
     ntfs: Optional[NtfsMetadata] = None
     extents: Optional[List[Tuple[int, int]]] = None
+    resident_data: Optional[bytes] = None
     source_path: Optional[str] = None
     recovered_path: Optional[str] = None
 

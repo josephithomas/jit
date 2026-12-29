@@ -110,6 +110,13 @@ def parse_reclaim_json_event(
         if isinstance(extents_raw, list):
             extents = [(int(pair[0]), int(pair[1])) for pair in extents_raw if len(pair) == 2]
 
+        resident_hex = payload.get("resident_hex")
+        resident_data = (
+            bytes.fromhex(resident_hex)
+            if isinstance(resident_hex, str) and resident_hex
+            else None
+        )
+
         found = FoundFile(
             index=next_index,
             offset=int(payload.get("offset", 0)),
@@ -119,6 +126,7 @@ def parse_reclaim_json_event(
             original_name=payload.get("original_name"),
             ntfs=ntfs,
             extents=extents,
+            resident_data=resident_data,
             source_path=source_path,
         )
         return "found", found
@@ -291,6 +299,14 @@ class RecoveryEngine:
         progress_cb: Optional[Callable[[int, int, str], None]] = None,
     ) -> Tuple[List[str], List[Tuple[str, str]]]:
         """Recover selected items safely into `dest_dir` without overwriting existing files."""
+        if self.reclaim_bin and items:
+            try:
+                return self._recover_with_rust(source_path, dest_dir, items, progress_cb)
+            except PermissionError:
+                raise
+            except Exception:
+                pass
+
         recovered_paths: List[str] = []
         failures: List[Tuple[str, str]] = []
         total = len(items)
@@ -308,7 +324,114 @@ class RecoveryEngine:
 
         return recovered_paths, failures
 
+    def _recover_with_rust(
+        self,
+        source_path: str,
+        dest_dir: str,
+        items: List[FoundFile],
+        progress_cb: Optional[Callable[[int, int, str], None]] = None,
+    ) -> Tuple[List[str], List[Tuple[str, str]]]:
+        assert self.reclaim_bin is not None
+        os.makedirs(dest_dir, exist_ok=True)
+        manifest = []
+        by_index = {}
+        for item in items:
+            by_index[item.index] = item
+            manifest.append({
+                "index": item.index,
+                "offset": item.offset,
+                "size": item.size,
+                "kind": item.kind,
+                "validation": item.validation.value,
+                "original_name": item.original_name,
+                "resident_hex": item.resident_data.hex() if item.resident_data else None,
+                "extents": [list(p) for p in item.extents] if item.extents else None,
+                "ntfs": (
+                    {
+                        "created": item.ntfs.created,
+                        "modified": item.ntfs.modified,
+                        "record_changed": item.ntfs.record_changed,
+                        "accessed": item.ntfs.accessed,
+                        "record_number": item.ntfs.record_number,
+                        "sequence_number": item.ntfs.sequence_number,
+                    }
+                    if item.ntfs
+                    else None
+                ),
+            })
+
+        proc = subprocess.run(
+            [self.reclaim_bin, "recover-batch", "--source", source_path, "--dest", dest_dir],
+            input=json.dumps(manifest),
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        if proc.returncode != 0 and not proc.stdout.strip():
+            err_text = proc.stderr.strip()
+            low_err = err_text.lower()
+            if (
+                "permission denied" in low_err
+                or "access is denied" in low_err
+                or "administrator" in low_err
+                or "os error 5" in low_err
+            ):
+                raise PermissionError(err_text)
+            raise RuntimeError(err_text or f"recover-batch exited with {proc.returncode}")
+
+        recovered_paths: List[str] = []
+        failures: List[Tuple[str, str]] = []
+        total = len(items)
+        done_count = 0
+        for raw_line in proc.stdout.splitlines():
+            line = raw_line.strip()
+            if not line:
+                continue
+            ev = json.loads(line)
+            done_count += 1
+            if ev.get("event") == "recovered":
+                out_path = str(ev.get("path", ""))
+                recovered_paths.append(out_path)
+                it = by_index.get(int(ev.get("index", -1)))
+                if it is not None:
+                    it.recovered_path = out_path
+                if progress_cb:
+                    progress_cb(done_count, total, f"Recovered {os.path.basename(out_path)}")
+            elif ev.get("event") == "failed":
+                name = str(ev.get("name", "file"))
+                err = str(ev.get("error", "recovery error"))
+                failures.append((name, err))
+                if progress_cb:
+                    progress_cb(done_count, total, f"Failed {name}: {err}")
+
+        return recovered_paths, failures
+
     def inspect_bytes(self, source_path: str, offset: int, length: int = 512) -> bytes:
+        if self.reclaim_bin and (source_path.startswith("\\\\.\\") or source_path.startswith("/dev/")):
+            try:
+                proc = subprocess.run(
+                    [
+                        self.reclaim_bin,
+                        "inspect",
+                        "--source",
+                        source_path,
+                        "--offset",
+                        str(offset),
+                        "--length",
+                        str(length),
+                    ],
+                    capture_output=True,
+                    text=True,
+                    timeout=5,
+                    check=False,
+                )
+                if proc.returncode == 0 and proc.stdout.strip():
+                    payload = json.loads(proc.stdout.strip())
+                    hex_str = payload.get("hex", "")
+                    if isinstance(hex_str, str):
+                        return bytes.fromhex(hex_str)
+            except Exception:
+                pass
         return read_sector_bytes(source_path, offset, length)
 
 

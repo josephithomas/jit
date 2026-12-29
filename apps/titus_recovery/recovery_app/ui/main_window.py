@@ -432,7 +432,7 @@ class TitusRecoveryMainWindow(QMainWindow):
         self.results_panel = self._build_results_panel()
         center_splitter.addWidget(self.results_panel)
 
-        self.inspector = HexPreviewWidget(self)
+        self.inspector = HexPreviewWidget(self, inspect_fn=self.engine.inspect_bytes)
         center_splitter.addWidget(self.inspector)
         center_splitter.setStretchFactor(0, 3)
         center_splitter.setStretchFactor(1, 2)

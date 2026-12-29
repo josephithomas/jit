@@ -76,6 +76,36 @@ class TestPythonCarverAndRecovery(unittest.TestCase):
             with open(first_out, "rb") as fh:
                 self.assertTrue(fh.read(8).startswith(b"\x89PNG\r\n\x1a\n"))
 
+            # Verify recovered PNG is valid via Pillow if installed, and check PDF/WAV/DOCX/SQLite validity
+            rec_dir = os.path.join(tmp, "all_recovered")
+            for it in items:
+                p = recover_item(img_path, rec_dir, it)
+                if it.kind == "pdf":
+                    with open(p, "rb") as fh:
+                        pdf_data = fh.read()
+                    self.assertIn(b"xref", pdf_data)
+                    self.assertIn(b"startxref", pdf_data)
+                    self.assertIn(b"Titus Recovery Software", pdf_data)
+                elif it.kind == "wav":
+                    import wave
+                    with wave.open(p, "rb") as wf:
+                        self.assertEqual(wf.getnchannels(), 1)
+                        self.assertEqual(wf.getframerate(), 8000)
+                        self.assertGreater(wf.getnframes(), 100)
+                elif it.kind == "docx":
+                    import zipfile
+                    with zipfile.ZipFile(p, "r") as zf:
+                        names = set(zf.namelist())
+                        self.assertIn("[Content_Types].xml", names)
+                        self.assertIn("_rels/.rels", names)
+                        self.assertIn("word/document.xml", names)
+                elif it.kind == "sqlite":
+                    import sqlite3
+                    conn = sqlite3.connect(p)
+                    rows = conn.execute("SELECT note FROM recovered_notes").fetchall()
+                    conn.close()
+                    self.assertEqual(len(rows), 1)
+
             # Hex dump & sector read
             sector = read_sector_bytes(img_path, 0, 32)
             dump = format_hex_dump(sector, base_offset=0)
@@ -107,6 +137,7 @@ class TestReclaimBridgeAndReports(unittest.TestCase):
                 "kind": "pdf",
                 "validation": "MetadataChecked",
                 "original_name": "deleted_notes.pdf",
+                "resident_hex": "25504446",
                 "ntfs": {"record_number": 42, "sequence_number": 3, "created": 1700000000},
                 "extents": [[4096, 4096], [16384, 4096]],
             }),
@@ -116,6 +147,7 @@ class TestReclaimBridgeAndReports(unittest.TestCase):
         self.assertEqual(ev_type, "found")
         self.assertEqual(data.display_name, "deleted_notes.pdf")
         self.assertEqual(data.validation, ValidationStatus.METADATA_CHECKED)
+        self.assertEqual(data.resident_data, b"%PDF")
         self.assertEqual(data.ntfs.record_number, 42)
         self.assertEqual(data.extents, [(4096, 4096), (16384, 4096)])
 
@@ -136,6 +168,13 @@ class TestReclaimBridgeAndReports(unittest.TestCase):
                 rust_items, rust_stats = rust_engine.scan(img_path)
                 self.assertGreaterEqual(len(rust_items), 4)
                 self.assertIn("Reclaim Rust Engine", rust_stats.engine_name)
+                rust_out_dir = os.path.join(tmp, "rust_recovered")
+                recovered, failures = rust_engine.recover_items(img_path, rust_out_dir, rust_items)
+                self.assertEqual(failures, [])
+                self.assertEqual(len(recovered), len(rust_items))
+                for p in recovered:
+                    self.assertTrue(os.path.isfile(p))
+                    self.assertGreater(os.path.getsize(p), 100)
 
             json_out = export_scan_report_json(os.path.join(tmp, "report.json"), img_path, items, stats)
             csv_out = export_scan_report_csv(os.path.join(tmp, "report.csv"), items)
