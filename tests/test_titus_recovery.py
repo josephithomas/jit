@@ -126,6 +126,13 @@ class TestPythonCarverAndRecovery(unittest.TestCase):
         q_text = SearchQuery(text="report")
         self.assertEqual([f.kind for f in filter_and_sort_files(items, q_text)], ["pdf"])
 
+        items_with_dll = items + [
+            FoundFile(index=4, offset=8192, size=150000, kind="dll"),
+            FoundFile(index=5, offset=9000, size=512, kind="png"),
+        ]
+        q_useful = SearchQuery(hide_system_and_tiny=True)
+        self.assertEqual([f.index for f in filter_and_sort_files(items_with_dll, q_useful)], [2, 1, 3])
+
 
 class TestReclaimBridgeAndReports(unittest.TestCase):
     def test_parse_reclaim_json_events(self):

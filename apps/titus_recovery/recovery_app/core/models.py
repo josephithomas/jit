@@ -222,6 +222,9 @@ class ScanStats:
         return (self.bytes_scanned / (1024 * 1024)) / self.elapsed_seconds
 
 
+_SYSTEM_BINARY_KINDS = {"dll", "ole", "elf", "dex", "msp", "mst", "swf"}
+
+
 @dataclass
 class SearchQuery:
     text: str = ""
@@ -229,10 +232,15 @@ class SearchQuery:
     validation_filter: str = "ALL"  # ALL, VALIDATED, ImageDecoded, MetadataChecked, StructureChecked, Unverified
     min_size_bytes: int = 0
     sort_by: str = "offset"  # offset, size_desc, size_asc, name, kind, confidence
+    hide_system_and_tiny: bool = False
 
     def matches(self, item: FoundFile) -> bool:
         if self.category_index > 0 and category_index(item.kind) != self.category_index:
             return False
+
+        if self.hide_system_and_tiny:
+            if item.kind.lower() in _SYSTEM_BINARY_KINDS or item.size < 4096:
+                return False
 
         if self.validation_filter == "VALIDATED":
             if item.validation == ValidationStatus.UNVERIFIED:

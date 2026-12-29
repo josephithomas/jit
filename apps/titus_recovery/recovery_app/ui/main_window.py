@@ -79,6 +79,7 @@ class ScanWorker(QThread):
         source_path: str,
         media: ScanMedia,
         unused_only: bool,
+        total_bytes_hint: int = 0,
         parent=None,
     ):
         super().__init__(parent)
@@ -86,6 +87,7 @@ class ScanWorker(QThread):
         self.source_path = source_path
         self.media = media
         self.unused_only = unused_only
+        self.total_bytes_hint = total_bytes_hint
         self.cancel_event = threading.Event()
         self._start = time.monotonic()
 
@@ -98,6 +100,7 @@ class ScanWorker(QThread):
                 source_path=self.source_path,
                 media=self.media,
                 unused_only=self.unused_only,
+                total_bytes_hint=self.total_bytes_hint,
                 cancel_event=self.cancel_event,
                 progress_cb=lambda cur, tot: self.progress.emit(
                     cur, tot, max(0.01, time.monotonic() - self._start)
@@ -181,6 +184,7 @@ class TitusRecoveryMainWindow(QMainWindow):
         self.drives: List[DriveInfo] = []
         self.custom_images: List[DriveInfo] = []
         self.source_path: str = ""
+        self._selected_drive_size: int = 0
         self.dest_dir: str = ""
         self.all_found: List[FoundFile] = []
         self.filtered_found: List[FoundFile] = []
@@ -386,8 +390,12 @@ class TitusRecoveryMainWindow(QMainWindow):
 
         tb.addWidget(QLabel(" Mode: "))
         self.tb_mode_combo = QComboBox()
-        self.tb_mode_combo.addItem("Deep Signature Scan", False)
-        self.tb_mode_combo.addItem("Unused Space (FS Map)", True)
+        self.tb_mode_combo.addItem("Deleted Files + Free Space (FS Map)", True)
+        self.tb_mode_combo.addItem("Deep Signature Scan (All Sectors)", False)
+        self.tb_mode_combo.setToolTip(
+            "Deleted Files + Free Space scans NTFS MFT/FAT/ext metadata & unallocated clusters (best for drives). "
+            "Deep Signature Scan carves every sector (best for formatted/raw disk images)."
+        )
         tb.addWidget(self.tb_mode_combo)
 
         tb.addSeparator()
@@ -502,13 +510,13 @@ class TitusRecoveryMainWindow(QMainWindow):
         # Drive / Destination quick controls inside a scrollable info box
         info_scroll = QScrollArea()
         info_scroll.setWidgetResizable(True)
-        info_scroll.setFixedHeight(145)
+        info_scroll.setFixedHeight(182)
         info_scroll.setVerticalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAsNeeded)
         info_scroll.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAsNeeded)
 
         info_inner = QWidget()
         info_layout = QVBoxLayout(info_inner)
-        info_layout.setContentsMargins(6, 6, 6, 6)
+        info_layout.setContentsMargins(6, 6, 6, 8)
         info_layout.setSpacing(6)
 
         self.drive_info_lbl = QLabel("Select a drive or open a disk image (.img/.dd/.raw).")
@@ -599,7 +607,7 @@ class TitusRecoveryMainWindow(QMainWindow):
         self.results_tree.setVerticalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOn)
         self.results_tree.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAsNeeded)
         self.results_tree.itemSelectionChanged.connect(self._on_tree_item_selected)
-        self.results_tabs.addTab(self.results_tree, "Folder Tree (Metadata & Orphaned)")
+        self.results_tabs.addTab(self.results_tree, "Folder Tree (Metadata && Orphaned)")
 
         layout.addWidget(self.results_tabs, 1)
         return panel
@@ -659,6 +667,7 @@ class TitusRecoveryMainWindow(QMainWindow):
             return
         drv: DriveInfo = item.data(Qt.ItemDataRole.UserRole)
         self.source_path = drv.path
+        self._selected_drive_size = drv.size
         self.title_bar.set_source_label(os.path.basename(drv.path) or drv.path)
         warn = "⚠️ System volume: read-only scan; save elsewhere." if drv.system else ""
         if not drv.scannable:
@@ -666,6 +675,11 @@ class TitusRecoveryMainWindow(QMainWindow):
         self.drive_info_lbl.setText(
             f"Path: {drv.path}\nType: {drv.kind}\nSize: {format_bytes(drv.size)}\nLocation: {drv.location}\n{warn}".strip()
         )
+        # Prefer FS Map mode on mounted formatted drives, Deep Signature Scan on raw .img files
+        if drv.is_image:
+            self.tb_mode_combo.setCurrentIndex(1)
+        else:
+            self.tb_mode_combo.setCurrentIndex(0)
         self._refresh_destination_safety()
 
     def open_disk_image_dialog(self) -> None:
@@ -748,6 +762,7 @@ class TitusRecoveryMainWindow(QMainWindow):
         self.all_found.clear()
         self.filtered_found.clear()
         self.results_table.setRowCount(0)
+        self.results_tree.clear()
         self.inspector.clear()
         self.progress_bar.setValue(0)
         self._set_scanning_ui(True)
@@ -757,6 +772,7 @@ class TitusRecoveryMainWindow(QMainWindow):
             source_path=self.source_path,
             media=media,
             unused_only=unused_only,
+            total_bytes_hint=self._selected_drive_size,
             parent=self,
         )
         self._scan_worker.progress.connect(self._on_scan_progress)
@@ -791,21 +807,60 @@ class TitusRecoveryMainWindow(QMainWindow):
         self.search_bar.update_match_counts(len(self.filtered_found), len(self.all_found))
         self._update_selection_summary()
 
-    def _on_scan_finished(self, items: List[FoundFile], stats: ScanStats, error: str) -> None:
+    def _on_scan_finished(
+        self,
+        items: List[FoundFile],
+        stats: ScanStats,
+        error: str,
+        permission_denied: bool = False,
+    ) -> None:
         self._set_scanning_ui(False)
         self.last_stats = stats
         if error:
+            if permission_denied:
+                self.status_msg_lbl.setText("Permission denied opening drive — Administrator privileges required")
+                if os.name == "nt" and not is_admin():
+                    ans = QMessageBox.warning(
+                        self,
+                        "Administrator Privileges Required",
+                        f"Windows denied read access to {self.source_path}.\n\n"
+                        "Raw drive scanning requires Administrator (UAC) privileges.\n"
+                        "Restart Titus Recovery Software as Administrator now?",
+                        QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
+                        QMessageBox.StandardButton.Yes,
+                    )
+                    if ans == QMessageBox.StandardButton.Yes:
+                        self.relaunch_elevated()
+                    return
+                QMessageBox.warning(
+                    self,
+                    "Permission Denied",
+                    f"Access denied opening {self.source_path}.\n\n"
+                    f"Details: {error}",
+                )
+                return
+
             self.status_msg_lbl.setText(f"Scan error: {error}")
             QMessageBox.critical(self, "Scan Error", error)
             return
 
         if items and not self.all_found:
             self.all_found = items
-        self.progress_bar.setValue(100 if not stats.cancelled else self.progress_bar.value())
+
+        if stats.cancelled:
+            pct = stats.progress_percent
+        elif stats.total_bytes > 0 and stats.bytes_scanned > 0:
+            pct = min(100, int((stats.bytes_scanned * 100) / stats.total_bytes))
+            if pct >= 99:
+                pct = 100
+        else:
+            pct = 100
+        self.progress_bar.setValue(pct)
         self.apply_filters(self.search_bar.current_query())
-        state_word = "Stopped" if stats.cancelled else "Completed"
+        state_word = "Stopped" if stats.cancelled else ("Partial Scan" if pct < 100 else "Completed")
+        fs_note = f" [{stats.filesystem}]" if stats.filesystem else ""
         self.status_msg_lbl.setText(
-            f"{state_word} • Found {len(self.all_found)} files in {stats.elapsed_seconds:.2f}s ({stats.engine_name})"
+            f"{state_word}{fs_note} • Found {len(self.all_found)} files in {stats.elapsed_seconds:.2f}s ({stats.engine_name})"
         )
 
     def apply_filters(self, query: Optional[SearchQuery] = None) -> None:

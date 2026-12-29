@@ -71,6 +71,9 @@ def parse_reclaim_json_event(
     payload = json.loads(line)
     kind = payload.get("event")
 
+    if kind == "source_info":
+        return "source_info", int(payload.get("size", 0))
+
     if kind == "progress":
         return "progress", int(payload.get("bytes", 0))
 
@@ -137,6 +140,10 @@ def parse_reclaim_json_event(
     return None, payload
 
 
+class _UnsupportedUnusedError(RuntimeError):
+    pass
+
+
 class RecoveryEngine:
     """High-level recovery facade backed by `reclaim` Rust CLI or Python Carver fallback."""
 
@@ -163,6 +170,7 @@ class RecoveryEngine:
         source_path: str,
         media: ScanMedia = ScanMedia.ALL,
         unused_only: bool = False,
+        total_bytes_hint: int = 0,
         cancel_event: Optional[threading.Event] = None,
         progress_cb: Optional[Callable[[int, int], None]] = None,
         found_cb: Optional[Callable[[FoundFile], None]] = None,
@@ -175,11 +183,31 @@ class RecoveryEngine:
                     source_path=source_path,
                     media=media,
                     unused_only=unused_only,
+                    total_bytes_hint=total_bytes_hint,
                     cancel_event=cancel_event,
                     progress_cb=progress_cb,
                     found_cb=found_cb,
                     status_cb=status_cb,
                 )
+            except _UnsupportedUnusedError:
+                if status_cb:
+                    status_cb("No filesystem map at offset 0 — switching to Deep Signature Scan")
+                try:
+                    return self._scan_with_rust(
+                        source_path=source_path,
+                        media=media,
+                        unused_only=False,
+                        total_bytes_hint=total_bytes_hint,
+                        cancel_event=cancel_event,
+                        progress_cb=progress_cb,
+                        found_cb=found_cb,
+                        status_cb=status_cb,
+                    )
+                except PermissionError:
+                    raise
+                except Exception as exc:
+                    if status_cb:
+                        status_cb(f"Rust engine fallback ({exc}); using built-in carver")
             except PermissionError:
                 raise
             except Exception as exc:
@@ -199,13 +227,14 @@ class RecoveryEngine:
         source_path: str,
         media: ScanMedia,
         unused_only: bool,
+        total_bytes_hint: int,
         cancel_event: Optional[threading.Event],
         progress_cb: Optional[Callable[[int, int], None]],
         found_cb: Optional[Callable[[FoundFile], None]],
         status_cb: Optional[Callable[[str], None]],
     ) -> Tuple[List[FoundFile], ScanStats]:
         assert self.reclaim_bin is not None
-        total_bytes = os.path.getsize(source_path) if os.path.isfile(source_path) else 0
+        total_bytes = total_bytes_hint or (os.path.getsize(source_path) if os.path.isfile(source_path) else 0)
         cmd = [
             self.reclaim_bin,
             "scan",
@@ -247,7 +276,11 @@ class RecoveryEngine:
                     next_index=len(items) + 1,
                     source_path=source_path,
                 )
-                if ev_type == "progress":
+                if ev_type == "source_info":
+                    sz = int(data)
+                    if sz > 0:
+                        stats.total_bytes = sz
+                elif ev_type == "progress":
                     stats.bytes_scanned = int(data)
                     if progress_cb:
                         progress_cb(stats.bytes_scanned, stats.total_bytes)
@@ -255,8 +288,10 @@ class RecoveryEngine:
                     bytes_val, fs_name = data
                     stats.unused_space_bytes = bytes_val
                     stats.filesystem = fs_name
+                    if bytes_val > 0:
+                        stats.total_bytes = bytes_val
                     if status_cb:
-                        status_cb(f"Detected {fs_name} filesystem ({bytes_val} unused bytes)")
+                        status_cb(f"Scanning {fs_name} metadata & free space ({bytes_val:,} B unallocated)")
                 elif ev_type == "unreadable":
                     stats.unreadable_ranges += 1
                 elif ev_type == "found":
@@ -266,6 +301,8 @@ class RecoveryEngine:
                         found_cb(data)
                 elif ev_type == "done":
                     if isinstance(data, dict) and data.get("error"):
+                        if data.get("unsupported"):
+                            raise _UnsupportedUnusedError(str(data["error"]))
                         raise RuntimeError(str(data["error"]))
         finally:
             try:
@@ -285,6 +322,8 @@ class RecoveryEngine:
                     or "os error 5" in low_err
                 ):
                     raise PermissionError(err_text)
+                if "unused-space scanning" in low_err or "unsupported" in low_err:
+                    raise _UnsupportedUnusedError(err_text)
                 raise RuntimeError(err_text or f"reclaim engine exited with code {ret}")
 
         stats.found_count = len(items)

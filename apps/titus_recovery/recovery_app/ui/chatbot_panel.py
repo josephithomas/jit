@@ -228,7 +228,20 @@ class ChatbotPanel(QFrame):
         )
         card_layout.addWidget(who)
 
-        body = QLabel(text)
+        import html as _html
+        import re as _re
+
+        escaped = _html.escape(text)
+        escaped = _re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", escaped)
+        escaped = _re.sub(
+            r"`([^`]+)`",
+            r"<code style='background-color:#1e293b;padding:1px 4px;border-radius:3px;'>\1</code>",
+            escaped,
+        )
+        escaped = escaped.replace("\n", "<br/>")
+
+        body = QLabel(escaped)
+        body.setTextFormat(Qt.TextFormat.RichText)
         body.setWordWrap(True)
         body.setTextInteractionFlags(Qt.TextInteractionFlag.TextSelectableByMouse)
         body.setStyleSheet("font-size: 12px; border: none; background: transparent;")

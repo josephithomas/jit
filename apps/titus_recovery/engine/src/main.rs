@@ -20,17 +20,47 @@ fn is_raw_device_path(path: &Path) -> bool {
 
 #[cfg(target_os = "windows")]
 fn open_source_aligned(path: &Path) -> io::Result<(File, usize, Option<u64>)> {
-    use std::os::windows::io::AsRawHandle;
-    use windows_sys::Win32::System::{
-        IO::DeviceIoControl,
-        Ioctl::{FSCTL_ALLOW_EXTENDED_DASD_IO, IOCTL_DISK_GET_LENGTH_INFO},
+    use std::os::windows::{
+        ffi::OsStrExt,
+        io::{AsRawHandle, FromRawHandle},
+    };
+    use windows_sys::Win32::{
+        Foundation::{GENERIC_READ, INVALID_HANDLE_VALUE},
+        Storage::FileSystem::{
+            CreateFileW, FILE_SHARE_DELETE, FILE_SHARE_READ, FILE_SHARE_WRITE,
+            IOCTL_VOLUME_GET_VOLUME_DISK_EXTENTS, OPEN_EXISTING,
+        },
+        System::{
+            IO::DeviceIoControl,
+            Ioctl::{
+                DISK_EXTENT, DISK_GEOMETRY_EX, FSCTL_ALLOW_EXTENDED_DASD_IO,
+                IOCTL_DISK_GET_DRIVE_GEOMETRY_EX, IOCTL_DISK_GET_LENGTH_INFO, VOLUME_DISK_EXTENTS,
+            },
+        },
     };
 
-    let file = File::open(path)?;
     if !is_raw_device_path(path) {
+        let file = File::open(path)?;
         let size = file.metadata().ok().map(|m| m.len());
         return Ok((file, 1, size));
     }
+
+    let wide: Vec<u16> = path.as_os_str().encode_wide().chain([0]).collect();
+    let handle = unsafe {
+        CreateFileW(
+            wide.as_ptr(),
+            GENERIC_READ,
+            FILE_SHARE_READ | FILE_SHARE_WRITE | FILE_SHARE_DELETE,
+            std::ptr::null(),
+            OPEN_EXISTING,
+            0,
+            std::ptr::null_mut(),
+        )
+    };
+    if handle == INVALID_HANDLE_VALUE {
+        return Err(io::Error::last_os_error());
+    }
+    let file = unsafe { File::from_raw_handle(handle) };
 
     let s = path.to_string_lossy();
     let is_volume_letter = matches!(
@@ -56,27 +86,104 @@ fn open_source_aligned(path: &Path) -> io::Result<(File, usize, Option<u64>)> {
         }
     }
 
-    let mut length_bytes: i64 = 0;
+    let mut size: Option<u64> = None;
+
+    // 1. For logical volumes (\\.\C:), IOCTL_VOLUME_GET_VOLUME_DISK_EXTENTS gives the exact partition length.
+    if is_volume_letter {
+        let mut ext_buf = vec![0u8; 4096];
+        let mut returned = 0u32;
+        let ok = unsafe {
+            DeviceIoControl(
+                file.as_raw_handle(),
+                IOCTL_VOLUME_GET_VOLUME_DISK_EXTENTS,
+                std::ptr::null(),
+                0,
+                ext_buf.as_mut_ptr().cast(),
+                ext_buf.len() as u32,
+                &raw mut returned,
+                std::ptr::null_mut(),
+            )
+        };
+        if ok != 0 {
+            let count_bytes = ext_buf.get(0..4).and_then(|b| b.try_into().ok()).map(u32::from_le_bytes).unwrap_or(0);
+            if count_bytes == 1 {
+                let len_off = std::mem::offset_of!(VOLUME_DISK_EXTENTS, Extents)
+                    + std::mem::offset_of!(DISK_EXTENT, ExtentLength);
+                if let Some(len) = ext_buf
+                    .get(len_off..len_off + 8)
+                    .and_then(|b| b.try_into().ok())
+                    .map(i64::from_le_bytes)
+                    && len > 0
+                {
+                    size = Some(len as u64);
+                }
+            }
+        }
+    }
+
+    // 2. Fallback to IOCTL_DISK_GET_LENGTH_INFO.
+    if size.is_none() {
+        let mut length_bytes: i64 = 0;
+        let mut returned = 0u32;
+        let ok = unsafe {
+            DeviceIoControl(
+                file.as_raw_handle(),
+                IOCTL_DISK_GET_LENGTH_INFO,
+                std::ptr::null(),
+                0,
+                (&raw mut length_bytes).cast(),
+                std::mem::size_of::<i64>() as u32,
+                &raw mut returned,
+                std::ptr::null_mut(),
+            )
+        };
+        if ok != 0 && length_bytes > 0 {
+            size = Some(length_bytes as u64);
+        }
+    }
+
+    // 3. Query physical/logical sector alignment via IOCTL_DISK_GET_DRIVE_GEOMETRY_EX.
+    let mut alignment = 4096usize;
+    let mut geom_buf = vec![0u8; 512];
     let mut returned = 0u32;
-    let ok = unsafe {
+    let ok_geom = unsafe {
         DeviceIoControl(
             file.as_raw_handle(),
-            IOCTL_DISK_GET_LENGTH_INFO,
+            IOCTL_DISK_GET_DRIVE_GEOMETRY_EX,
             std::ptr::null(),
             0,
-            (&raw mut length_bytes).cast(),
-            std::mem::size_of::<i64>() as u32,
+            geom_buf.as_mut_ptr().cast(),
+            geom_buf.len() as u32,
             &raw mut returned,
             std::ptr::null_mut(),
         )
     };
-    let size = if ok != 0 && length_bytes > 0 {
-        Some(length_bytes as u64)
-    } else {
-        None
-    };
+    if ok_geom != 0 {
+        let bps_off = std::mem::offset_of!(DISK_GEOMETRY_EX, Geometry)
+            + std::mem::offset_of!(windows_sys::Win32::System::Ioctl::DISK_GEOMETRY, BytesPerSector);
+        if let Some(bps) = geom_buf
+            .get(bps_off..bps_off + 4)
+            .and_then(|b| b.try_into().ok())
+            .map(u32::from_le_bytes)
+            && (bps as usize).is_power_of_two()
+            && (512..=65536).contains(&(bps as usize))
+        {
+            alignment = bps as usize;
+        }
+        if size.is_none() {
+            let ds_off = std::mem::offset_of!(DISK_GEOMETRY_EX, DiskSize);
+            if let Some(ds) = geom_buf
+                .get(ds_off..ds_off + 8)
+                .and_then(|b| b.try_into().ok())
+                .map(i64::from_le_bytes)
+                && ds > 0
+            {
+                size = Some(ds as u64);
+            }
+        }
+    }
 
-    Ok((file, 4096, size))
+    Ok((file, alignment, size))
 }
 
 #[cfg(not(target_os = "windows"))]
@@ -234,6 +341,15 @@ fn cmd_scan(args: &[String]) -> Result<(), String> {
         }
     })?;
     let mut reader = SourceReader::new(file, alignment, known_size).map_err(|e| e.to_string())?;
+    println!(
+        "{}",
+        json!({
+            "event": "source_info",
+            "size": known_size.unwrap_or(0),
+            "alignment": alignment,
+        })
+    );
+    let _ = io::stdout().flush();
 
     let res = if unused_only {
         let total = known_size.ok_or_else(|| {
@@ -259,7 +375,14 @@ fn cmd_scan(args: &[String]) -> Result<(), String> {
             Ok(())
         }
         Err(e) => {
-            println!("{}", json!({ "event": "done", "error": e.to_string() }));
+            println!(
+                "{}",
+                json!({
+                    "event": "done",
+                    "error": e.to_string(),
+                    "unsupported": e.kind() == io::ErrorKind::Unsupported,
+                })
+            );
             Err(e.to_string())
         }
     }

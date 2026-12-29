@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from PyQt6.QtCore import pyqtSignal
 from PyQt6.QtWidgets import (
+    QCheckBox,
     QComboBox,
     QHBoxLayout,
     QLabel,
@@ -35,7 +36,7 @@ class SearchFilterBar(QWidget):
         self.search_input = QLineEdit()
         self.search_input.setPlaceholderText("Filter by filename, extension (pdf, jpg, wav), offset (0x...), or validation...")
         self.search_input.setClearButtonEnabled(True)
-        self.search_input.setMinimumWidth(240)
+        self.search_input.setMinimumWidth(200)
         self.search_input.textChanged.connect(self._emit_query)
         layout.addWidget(self.search_input, 2)
 
@@ -59,12 +60,17 @@ class SearchFilterBar(QWidget):
 
         self.min_size_combo = QComboBox()
         self.min_size_combo.addItem("Any Size", 0)
-        self.min_size_combo.addItem(">= 1 KiB", 1024)
+        self.min_size_combo.addItem(">= 4 KiB", 4096)
         self.min_size_combo.addItem(">= 64 KiB", 64 * 1024)
         self.min_size_combo.addItem(">= 1 MiB", 1024 * 1024)
         self.min_size_combo.setToolTip("Minimum file size filter")
         self.min_size_combo.currentIndexChanged.connect(self._emit_query)
         layout.addWidget(self.min_size_combo)
+
+        self.useful_only_chk = QCheckBox("Hide DLLs && <4 KiB")
+        self.useful_only_chk.setToolTip("Hide OS DLL/OLE binaries and tiny fragments smaller than 4 KiB")
+        self.useful_only_chk.stateChanged.connect(self._emit_query)
+        layout.addWidget(self.useful_only_chk)
 
         self.sort_combo = QComboBox()
         self.sort_combo.addItem("Sort: Offset", "offset")
@@ -92,6 +98,7 @@ class SearchFilterBar(QWidget):
             validation_filter=str(self.validation_combo.currentData() or "ALL"),
             min_size_bytes=int(self.min_size_combo.currentData() or 0),
             sort_by=str(self.sort_combo.currentData() or "offset"),
+            hide_system_and_tiny=self.useful_only_chk.isChecked(),
         )
 
     def set_category_index(self, idx: int) -> None:
@@ -109,18 +116,21 @@ class SearchFilterBar(QWidget):
         self.validation_combo.blockSignals(True)
         self.min_size_combo.blockSignals(True)
         self.sort_combo.blockSignals(True)
+        self.useful_only_chk.blockSignals(True)
 
         self.search_input.clear()
         self.category_combo.setCurrentIndex(0)
         self.validation_combo.setCurrentIndex(0)
         self.min_size_combo.setCurrentIndex(0)
         self.sort_combo.setCurrentIndex(0)
+        self.useful_only_chk.setChecked(False)
 
         self.search_input.blockSignals(False)
         self.category_combo.blockSignals(False)
         self.validation_combo.blockSignals(False)
         self.min_size_combo.blockSignals(False)
         self.sort_combo.blockSignals(False)
+        self.useful_only_chk.blockSignals(False)
         self._emit_query()
 
     def update_match_counts(self, shown: int, total: int) -> None:
