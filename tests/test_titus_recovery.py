@@ -232,11 +232,16 @@ class TestPackagingAssets(unittest.TestCase):
             spec_text = fh.read()
         self.assertIn("Titus_Recovery_Software", spec_text)
         self.assertIn("app_icon.ico", spec_text)
+        self.assertIn("uac_admin=True", spec_text)
 
         with open(os.path.join(app_dir, "Titus_Recovery_Software.iss"), "r", encoding="utf-8") as fh:
             iss_text = fh.read()
         self.assertIn("Titus_Recovery_Software_Setup", iss_text)
         self.assertIn("Titus_Recovery_Software.exe", iss_text)
+        self.assertIn("PrivilegesRequired=admin", iss_text)
+
+        from recovery_app.core.drive_discovery import is_admin
+        self.assertIsInstance(is_admin(), bool)
 
 
 if __name__ == "__main__":

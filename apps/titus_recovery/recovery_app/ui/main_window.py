@@ -36,7 +36,7 @@ from PyQt6.QtWidgets import (
 )
 
 from ..core.chatbot_service import RecoveryContext
-from ..core.drive_discovery import discover_drives
+from ..core.drive_discovery import discover_drives, is_admin, relaunch_as_admin
 from ..core.models import (
     FILE_CATEGORIES,
     DriveInfo,
@@ -67,7 +67,7 @@ class ScanWorker(QThread):
     progress = pyqtSignal(int, int, float)  # bytes_scanned, total_bytes, elapsed
     item_found = pyqtSignal(object)  # FoundFile
     status_note = pyqtSignal(str)
-    finished_scan = pyqtSignal(list, object, str)  # items, stats, error
+    finished_scan = pyqtSignal(list, object, str, bool)  # items, stats, error, permission_denied
 
     def __init__(
         self,
@@ -101,9 +101,28 @@ class ScanWorker(QThread):
                 found_cb=lambda item: self.item_found.emit(item),
                 status_cb=lambda msg: self.status_note.emit(msg),
             )
-            self.finished_scan.emit(items, stats, "")
+            self.finished_scan.emit(items, stats, "", False)
+        except PermissionError as exc:
+            self.finished_scan.emit(
+                [],
+                ScanStats(engine_name=self.engine.active_backend_name),
+                str(exc),
+                True,
+            )
         except Exception as exc:
-            self.finished_scan.emit([], ScanStats(engine_name=self.engine.active_backend_name), str(exc))
+            low = str(exc).lower()
+            is_perm = (
+                "permission denied" in low
+                or "access is denied" in low
+                or "os error 5" in low
+                or "administrator" in low
+            )
+            self.finished_scan.emit(
+                [],
+                ScanStats(engine_name=self.engine.active_backend_name),
+                str(exc),
+                is_perm,
+            )
 
 
 class RecoverWorker(QThread):
@@ -180,6 +199,8 @@ class TitusRecoveryMainWindow(QMainWindow):
 
         self.title_bar = TitusTitleBar(self)
         self.title_bar.set_engine_label(self.engine.active_backend_name)
+        self.title_bar.set_admin_state(is_admin())
+        self.title_bar.admin_relaunch_requested.connect(self.relaunch_elevated)
         self.title_bar.toggle_theme_requested.connect(self.toggle_theme)
         self.title_bar.toggle_chatbot_requested.connect(self.toggle_chatbot_panel)
         self.title_bar.help_requested.connect(self.show_about_dialog)
@@ -306,6 +327,10 @@ class TitusRecoveryMainWindow(QMainWindow):
         act_diag = QAction("Engine Diagnostics (Reclaim Rust / Python)", self)
         act_diag.triggered.connect(self.show_engine_diagnostics)
         tools_menu.addAction(act_diag)
+
+        act_admin = QAction("Restart as Administrator (Raw Drive Access)", self)
+        act_admin.triggered.connect(self.relaunch_elevated)
+        tools_menu.addAction(act_admin)
 
         # Help Menu
         help_menu = mb.addMenu("&Help")
@@ -964,6 +989,30 @@ class TitusRecoveryMainWindow(QMainWindow):
         else:
             self.showMaximized()
             self.title_bar.set_maximized_state(True)
+
+    def relaunch_elevated(self) -> None:
+        if is_admin():
+            QMessageBox.information(
+                self,
+                "Administrator Active",
+                "Titus Recovery Software is already running with Administrator privileges.",
+            )
+            return
+        if os.name == "nt":
+            if relaunch_as_admin():
+                self.close()
+                return
+            QMessageBox.warning(
+                self,
+                "Elevation Cancelled",
+                "Could not elevate to Administrator. Right-click Titus_Recovery_Software.exe and choose 'Run as administrator'.",
+            )
+            return
+        QMessageBox.information(
+            self,
+            "Root Privileges Required",
+            "On Linux/macOS, launch with `sudo -E python run_recovery.py` to scan raw block devices (/dev/...), or open a .img/.dd disk image.",
+        )
 
     def show_engine_diagnostics(self) -> None:
         backend = self.engine.refresh_backend()

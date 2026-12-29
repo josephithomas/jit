@@ -172,6 +172,8 @@ class RecoveryEngine:
                     found_cb=found_cb,
                     status_cb=status_cb,
                 )
+            except PermissionError:
+                raise
             except Exception as exc:
                 if status_cb:
                     status_cb(f"Rust engine fallback ({exc}); using built-in carver")
@@ -267,6 +269,14 @@ class RecoveryEngine:
                 if proc.stderr is not None:
                     proc.stderr.close()
             if ret != 0 and not stats.cancelled and not items:
+                low_err = err_text.lower()
+                if (
+                    "permission denied" in low_err
+                    or "access is denied" in low_err
+                    or "administrator" in low_err
+                    or "os error 5" in low_err
+                ):
+                    raise PermissionError(err_text)
                 raise RuntimeError(err_text or f"reclaim engine exited with code {ret}")
 
         stats.found_count = len(items)

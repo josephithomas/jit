@@ -14,6 +14,7 @@ class TitusTitleBar(QWidget):
 
     toggle_chatbot_requested = pyqtSignal()
     toggle_theme_requested = pyqtSignal()
+    admin_relaunch_requested = pyqtSignal()
     help_requested = pyqtSignal()
     minimize_requested = pyqtSignal()
     maximize_restore_requested = pyqtSignal()
@@ -51,6 +52,13 @@ class TitusTitleBar(QWidget):
         layout.addWidget(self.source_pill)
 
         layout.addStretch(1)
+
+        # Admin Elevation Button / Badge
+        self.admin_btn = QPushButton("Run as Admin")
+        self.admin_btn.setObjectName("TitleToolBtn")
+        self.admin_btn.setToolTip("Restart Titus Recovery Software with Administrator access for raw drives")
+        self.admin_btn.clicked.connect(self.admin_relaunch_requested.emit)
+        layout.addWidget(self.admin_btn)
 
         # Quick Title-Bar Actions
         self.theme_btn = QPushButton("Theme")
@@ -97,6 +105,16 @@ class TitusTitleBar(QWidget):
 
     def set_source_label(self, text: str) -> None:
         self.source_pill.setText(text if text else "No source selected")
+
+    def set_admin_state(self, elevated: bool) -> None:
+        if elevated:
+            self.admin_btn.setText("Admin Active")
+            self.admin_btn.setEnabled(False)
+            self.admin_btn.setToolTip("Running with Administrator / root privileges for raw drive scanning")
+        else:
+            self.admin_btn.setText("Run as Admin")
+            self.admin_btn.setEnabled(True)
+            self.admin_btn.setToolTip("Restart Titus Recovery Software as Administrator to scan raw drives")
 
     def set_maximized_state(self, is_maximized: bool) -> None:
         self.max_btn.setText("❐" if is_maximized else "▢")

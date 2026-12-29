@@ -4589,6 +4589,7 @@ version = "0.1.0"
 dependencies = [
  "reclaim",
  "serde_json",
+ "windows-sys 0.61.2",
 ]
 
 [[package]]

@@ -309,6 +309,18 @@ def scan_bytes_carve(
     return results
 
 
+def get_source_size(source_path: str) -> int:
+    """Return byte size of a regular file or seekable block/volume device."""
+    if os.path.isfile(source_path):
+        return os.path.getsize(source_path)
+    try:
+        with open(source_path, "rb") as fh:
+            fh.seek(0, os.SEEK_END)
+            return max(0, fh.tell())
+    except OSError:
+        return 0
+
+
 def scan_file_python(
     source_path: str,
     media: ScanMedia = ScanMedia.ALL,
@@ -318,16 +330,18 @@ def scan_file_python(
 ) -> Tuple[List[FoundFile], ScanStats]:
     """Scan a disk image or raw file using the pure-Python signature carver."""
     start_time = time.monotonic()
-    total_size = os.path.getsize(source_path)
+    total_size = get_source_size(source_path)
     stats = ScanStats(
         total_bytes=total_size,
         bytes_scanned=0,
         engine_name="Built-in Carver (Python Fallback)",
     )
 
-    # For images up to 128 MiB we can scan with zero boundary split issues directly;
-    # for larger files we stream in overlapping 32 MiB windows.
-    if total_size <= 128 * 1024 * 1024:
+    is_raw = source_path.startswith("\\\\.\\") or source_path.startswith("/dev/")
+
+    # For regular images up to 128 MiB we can scan with zero boundary split issues directly;
+    # for larger files or raw devices we stream in sector-aligned 32 MiB windows.
+    if not is_raw and 0 < total_size <= 128 * 1024 * 1024:
         with open(source_path, "rb") as fh:
             buf = fh.read()
         items = scan_bytes_carve(
@@ -351,8 +365,8 @@ def scan_file_python(
     offset = 0
     next_index = 1
 
-    with open(source_path, "rb") as fh:
-        while offset < total_size:
+    with open(source_path, "rb", buffering=0 if is_raw else -1) as fh:
+        while total_size == 0 or offset < total_size:
             if cancel_event and cancel_event.is_set():
                 stats.cancelled = True
                 break
@@ -376,10 +390,10 @@ def scan_file_python(
                     all_items.append(it)
                     if found_cb:
                         found_cb(it)
-            stats.bytes_scanned = min(total_size, offset + len(chunk))
+            stats.bytes_scanned = offset + len(chunk)
             if progress_cb:
-                progress_cb(stats.bytes_scanned, total_size)
-            if offset + len(chunk) >= total_size:
+                progress_cb(stats.bytes_scanned, total_size or stats.bytes_scanned)
+            if len(chunk) < window_size or (total_size > 0 and offset + len(chunk) >= total_size):
                 break
             offset += window_size - overlap
 
@@ -410,37 +424,56 @@ def unique_destination_path(dest_dir: str, filename: str) -> str:
     raise OSError(f"Could not allocate unique destination filename for {safe_name}")
 
 
+def _is_raw_device(path: str) -> bool:
+    return path.startswith("\\\\.\\") or path.startswith("\\\\?\\") or path.startswith("/dev/")
+
+
+def _read_aligned(src, offset: int, size: int, sector_size: int = 4096) -> bytes:
+    """Read `size` bytes at arbitrary `offset` from an open raw handle using sector alignment."""
+    aligned_start = (offset // sector_size) * sector_size
+    lead = offset - aligned_start
+    total_to_read = ((lead + size + sector_size - 1) // sector_size) * sector_size
+    src.seek(aligned_start)
+    raw = src.read(total_to_read)
+    return raw[lead:lead + size]
+
+
 def recover_item(source_path: str, dest_dir: str, item: FoundFile) -> str:
     """Recover a single FoundFile from source_path into dest_dir safely without overwriting."""
     os.makedirs(dest_dir, exist_ok=True)
     out_path = unique_destination_path(dest_dir, item.display_name)
     tmp_path = f"{out_path}.titus_part"
+    raw_dev = _is_raw_device(source_path)
 
     try:
-        with open(source_path, "rb") as src, open(tmp_path, "wb") as dst:
+        with open(source_path, "rb", buffering=0 if raw_dev else -1) as src, open(tmp_path, "wb") as dst:
             if item.extents:
                 written = 0
                 for ext_off, ext_len in item.extents:
                     to_read = min(ext_len, max(0, item.size - written))
                     if to_read <= 0:
                         break
-                    src.seek(ext_off)
+                    pos = ext_off
                     remaining = to_read
                     while remaining > 0:
-                        chunk = src.read(min(READ_CHUNK_BYTES, remaining))
+                        step = min(READ_CHUNK_BYTES, remaining)
+                        chunk = _read_aligned(src, pos, step) if raw_dev else (src.seek(pos), src.read(step))[1]
                         if not chunk:
                             raise EOFError("Unexpected EOF while reading fragmented file extent")
                         dst.write(chunk)
+                        pos += len(chunk)
                         remaining -= len(chunk)
                         written += len(chunk)
             else:
-                src.seek(item.offset)
+                pos = item.offset
                 remaining = item.size
                 while remaining > 0:
-                    chunk = src.read(min(READ_CHUNK_BYTES, remaining))
+                    step = min(READ_CHUNK_BYTES, remaining)
+                    chunk = _read_aligned(src, pos, step) if raw_dev else (src.seek(pos), src.read(step))[1]
                     if not chunk:
                         raise EOFError("Unexpected EOF while reading carved file range")
                     dst.write(chunk)
+                    pos += len(chunk)
                     remaining -= len(chunk)
         os.replace(tmp_path, out_path)
         item.recovered_path = out_path
@@ -455,10 +488,13 @@ def recover_item(source_path: str, dest_dir: str, item: FoundFile) -> str:
 
 
 def read_sector_bytes(source_path: str, offset: int, length: int = 512) -> bytes:
-    """Read up to `length` bytes from `source_path` at `offset` (read-only)."""
+    """Read up to `length` bytes from `source_path` at `offset` (read-only, sector-aligned on raw devices)."""
     if offset < 0 or length <= 0:
         return b""
-    with open(source_path, "rb") as fh:
+    raw_dev = _is_raw_device(source_path)
+    with open(source_path, "rb", buffering=0 if raw_dev else -1) as fh:
+        if raw_dev:
+            return _read_aligned(fh, offset, length)
         fh.seek(offset)
         return fh.read(length)
 

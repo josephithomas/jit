@@ -1,4 +1,4 @@
-"""Cross-platform read-only drive and disk-image discovery."""
+"""Cross-platform read-only drive, disk-image discovery, and privilege/UAC elevation helpers."""
 
 from __future__ import annotations
 
@@ -6,9 +6,43 @@ import json
 import os
 import platform
 import subprocess
+import sys
 from typing import List
 
 from .models import DriveInfo
+
+
+def is_admin() -> bool:
+    """Return True if the current process has Administrator / root privileges."""
+    if os.name == "nt":
+        try:
+            import ctypes
+            return bool(ctypes.windll.shell32.IsUserAnAdmin())
+        except Exception:
+            return False
+    try:
+        return os.geteuid() == 0
+    except AttributeError:
+        return False
+
+
+def relaunch_as_admin() -> bool:
+    """Attempt to relaunch Titus Recovery Software with UAC Administrator privileges on Windows."""
+    if os.name != "nt":
+        return False
+    try:
+        import ctypes
+        if getattr(sys, "frozen", False):
+            exe = sys.executable
+            params = subprocess.list2cmdline(sys.argv[1:])
+        else:
+            exe = sys.executable
+            params = subprocess.list2cmdline([os.path.abspath(sys.argv[0]), *sys.argv[1:]])
+        cwd = os.getcwd()
+        rc = ctypes.windll.shell32.ShellExecuteW(None, "runas", exe, params, cwd, 1)
+        return int(rc) > 32
+    except Exception:
+        return False
 
 
 def discover_drives() -> List[DriveInfo]:
@@ -123,27 +157,41 @@ def _discover_windows_drives() -> List[DriveInfo]:
         return drives
     try:
         import ctypes
-        bitmask = ctypes.windll.kernel32.GetLogicalDrives()
+        kernel32 = ctypes.windll.kernel32
+        bitmask = kernel32.GetLogicalDrives()
         system_drive = os.environ.get("SystemDrive", "C:").upper()
         for i in range(26):
             if bitmask & (1 << i):
                 letter = f"{chr(65 + i)}:"
                 root = f"{letter}\\"
-                drive_type = ctypes.windll.kernel32.GetDriveTypeW(root)
+                drive_type = kernel32.GetDriveTypeW(root)
                 kind_map = {2: "Removable", 3: "Local Disk", 4: "Network", 5: "Optical", 6: "RAM Disk"}
                 free_bytes = ctypes.c_ulonglong(0)
                 total_bytes = ctypes.c_ulonglong(0)
-                ctypes.windll.kernel32.GetDiskFreeSpaceExW(
+                kernel32.GetDiskFreeSpaceExW(
                     root, None, ctypes.byref(total_bytes), ctypes.byref(free_bytes)
                 )
+
+                vol_buf = ctypes.create_unicode_buffer(256)
+                fs_buf = ctypes.create_unicode_buffer(64)
+                ok_vol = kernel32.GetVolumeInformationW(
+                    root, vol_buf, 256, None, None, None, fs_buf, 64
+                )
+                vol_name = vol_buf.value.strip() if ok_vol else ""
+                fs_name = fs_buf.value.strip() if ok_vol else ""
+                display = f"{vol_name} ({letter})" if vol_name else f"Volume ({letter})"
+                if fs_name:
+                    display = f"{display} [{fs_name}]"
+
                 drives.append(
                     DriveInfo(
                         path=f"\\\\.\\{letter}",
-                        name=f"Volume ({letter})",
+                        name=display,
                         size=total_bytes.value,
                         kind=kind_map.get(drive_type, "Volume"),
                         location=root,
                         mounted=True,
+                        sector_size=4096,
                         system=(letter.upper() == system_drive),
                     )
                 )
