@@ -1,5 +1,7 @@
 //! JSON-lines CLI bridge wrapping `sudo-py-dev/reclaim` for Titus Recovery Software.
 
+mod ntfs_enrich;
+
 use reclaim::{
     Event, Found, NtfsMetadata, ScanMedia, SourceReader, Validation, recover_reader,
     recover_unique, scan_reader, scan_unused_reader,
@@ -238,6 +240,62 @@ fn decode_hex(hex: &str) -> Option<Vec<u8>> {
     Some(out)
 }
 
+fn emit_found_enriched(
+    mut found: Found,
+    next_index: &mut usize,
+    enrich: Option<&ntfs_enrich::EnrichResult>,
+) {
+    let idx = *next_index;
+    *next_index += 1;
+
+    let mut folder_path: Option<String> = None;
+    let mut integrity: Option<&'static str> = None;
+    if let Some(info) = enrich {
+        folder_path = info.folder_path.clone();
+        integrity = Some(info.integrity);
+        if let Some(ref resolved) = info.resolved_name {
+            found.original_name = Some(resolved.clone());
+        }
+    } else if found.resident_data.is_some() {
+        integrity = Some("resident");
+    }
+
+    let ntfs_json = found.ntfs.as_ref().map(|m| {
+        json!({
+            "created": m.created,
+            "modified": m.modified,
+            "record_changed": m.record_changed,
+            "accessed": m.accessed,
+            "record_number": m.record_number,
+            "sequence_number": m.sequence_number,
+        })
+    });
+    let extents_json = found.extents.as_ref().map(|exts| {
+        exts.iter()
+            .map(|(off, len)| vec![*off, *len])
+            .collect::<Vec<_>>()
+    });
+    let resident_hex = found.resident_data.as_ref().map(|b| encode_hex(b));
+    println!(
+        "{}",
+        json!({
+            "event": "found",
+            "index": idx,
+            "offset": found.offset,
+            "size": found.size,
+            "kind": found.kind,
+            "validation": validation_key(found.validation),
+            "original_name": found.original_name,
+            "display_name": found.recovery_name(idx),
+            "resident_hex": resident_hex,
+            "ntfs": ntfs_json,
+            "extents": extents_json,
+            "folder_path": folder_path,
+            "integrity": integrity,
+        })
+    );
+}
+
 fn emit_event(event: Event, next_index: &mut usize) {
     match event {
         Event::Progress(bytes) => {
@@ -261,42 +319,7 @@ fn emit_event(event: Event, next_index: &mut usize) {
                 json!({ "event": "checking", "offset": offset, "kind": kind, "bytes": bytes })
             );
         }
-        Event::Found(found) => {
-            let idx = *next_index;
-            *next_index += 1;
-            let ntfs_json = found.ntfs.as_ref().map(|m| {
-                json!({
-                    "created": m.created,
-                    "modified": m.modified,
-                    "record_changed": m.record_changed,
-                    "accessed": m.accessed,
-                    "record_number": m.record_number,
-                    "sequence_number": m.sequence_number,
-                })
-            });
-            let extents_json = found.extents.as_ref().map(|exts| {
-                exts.iter()
-                    .map(|(off, len)| vec![*off, *len])
-                    .collect::<Vec<_>>()
-            });
-            let resident_hex = found.resident_data.as_ref().map(|b| encode_hex(b));
-            println!(
-                "{}",
-                json!({
-                    "event": "found",
-                    "index": idx,
-                    "offset": found.offset,
-                    "size": found.size,
-                    "kind": found.kind,
-                    "validation": validation_key(found.validation),
-                    "original_name": found.original_name,
-                    "display_name": found.recovery_name(idx),
-                    "resident_hex": resident_hex,
-                    "ntfs": ntfs_json,
-                    "extents": extents_json,
-                })
-            );
-        }
+        Event::Found(found) => emit_found_enriched(found, next_index, None),
     }
     let _ = io::stdout().flush();
 }
@@ -356,16 +379,68 @@ fn cmd_scan(args: &[String]) -> Result<(), String> {
     );
     let _ = io::stdout().flush();
 
-    let res = if unused_only {
+    let mut intact_count = 0usize;
+    let mut trimmed_count = 0usize;
+    let mut overwritten_count = 0usize;
+    let mut resident_count = 0usize;
+
+    let res = if metadata_only {
+        let total = known_size.ok_or_else(|| {
+            "Volume size is unknown; quick metadata scanning requires a sized volume.".to_string()
+        })?;
+        let mut buffered: Vec<Found> = Vec::new();
+        let scan_res = scan_unused_reader(&mut reader, total, media, &cancel, |ev| match ev {
+            Event::Checking { .. } | Event::Progress(_) => {
+                cancel.store(true, std::sync::atomic::Ordering::Relaxed);
+            }
+            Event::Found(found) => buffered.push(found),
+            other => emit_event(other, &mut next_index),
+        });
+        cancel.store(false, std::sync::atomic::Ordering::Relaxed);
+        let ntfs_idx = ntfs_enrich::NtfsIndex::build(&mut reader, total, &cancel);
+        for found in buffered {
+            let info = ntfs_enrich::enrich_found(&mut reader, ntfs_idx.as_ref(), &found);
+            match info.integrity {
+                "intact" => intact_count += 1,
+                "resident" => resident_count += 1,
+                "trimmed" => trimmed_count += 1,
+                "overwritten" => overwritten_count += 1,
+                _ => {}
+            }
+            emit_found_enriched(found, &mut next_index, Some(&info));
+        }
+        let _ = io::stdout().flush();
+        scan_res
+    } else if unused_only {
         let total = known_size.ok_or_else(|| {
             "Volume size is unknown; unused-space scanning requires a sized volume.".to_string()
         })?;
-        scan_unused_reader(&mut reader, total, media, &cancel, |ev| {
-            if metadata_only && matches!(ev, Event::Checking { .. } | Event::Progress(_)) {
-                cancel.store(true, std::sync::atomic::Ordering::Relaxed);
-                return;
+        let ntfs_idx = ntfs_enrich::NtfsIndex::build(&mut reader, total, &cancel);
+        let mut verify_reader = open_source_aligned(&source_path)
+            .ok()
+            .and_then(|(vf, va, vs)| SourceReader::new(vf, va, vs).ok());
+        scan_unused_reader(&mut reader, total, media, &cancel, |ev| match ev {
+            Event::Found(found) => {
+                let is_fs_meta = found.original_name.is_some() || found.ntfs.is_some();
+                if is_fs_meta {
+                    if let Some(ref mut vr) = verify_reader {
+                        let info = ntfs_enrich::enrich_found(vr, ntfs_idx.as_ref(), &found);
+                        match info.integrity {
+                            "intact" => intact_count += 1,
+                            "resident" => resident_count += 1,
+                            "trimmed" => trimmed_count += 1,
+                            "overwritten" => overwritten_count += 1,
+                            _ => {}
+                        }
+                        emit_found_enriched(found, &mut next_index, Some(&info));
+                        let _ = io::stdout().flush();
+                        return;
+                    }
+                }
+                emit_found_enriched(found, &mut next_index, None);
+                let _ = io::stdout().flush();
             }
-            emit_event(ev, &mut next_index);
+            other => emit_event(other, &mut next_index),
         })
     } else {
         scan_reader(&mut reader, &cancel, |ev| {
@@ -386,6 +461,10 @@ fn cmd_scan(args: &[String]) -> Result<(), String> {
                     "event": "done",
                     "found": next_index.saturating_sub(1),
                     "metadata_only": metadata_only,
+                    "intact": intact_count,
+                    "resident": resident_count,
+                    "trimmed": trimmed_count,
+                    "overwritten": overwritten_count,
                 })
             );
             Ok(())

@@ -333,6 +333,17 @@ QTabWidget::pane {
     background-color: #0b0f17;
 }
 
+QScrollArea, QWidget#PreviewContainer {
+    background-color: #0b0f17;
+    color: #e2e8f0;
+    border: none;
+}
+
+QLabel#PreviewLabel {
+    background-color: transparent;
+    color: #e2e8f0;
+}
+
 QTabBar::tab {
     background-color: #121824;
     color: #94a3b8;
@@ -602,5 +613,14 @@ QScrollBar::handle:horizontal {
     background: #94a3b8;
     min-width: 28px;
     border-radius: 5px;
+}
+QScrollArea, QWidget#PreviewContainer {
+    background-color: #ffffff;
+    color: #0f172a;
+    border: none;
+}
+QLabel#PreviewLabel {
+    background-color: transparent;
+    color: #0f172a;
 }
 """

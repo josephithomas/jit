@@ -60,11 +60,14 @@ class HexPreviewWidget(QFrame):
         self.preview_scroll.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAsNeeded)
 
         self.preview_container = QWidget()
+        self.preview_container.setObjectName("PreviewContainer")
         preview_layout = QVBoxLayout(self.preview_container)
         preview_layout.setContentsMargins(10, 10, 10, 10)
         self.preview_label = QLabel("No file selected.")
+        self.preview_label.setObjectName("PreviewLabel")
         self.preview_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
         self.preview_label.setWordWrap(True)
+        self.preview_label.setTextInteractionFlags(Qt.TextInteractionFlag.TextSelectableByMouse)
         preview_layout.addWidget(self.preview_label)
         self.preview_scroll.setWidget(self.preview_container)
         self.tabs.addTab(self.preview_scroll, "Preview")
@@ -183,11 +186,23 @@ class HexPreviewWidget(QFrame):
 
             sample = self._read_bytes(source_path, item.offset, min(128, item.size), item)
             hex_sig = " ".join(f"{b:02X}" for b in sample[:16])
+            is_all_zero = bool(sample) and all(b == 0 for b in sample)
+            notes: list[str] = []
+            if item.integrity == "trimmed" or is_all_zero:
+                notes.append("WARNING: Sectors on disk read all 0x00 bytes (SSD TRIM wiped). Recovering this file will produce a non-working zeroed file.")
+            elif item.integrity == "overwritten":
+                notes.append(f"WARNING: Disk sectors do not match a valid .{kind} header (clusters were overwritten).")
+            if kind == "dll":
+                notes.append("Note: .DLL files are shared libraries, not standalone runnable programs (.exe).")
+            note_block = ("\n\n" + "\n".join(notes)) if notes else "\n\nUse the Hex Sector View tab for full byte inspection, or Recover Selected to open externally."
+            folder_line = f"Folder: {item.folder_path}\n" if item.folder_path else ""
             self.preview_label.setText(
-                f"{item.display_name}\nType: {kind.upper()} ({item.category})\n"
+                f"{item.display_name}\n"
+                f"{folder_line}"
+                f"Type: {kind.upper()} ({item.category}) • Integrity: {item.integrity_label}\n"
                 f"Size: {format_bytes(item.size)} at {item.offset_hex}\n"
-                f"Header bytes: {hex_sig}\n\n"
-                "Use the Hex Sector View tab for full byte inspection, or Recover Selected to open externally."
+                f"Header bytes: {hex_sig}"
+                f"{note_block}"
             )
         except OSError as exc:
             self.preview_label.setText(f"Preview unavailable: {exc}")
@@ -207,9 +222,12 @@ class HexPreviewWidget(QFrame):
         lines = [
             f"Name:            {item.display_name}",
             f"Original Name:   {item.original_name or '(carved by content signature)'}",
+            f"Original Folder: {item.folder_path or '(root or raw carved)'}",
             f"Extension:       .{item.kind}",
             f"Category:        {item.category}",
+            f"Integrity:       {item.integrity_label}",
             f"Validation:      {item.validation.label} ({item.validation.value})",
+            f"Layout:          {item.fragmentation_label}",
             f"Offset:          {item.offset_hex} ({item.offset:,} bytes)",
             f"Size:            {format_bytes(item.size)} ({item.size:,} bytes)",
             f"Recovered To:    {item.recovered_path or '(not yet recovered)'}",

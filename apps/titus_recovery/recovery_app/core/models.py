@@ -167,6 +167,8 @@ class FoundFile:
     resident_data: Optional[bytes] = None
     source_path: Optional[str] = None
     recovered_path: Optional[str] = None
+    folder_path: Optional[str] = None
+    integrity: str = ""  # "", "intact", "resident", "trimmed", "overwritten", "nonzero_raw"
 
     @property
     def category(self) -> str:
@@ -191,6 +193,20 @@ class FoundFile:
         return "Raw Carved"
 
     @property
+    def integrity_label(self) -> str:
+        return {
+            "intact": "Intact (Verified)",
+            "resident": "Resident (Exact)",
+            "trimmed": "TRIM-Zeroed (Wiped)",
+            "overwritten": "Overwritten (Corrupt)",
+            "nonzero_raw": "Non-Zero Data",
+        }.get(self.integrity, "Verified" if self.validation != ValidationStatus.UNVERIFIED else "Unverified")
+
+    @property
+    def is_damaged(self) -> bool:
+        return self.integrity in ("trimmed", "overwritten")
+
+    @property
     def fragmentation_label(self) -> str:
         if self.extents and len(self.extents) > 1:
             return f"Fragmented ({len(self.extents)} parts)"
@@ -208,6 +224,10 @@ class ScanStats:
     elapsed_seconds: float = 0.0
     engine_name: str = "Built-in Carver"
     cancelled: bool = False
+    intact_count: int = 0
+    resident_count: int = 0
+    trimmed_count: int = 0
+    overwritten_count: int = 0
 
     @property
     def progress_percent(self) -> int:
@@ -222,27 +242,42 @@ class ScanStats:
         return (self.bytes_scanned / (1024 * 1024)) / self.elapsed_seconds
 
 
-_SYSTEM_BINARY_KINDS = {"dll", "ole", "elf", "dex", "msp", "mst", "swf"}
+_SYSTEM_BINARY_KINDS = {"dll", "ole", "elf", "dex", "msp", "mst", "swf", "mui", "cat", "etl"}
+_OS_NOISE_PREFIXES = ("api-ms-win-", "ext-ms-win-")
+
+
+def _is_system_noise(item: FoundFile) -> bool:
+    if item.kind.lower() in _SYSTEM_BINARY_KINDS:
+        return True
+    name_low = item.display_name.lower()
+    return name_low.startswith(_OS_NOISE_PREFIXES)
 
 
 @dataclass
 class SearchQuery:
     text: str = ""
     category_index: int = 0  # 0 = All files
-    validation_filter: str = "ALL"  # ALL, VALIDATED, ImageDecoded, MetadataChecked, StructureChecked, Unverified
+    validation_filter: str = "ALL"  # ALL, VALIDATED, INTACT, ImageDecoded, MetadataChecked, StructureChecked, Unverified
     min_size_bytes: int = 0
     sort_by: str = "exact_first"  # exact_first, offset, size_desc, size_asc, name, kind, confidence
     hide_system_and_tiny: bool = False
+    hide_damaged: bool = False
 
     def matches(self, item: FoundFile) -> bool:
         if self.category_index > 0 and category_index(item.kind) != self.category_index:
             return False
 
         if self.hide_system_and_tiny:
-            if item.kind.lower() in _SYSTEM_BINARY_KINDS or item.size < 4096:
+            if _is_system_noise(item) or item.size < 4096:
                 return False
 
-        if self.validation_filter == "VALIDATED":
+        if self.hide_damaged and item.is_damaged:
+            return False
+
+        if self.validation_filter == "INTACT":
+            if item.is_damaged or item.validation == ValidationStatus.UNVERIFIED:
+                return False
+        elif self.validation_filter == "VALIDATED":
             if item.validation == ValidationStatus.UNVERIFIED:
                 return False
         elif self.validation_filter != "ALL":
@@ -257,9 +292,11 @@ class SearchQuery:
             haystack = " ".join(
                 [
                     item.display_name.lower(),
+                    (item.folder_path or "").lower(),
                     item.kind.lower(),
                     item.category.lower(),
                     item.validation.label.lower(),
+                    item.integrity_label.lower(),
                     item.offset_hex.lower(),
                 ]
             )
@@ -268,19 +305,29 @@ class SearchQuery:
         return True
 
 
+def _exact_first_key(f: FoundFile):
+    is_damaged = f.is_damaged
+    is_sys = _is_system_noise(f)
+    is_fs = f.recovery_layer == "FS Metadata"
+    if is_damaged:
+        tier = 4
+    elif is_fs and not is_sys:
+        tier = 0 if f.integrity in ("intact", "resident", "") else 1
+    elif not is_sys and f.validation != ValidationStatus.UNVERIFIED:
+        tier = 2
+    elif is_fs:
+        tier = 3
+    else:
+        tier = 3
+    return (tier, -f.validation.confidence_rank, -f.size, f.offset)
+
+
 def filter_and_sort_files(items: List[FoundFile], query: SearchQuery) -> List[FoundFile]:
     """Filter found files using SearchQuery and return a sorted copy."""
     filtered = [item for item in items if query.matches(item)]
 
     if query.sort_by == "exact_first":
-        filtered.sort(
-            key=lambda f: (
-                0 if f.recovery_layer == "FS Metadata" else 1,
-                -f.validation.confidence_rank,
-                -f.size,
-                f.offset,
-            )
-        )
+        filtered.sort(key=_exact_first_key)
     elif query.sort_by == "size_desc":
         filtered.sort(key=lambda f: (-f.size, f.offset))
     elif query.sort_by == "size_asc":

@@ -8,7 +8,7 @@ import time
 from typing import List, Optional
 
 from PyQt6.QtCore import Qt, QThread, QUrl, pyqtSignal
-from PyQt6.QtGui import QAction, QDesktopServices, QKeySequence
+from PyQt6.QtGui import QAction, QColor, QDesktopServices, QKeySequence
 from PyQt6.QtWidgets import (
     QAbstractItemView,
     QCheckBox,
@@ -147,6 +147,7 @@ class RecoverWorker(QThread):
         dest_dir: str,
         items: List[FoundFile],
         group_by_type: bool = False,
+        preserve_folders: bool = False,
         parent=None,
     ):
         super().__init__(parent)
@@ -155,6 +156,7 @@ class RecoverWorker(QThread):
         self.dest_dir = dest_dir
         self.items = items
         self.group_by_type = group_by_type
+        self.preserve_folders = preserve_folders
 
     def run(self) -> None:
         recovered, failures = self.engine.recover_items(
@@ -163,6 +165,7 @@ class RecoverWorker(QThread):
             items=self.items,
             progress_cb=lambda cur, tot, msg: self.progress.emit(cur, tot, msg),
             group_by_type=self.group_by_type,
+            preserve_folders=self.preserve_folders,
         )
         self.finished_recover.emit(recovered, failures)
 
@@ -564,8 +567,15 @@ class TitusRecoveryMainWindow(QMainWindow):
         btn_sel_val.clicked.connect(self.select_all_validated)
         top_row.addWidget(btn_sel_val)
 
-        self.group_by_type_chk = QCheckBox("Group into Folders")
-        self.group_by_type_chk.setToolTip("Organize recovered files into Filesystem_Metadata and Orphaned_Carved/<ext> subfolders")
+        self.preserve_folders_chk = QCheckBox("Preserve Original Folders")
+        self.preserve_folders_chk.setChecked(True)
+        self.preserve_folders_chk.setToolTip(
+            "Recreate original NTFS directory paths when recovering so deleted programs stay together with their DLLs and data files"
+        )
+        top_row.addWidget(self.preserve_folders_chk)
+
+        self.group_by_type_chk = QCheckBox("Group by Type")
+        self.group_by_type_chk.setToolTip("Organize carved/root files into Filesystem_Metadata and Orphaned_Carved/<ext> subfolders")
         top_row.addWidget(self.group_by_type_chk)
 
         top_row.addStretch(1)
@@ -584,7 +594,7 @@ class TitusRecoveryMainWindow(QMainWindow):
             "Layer",
             "Category",
             "Size",
-            "Validation & Offset",
+            "Health, Folder & Offset",
         ])
         self.results_table.setAlternatingRowColors(True)
         self.results_table.setSelectionBehavior(QAbstractItemView.SelectionBehavior.SelectRows)
@@ -608,12 +618,13 @@ class TitusRecoveryMainWindow(QMainWindow):
         self.results_tabs.addTab(self.results_table, "Files Table")
 
         self.results_tree = QTreeWidget()
-        self.results_tree.setHeaderLabels(["Folder / File", "Size", "Validation", "Offset"])
+        self.results_tree.setHeaderLabels(["Folder / File", "Size", "Health / Validation", "Offset"])
         self.results_tree.setAlternatingRowColors(True)
         self.results_tree.setVerticalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOn)
         self.results_tree.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAsNeeded)
         self.results_tree.itemSelectionChanged.connect(self._on_tree_item_selected)
-        self.results_tabs.addTab(self.results_tree, "Folder Tree (Metadata && Orphaned)")
+        self.results_tree.itemDoubleClicked.connect(self._select_tree_folder_files)
+        self.results_tabs.addTab(self.results_tree, "Folder Tree (Double-Click Folder to Select App)")
 
         layout.addWidget(self.results_tabs, 1)
         return panel
@@ -872,9 +883,22 @@ class TitusRecoveryMainWindow(QMainWindow):
         self.apply_filters(self.search_bar.current_query())
         state_word = "Stopped" if stats.cancelled else ("Partial Scan" if pct < 100 else "Completed")
         fs_note = f" [{stats.filesystem}]" if stats.filesystem else ""
-        self.status_msg_lbl.setText(
-            f"{state_word}{fs_note} • Found {len(self.all_found)} files in {stats.elapsed_seconds:.2f}s ({stats.engine_name})"
-        )
+        health_parts = []
+        if stats.intact_count + stats.resident_count > 0:
+            health_parts.append(f"{stats.intact_count + stats.resident_count} intact")
+        if stats.trimmed_count > 0:
+            health_parts.append(f"{stats.trimmed_count} TRIM-wiped")
+        if stats.overwritten_count > 0:
+            health_parts.append(f"{stats.overwritten_count} overwritten")
+        health_note = f" ({', '.join(health_parts)})" if health_parts else ""
+        if self.all_found and not self.filtered_found:
+            self.status_msg_lbl.setText(
+                f"{state_word}{fs_note} • {len(self.all_found)} found{health_note} — all hidden by DLL/TRIM filters (click Reset to view)"
+            )
+        else:
+            self.status_msg_lbl.setText(
+                f"{state_word}{fs_note} • Shown {len(self.filtered_found)} / {len(self.all_found)}{health_note} in {stats.elapsed_seconds:.2f}s"
+            )
 
     def apply_filters(self, query: Optional[SearchQuery] = None) -> None:
         q = query or self.search_bar.current_query()
@@ -893,26 +917,48 @@ class TitusRecoveryMainWindow(QMainWindow):
 
     def _populate_tree(self, items: List[FoundFile]) -> None:
         self.results_tree.clear()
-        fs_root = QTreeWidgetItem(["Filesystem Metadata", "", "", ""])
+        fs_root = QTreeWidgetItem(["Filesystem Metadata (Original Folders)", "", "", ""])
         carved_root = QTreeWidgetItem(["Orphaned Carved (by Extension)", "", "", ""])
-        fs_buckets: dict[str, QTreeWidgetItem] = {}
+        folder_nodes: dict[tuple[str, ...], QTreeWidgetItem] = {}
+        fs_cat_buckets: dict[str, QTreeWidgetItem] = {}
         carved_buckets: dict[str, QTreeWidgetItem] = {}
 
         for item in items:
             leaf = QTreeWidgetItem([
                 item.display_name,
                 format_bytes(item.size),
-                item.validation.label,
+                item.integrity_label,
                 item.offset_hex,
             ])
             leaf.setData(0, Qt.ItemDataRole.UserRole, item)
             if item.recovery_layer == "FS Metadata":
-                cat = item.category
-                if cat not in fs_buckets:
-                    bucket = QTreeWidgetItem([cat, "", "", ""])
-                    fs_buckets[cat] = bucket
-                    fs_root.addChild(bucket)
-                fs_buckets[cat].addChild(leaf)
+                if item.folder_path:
+                    parts = [
+                        p
+                        for p in item.folder_path.replace("/", "\\").split("\\")
+                        if p and p not in (".", "..")
+                    ]
+                else:
+                    parts = []
+                if parts:
+                    parent_node = fs_root
+                    prefix: list[str] = []
+                    for seg in parts:
+                        prefix.append(seg)
+                        key = tuple(prefix)
+                        if key not in folder_nodes:
+                            node = QTreeWidgetItem([seg, "", "Folder", ""])
+                            folder_nodes[key] = node
+                            parent_node.addChild(node)
+                        parent_node = folder_nodes[key]
+                    parent_node.addChild(leaf)
+                else:
+                    cat = item.category
+                    if cat not in fs_cat_buckets:
+                        bucket = QTreeWidgetItem([cat, "", "Category", ""])
+                        fs_cat_buckets[cat] = bucket
+                        fs_root.addChild(bucket)
+                    fs_cat_buckets[cat].addChild(leaf)
             else:
                 ext = f".{item.kind.lower()}"
                 if ext not in carved_buckets:
@@ -922,7 +968,8 @@ class TitusRecoveryMainWindow(QMainWindow):
                 carved_buckets[ext].addChild(leaf)
 
         if fs_root.childCount() > 0:
-            fs_root.setText(1, f"{sum(b.childCount() for b in fs_buckets.values())} files")
+            fs_count = sum(1 for it in items if it.recovery_layer == "FS Metadata")
+            fs_root.setText(1, f"{fs_count} files")
             self.results_tree.addTopLevelItem(fs_root)
             fs_root.setExpanded(True)
         if carved_root.childCount() > 0:
@@ -942,6 +989,8 @@ class TitusRecoveryMainWindow(QMainWindow):
         chk_item.setData(Qt.ItemDataRole.UserRole, item)
 
         name_item = QTableWidgetItem(item.display_name)
+        if item.folder_path:
+            name_item.setToolTip(f"{item.folder_path}\\{item.display_name}")
         type_item = QTableWidgetItem(item.kind.upper())
         layer_text = item.recovery_layer
         if item.extents and len(item.extents) > 1:
@@ -949,7 +998,12 @@ class TitusRecoveryMainWindow(QMainWindow):
         layer_item = QTableWidgetItem(layer_text)
         cat_item = QTableWidgetItem(item.category)
         size_item = QTableWidgetItem(format_bytes(item.size))
-        val_item = QTableWidgetItem(f"{item.validation.label} • {item.offset_hex}")
+        folder_snip = f"{item.folder_path} • " if item.folder_path else ""
+        val_item = QTableWidgetItem(f"{item.integrity_label} • {folder_snip}{item.offset_hex}")
+        if item.integrity in ("intact", "resident"):
+            val_item.setForeground(QColor("#4ade80" if self._dark_mode else "#15803d"))
+        elif item.is_damaged:
+            val_item.setForeground(QColor("#f87171" if self._dark_mode else "#b91c1c"))
 
         self.results_table.setItem(row, 0, chk_item)
         self.results_table.setItem(row, 1, name_item)
@@ -988,6 +1042,46 @@ class TitusRecoveryMainWindow(QMainWindow):
         if found is not None:
             self.inspector.inspect_item(self.source_path, found)
 
+    def _sync_table_checkstates(self) -> None:
+        was_updating = self._updating_table
+        self._updating_table = True
+        for row in range(self.results_table.rowCount()):
+            chk = self.results_table.item(row, 0)
+            if chk is None:
+                continue
+            found: Optional[FoundFile] = chk.data(Qt.ItemDataRole.UserRole)
+            if found is not None:
+                chk.setCheckState(Qt.CheckState.Checked if found.selected else Qt.CheckState.Unchecked)
+        self._updating_table = was_updating
+        self._update_selection_summary()
+
+    def _select_tree_folder_files(self, tree_item: QTreeWidgetItem, _col: int = 0) -> None:
+        found: Optional[FoundFile] = tree_item.data(0, Qt.ItemDataRole.UserRole)
+        if found is not None:
+            found.selected = not found.selected
+            self._sync_table_checkstates()
+            return
+
+        collected: List[FoundFile] = []
+
+        def _walk(node: QTreeWidgetItem) -> None:
+            it: Optional[FoundFile] = node.data(0, Qt.ItemDataRole.UserRole)
+            if it is not None:
+                collected.append(it)
+            for idx in range(node.childCount()):
+                _walk(node.child(idx))
+
+        _walk(tree_item)
+        usable = [f for f in collected if not f.is_damaged]
+        targets = usable if usable else collected
+        for f in targets:
+            f.selected = True
+        self._sync_table_checkstates()
+        if targets:
+            self.status_msg_lbl.setText(
+                f"Selected {len(targets)} file(s) from folder '{tree_item.text(0)}' for recovery"
+            )
+
     def _toggle_select_visible(self, state: int) -> None:
         checked = state == Qt.CheckState.Checked.value
         for f in self.filtered_found:
@@ -997,7 +1091,7 @@ class TitusRecoveryMainWindow(QMainWindow):
 
     def select_all_validated(self) -> None:
         for f in self.all_found:
-            f.selected = f.validation != ValidationStatus.UNVERIFIED
+            f.selected = f.validation != ValidationStatus.UNVERIFIED and not f.is_damaged
         self._populate_table(self.filtered_found)
         self._update_selection_summary()
 
@@ -1023,6 +1117,29 @@ class TitusRecoveryMainWindow(QMainWindow):
         if not selected:
             QMessageBox.information(self, "No Files Selected", "Tick one or more files in the results table first.")
             return
+
+        damaged = [f for f in selected if f.is_damaged]
+        intact_sel = [f for f in selected if not f.is_damaged]
+        if damaged:
+            ans = QMessageBox.warning(
+                self,
+                "TRIM-Wiped / Damaged Files Selected",
+                f"{len(damaged)} selected file(s) have SSD TRIM-zeroed or overwritten disk sectors "
+                "and will NOT open or run cleanly.\n\n"
+                + (
+                    f"Skip those {len(damaged)} damaged file(s) and recover only the {len(intact_sel)} intact file(s)?"
+                    if intact_sel
+                    else "Continue recovering them anyway?"
+                ),
+                QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
+                QMessageBox.StandardButton.Yes if intact_sel else QMessageBox.StandardButton.No,
+            )
+            if intact_sel:
+                if ans == QMessageBox.StandardButton.Yes:
+                    selected = intact_sel
+            elif ans != QMessageBox.StandardButton.Yes:
+                return
+
         if not self.dest_dir:
             self.select_destination_dialog()
             if not self.dest_dir:
@@ -1048,6 +1165,7 @@ class TitusRecoveryMainWindow(QMainWindow):
             dest_dir=self.dest_dir,
             items=selected,
             group_by_type=self.group_by_type_chk.isChecked(),
+            preserve_folders=self.preserve_folders_chk.isChecked(),
             parent=self,
         )
         self._recover_worker.progress.connect(

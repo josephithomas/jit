@@ -49,12 +49,13 @@ class SearchFilterBar(QWidget):
 
         self.validation_combo = QComboBox()
         self.validation_combo.addItem("All Confidence", "ALL")
+        self.validation_combo.addItem("Intact Only", "INTACT")
         self.validation_combo.addItem("Validated Only", "VALIDATED")
         self.validation_combo.addItem("Image Decoded", "ImageDecoded")
         self.validation_combo.addItem("NTFS Checked", "MetadataChecked")
         self.validation_combo.addItem("Structure Checked", "StructureChecked")
         self.validation_combo.addItem("Unverified", "Unverified")
-        self.validation_combo.setToolTip("Filter by validation confidence")
+        self.validation_combo.setToolTip("Filter by validation confidence and byte integrity")
         self.validation_combo.currentIndexChanged.connect(self._emit_query)
         layout.addWidget(self.validation_combo)
 
@@ -68,9 +69,16 @@ class SearchFilterBar(QWidget):
         layout.addWidget(self.min_size_combo)
 
         self.useful_only_chk = QCheckBox("Hide DLLs && <4 KiB")
-        self.useful_only_chk.setToolTip("Hide OS DLL/OLE binaries and tiny fragments smaller than 4 KiB")
+        self.useful_only_chk.setChecked(True)
+        self.useful_only_chk.setToolTip("Hide OS DLL/OLE binaries (e.g. api-ms-win-core-*.dll) and tiny fragments smaller than 4 KiB")
         self.useful_only_chk.stateChanged.connect(self._emit_query)
         layout.addWidget(self.useful_only_chk)
+
+        self.hide_damaged_chk = QCheckBox("Hide TRIM/Corrupt")
+        self.hide_damaged_chk.setChecked(True)
+        self.hide_damaged_chk.setToolTip("Hide deleted files whose disk sectors are all 0x00 (SSD TRIM) or overwritten")
+        self.hide_damaged_chk.stateChanged.connect(self._emit_query)
+        layout.addWidget(self.hide_damaged_chk)
 
         self.sort_combo = QComboBox()
         self.sort_combo.addItem("Sort: Exact Files First", "exact_first")
@@ -84,7 +92,7 @@ class SearchFilterBar(QWidget):
         layout.addWidget(self.sort_combo)
 
         self.clear_btn = QPushButton("Reset")
-        self.clear_btn.setToolTip("Clear all search and filter criteria")
+        self.clear_btn.setToolTip("Clear all search and filter criteria (show all files including DLLs & TRIMmed)")
         self.clear_btn.clicked.connect(self.reset_filters)
         layout.addWidget(self.clear_btn)
 
@@ -98,8 +106,9 @@ class SearchFilterBar(QWidget):
             category_index=self.category_combo.currentIndex(),
             validation_filter=str(self.validation_combo.currentData() or "ALL"),
             min_size_bytes=int(self.min_size_combo.currentData() or 0),
-            sort_by=str(self.sort_combo.currentData() or "offset"),
+            sort_by=str(self.sort_combo.currentData() or "exact_first"),
             hide_system_and_tiny=self.useful_only_chk.isChecked(),
+            hide_damaged=self.hide_damaged_chk.isChecked(),
         )
 
     def set_category_index(self, idx: int) -> None:
@@ -118,6 +127,7 @@ class SearchFilterBar(QWidget):
         self.min_size_combo.blockSignals(True)
         self.sort_combo.blockSignals(True)
         self.useful_only_chk.blockSignals(True)
+        self.hide_damaged_chk.blockSignals(True)
 
         self.search_input.clear()
         self.category_combo.setCurrentIndex(0)
@@ -125,6 +135,7 @@ class SearchFilterBar(QWidget):
         self.min_size_combo.setCurrentIndex(0)
         self.sort_combo.setCurrentIndex(0)
         self.useful_only_chk.setChecked(False)
+        self.hide_damaged_chk.setChecked(False)
 
         self.search_input.blockSignals(False)
         self.category_combo.blockSignals(False)
@@ -132,6 +143,7 @@ class SearchFilterBar(QWidget):
         self.min_size_combo.blockSignals(False)
         self.sort_combo.blockSignals(False)
         self.useful_only_chk.blockSignals(False)
+        self.hide_damaged_chk.blockSignals(False)
         self._emit_query()
 
     def update_match_counts(self, shown: int, total: int) -> None:

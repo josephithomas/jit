@@ -20,6 +20,7 @@ from .models import (
     ScanStats,
     ValidationStatus,
     resolve_recycle_bin_names,
+    sanitize_recovery_name,
 )
 from .python_carver import (
     read_sector_bytes,
@@ -132,6 +133,8 @@ def parse_reclaim_json_event(
             extents=extents,
             resident_data=resident_data,
             source_path=source_path,
+            folder_path=payload.get("folder_path"),
+            integrity=str(payload.get("integrity") or ""),
         )
         return "found", found
 
@@ -312,6 +315,10 @@ class RecoveryEngine:
                             if data.get("unsupported"):
                                 raise _UnsupportedUnusedError(str(data["error"]))
                             raise RuntimeError(str(data["error"]))
+                        stats.intact_count = int(data.get("intact", 0))
+                        stats.resident_count = int(data.get("resident", 0))
+                        stats.trimmed_count = int(data.get("trimmed", 0))
+                        stats.overwritten_count = int(data.get("overwritten", 0))
                         if data.get("metadata_only") and stats.total_bytes > 0:
                             stats.bytes_scanned = stats.total_bytes
         finally:
@@ -397,18 +404,29 @@ class RecoveryEngine:
         items: List[FoundFile],
         progress_cb: Optional[Callable[[int, int, str], None]] = None,
         group_by_type: bool = False,
+        preserve_folders: bool = False,
     ) -> Tuple[List[str], List[Tuple[str, str]]]:
         """Recover selected items safely into `dest_dir` without overwriting existing files."""
-        if group_by_type and items:
+        if (group_by_type or preserve_folders) and items:
             recovered_paths: List[str] = []
             failures: List[Tuple[str, str]] = []
             grouped: dict[str, List[FoundFile]] = {}
             for item in items:
-                if item.recovery_layer == "FS Metadata":
-                    sub = os.path.join(dest_dir, "Filesystem_Metadata", item.category)
+                if preserve_folders and item.folder_path:
+                    safe_parts = [
+                        sanitize_recovery_name(part)
+                        for part in item.folder_path.replace("/", "\\").split("\\")
+                        if part and part not in (".", "..") and ":" not in part
+                    ]
+                    sub = os.path.join(dest_dir, *safe_parts) if safe_parts else dest_dir
+                elif group_by_type:
+                    if item.recovery_layer == "FS Metadata":
+                        sub = os.path.join(dest_dir, "Filesystem_Metadata", item.category)
+                    else:
+                        ext_dir = (item.kind or "other").lower().lstrip(".")
+                        sub = os.path.join(dest_dir, "Orphaned_Carved", ext_dir)
                 else:
-                    ext_dir = (item.kind or "other").lower().lstrip(".")
-                    sub = os.path.join(dest_dir, "Orphaned_Carved", ext_dir)
+                    sub = dest_dir
                 grouped.setdefault(sub, []).append(item)
 
             for sub_dir, group_items in grouped.items():
@@ -418,6 +436,7 @@ class RecoveryEngine:
                     items=group_items,
                     progress_cb=progress_cb,
                     group_by_type=False,
+                    preserve_folders=False,
                 )
                 recovered_paths.extend(rec)
                 failures.extend(fail)

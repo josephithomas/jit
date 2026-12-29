@@ -426,6 +426,109 @@ class TestExactFileRecovery(unittest.TestCase):
             self.assertGreaterEqual(stats.total_bytes, 0)
             self.assertIsInstance(items, list)
 
+    def test_exact_first_ranks_apps_and_docs_above_dll_noise_and_trimmed(self):
+        dll_stub = FoundFile(
+            index=1,
+            kind="dll",
+            offset=1024,
+            size=25000,
+            validation=ValidationStatus.METADATA_CHECKED,
+            original_name="api-ms-win-core-file-l1-1-0.dll",
+            integrity="intact",
+        )
+        trimmed_exe = FoundFile(
+            index=2,
+            kind="exe",
+            offset=2048,
+            size=4000000,
+            validation=ValidationStatus.METADATA_CHECKED,
+            original_name="WipedApp.exe",
+            integrity="trimmed",
+        )
+        intact_exe = FoundFile(
+            index=3,
+            kind="exe",
+            offset=4096,
+            size=120000,
+            validation=ValidationStatus.METADATA_CHECKED,
+            original_name="WorkingTool.exe",
+            folder_path="Users\\acer\\Downloads\\WorkingTool",
+            integrity="intact",
+        )
+        ordered = filter_and_sort_files([dll_stub, trimmed_exe, intact_exe], SearchQuery(sort_by="exact_first"))
+        self.assertEqual([f.index for f in ordered], [3, 1, 2])
+
+        usable_q = SearchQuery(hide_system_and_tiny=True, hide_damaged=True)
+        usable = filter_and_sort_files([dll_stub, trimmed_exe, intact_exe], usable_q)
+        self.assertEqual([f.index for f in usable], [3])
+
+    def test_preserve_folders_recovery_keeps_exe_and_sibling_dll_together(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            img_path = os.path.join(tmp, "source.bin")
+            dest_dir = os.path.join(tmp, "recovered")
+            exe_bytes = b"MZ" + b"\x00" * 58 + b"\x40\x00\x00\x00PE\x00\x00" + b"\x01\x00" + b"\x00" * 20
+            dll_bytes = b"MZ" + b"\x00" * 58 + b"\x40\x00\x00\x00PE\x00\x00" + b"\x01\x00" + b"\x20\x00" + b"\x00" * 18
+            with open(img_path, "wb") as fh:
+                fh.write(exe_bytes + dll_bytes)
+
+            items = [
+                FoundFile(
+                    index=1,
+                    kind="exe",
+                    offset=0,
+                    size=len(exe_bytes),
+                    validation=ValidationStatus.UNVERIFIED,
+                    original_name="MyApp.exe",
+                    folder_path="Users\\acer\\..\\Downloads\\MyApp",
+                    resident_data=exe_bytes,
+                    integrity="intact",
+                ),
+                FoundFile(
+                    index=2,
+                    kind="dll",
+                    offset=len(exe_bytes),
+                    size=len(dll_bytes),
+                    validation=ValidationStatus.UNVERIFIED,
+                    original_name="helper.dll",
+                    folder_path="Users\\acer\\..\\Downloads\\MyApp",
+                    resident_data=dll_bytes,
+                    integrity="intact",
+                ),
+            ]
+            engine = RecoveryEngine(auto_detect=False)
+            rec, failures = engine.recover_items(
+                img_path,
+                dest_dir,
+                items,
+                preserve_folders=True,
+            )
+            self.assertEqual(failures, [])
+            self.assertEqual(len(rec), 2)
+            expected_dir = os.path.join(dest_dir, "Users", "acer", "Downloads", "MyApp")
+            self.assertTrue(os.path.isfile(os.path.join(expected_dir, "MyApp.exe")))
+            self.assertTrue(os.path.isfile(os.path.join(expected_dir, "helper.dll")))
+
+    def test_parse_reclaim_json_event_with_folder_and_integrity(self):
+        ev, item = parse_reclaim_json_event(
+            json.dumps({
+                "event": "found",
+                "offset": 8192,
+                "size": 102400,
+                "kind": "docx",
+                "validation": "MetadataChecked",
+                "original_name": "Report.docx",
+                "folder_path": "Users\\acer\\Documents",
+                "integrity": "intact",
+            }),
+            next_index=1,
+            source_path="\\\\.\\C:",
+        )
+        self.assertEqual(ev, "found")
+        self.assertEqual(item.folder_path, "Users\\acer\\Documents")
+        self.assertEqual(item.integrity, "intact")
+        self.assertEqual(item.integrity_label, "Intact (Verified)")
+        self.assertFalse(item.is_damaged)
+
 
 if __name__ == "__main__":
     unittest.main()
