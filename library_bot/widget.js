@@ -69,7 +69,7 @@
     input.maxLength = 500;
     log.setAttribute("aria-live", "polite");
     close.setAttribute("aria-label", "Close chat");
-    head.append(el("b", "", "Titus Library Assistant"), close);
+    head.append(el("b", "", "Librina"), close);
     form.append(input, send);
     box.append(head, log, form);
     root.append(css, fab, box);
