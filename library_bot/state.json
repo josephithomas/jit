@@ -1,7 +1,7 @@
 {
  "https://tituslibrary.weebly.com/": {
   "title": "TITUS II TEACHERS COLLEGE LIBRARY, THIRUVALLA - Dr. Juhanon Mar Thoma Memorial Library.",
-  "content": "Welcome to Dr. J uhanon M ar T homa M emorial L ibrary Website Limitations live only in our minds . But if we use our imaginations, our possibilities become limitless.— Jamie Paolinetti Blinking feature using CSS Do You like Reading Books. ???? Click the shelves to Discover the World of Books The Dr. Juhanon Mar Thoma Memorial Library serves as the intellectual cornerstone of Titus II Teachers College. For over six decades, our library has been empowering educators, nurturing young minds, and preserving the rich legacy of educational excellence established by the Mar Thoma Syrian Church of Malabar. Since 1957, we have grown from a modest collection to a comprehensive academic resource centre. Named in honour of Dr. Juhanon Mar Thoma Metropolitan—the visionary founder whose dedication to education continues to inspire us—our library bridges traditional scholarship with modern learning needs.​ Whether you're a student teacher preparing for your first classroom, a faculty member conducting research, or a community scholar seeking knowledge, our library offers: Extensive Collections : Thousands of books, journals, and educational resources Digital Access : Online databases and e-learning materials Study Spaces : Quiet zones for focused research and collaborative learning areas Expert Guidance : Experienced faculty ready to assist with your academic journey Cultural Preservation : Special collections documenting the educational heritage of Kerala Dedicated Portal for Gender Jurisprudence ​Step into a space where learning comes alive, where every question finds an answer, and where the pursuit of knowledge is celebrated. Our doors are open to the members of Titus family who seek to teach, learn, and grow. \"In every book lies a teacher, in every library lives a community of learners.\" Rt. Rev. Thomas Mar Timotheos Episcopa (Manager) Prof. Dr. Nimmi Maria Oommen (Principal) Example of a blinking text using CSS within a marquee Visit Our College Chat with Me Your browser does not support the audio tag. □ Press m to toggle music",
+  "content": "Welcome to Dr. J uhanon M ar T homa M emorial L ibrary Website Limitations live only in our minds . But if we use our imaginations, our possibilities become limitless.— Jamie Paolinetti Blinking feature using CSS Do You like Reading Books. ???? Click the shelves to Discover the World of Books The Dr. Juhanon Mar Thoma Memorial Library serves as the intellectual cornerstone of Titus II Teachers College. For over six decades, our library has been empowering educators, nurturing young minds, and preserving the rich legacy of educational excellence established by the Mar Thoma Syrian Church of Malabar. Since 1957, we have grown from a modest collection to a comprehensive academic resource centre. Named in honour of Dr. Juhanon Mar Thoma Metropolitan—the visionary founder whose dedication to education continues to inspire us—our library bridges traditional scholarship with modern learning needs.​ Whether you're a student teacher preparing for your first classroom, a faculty member conducting research, or a community scholar seeking knowledge, our library offers: Extensive Collections : Thousands of books, journals, and educational resources Digital Access : Online databases and e-learning materials Study Spaces : Quiet zones for focused research and collaborative learning areas Expert Guidance : Experienced faculty ready to assist with your academic journey Cultural Preservation : Special collections documenting the educational heritage of Kerala Dedicated Portal for Gender Jurisprudence ​Step into a space where learning comes alive, where every question finds an answer, and where the pursuit of knowledge is celebrated. Our doors are open to the members of Titus family who seek to teach, learn, and grow. \"In every book lies a teacher, in every library lives a community of learners.\" Rt. Rev. Thomas Mar Timotheos Episcopa (Manager) Prof. Dr. Nimmi Maria Oommen (Principal) Example of a blinking text using CSS within a marquee Visit Our College Your browser does not support the audio tag. □ Press m to toggle music Chat with Me",
   "links": [
    "https://tituslibrary.weebly.com/",
    "https://tituslibrary.weebly.com/bed.html",
@@ -25,9 +25,9 @@
    "http://wa.me/9496177148": "9496177148",
    "https://t.me/josephithomas": "Chat with Me"
   },
-  "hash": "69f6a1aaa833cea7f2f7671f364a1f51d7733abf4bf77052822a8b449ab5acf7",
+  "hash": "2efc70a55d0973af0cf486db0e6b73b67bb5d2bd896a248f0ede4e854e782078",
   "etag": null,
-  "modified": "Wed, 30 Dec 2026 09:14:18 GMT",
+  "modified": "Wed, 30 Dec 2026 18:56:38 GMT",
   "missing": 0
  },
  "https://tituslibrary.weebly.com/oar.html": {
@@ -170,7 +170,7 @@
   },
   "hash": "66d78fcf6d96eeab9f6f5774ddcfe3dc99cfa5e836a7ef74870ba69052b91b11",
   "etag": null,
-  "modified": "Wed, 30 Dec 2026 09:14:18 GMT",
+  "modified": "Wed, 30 Dec 2026 18:56:39 GMT",
   "missing": 0
  },
  "https://tituslibrary.weebly.com/library.html": {
@@ -205,7 +205,7 @@
  },
  "https://tituslibrary.weebly.com/oaj.html": {
   "title": "Open Access Journals",
-  "content": "<p>Your browser does not support iframes.</p>",
+  "content": "<p>Your browser does not support iframes.</p> Chat with Me",
   "links": [
    "https://tituslibrary.weebly.com/",
    "https://tituslibrary.weebly.com/bed.html",
@@ -219,10 +219,13 @@
    "https://tituslibrary.weebly.com/syllabi.html",
    "https://tituslibrary.weebly.com/toolsmadebyme.html"
   ],
-  "resources": {},
-  "hash": "63e09b0aa58310deade2111e77d61a2aa4e9ef85f363e6f61bd24d7e5ac803ec",
+  "resources": {
+   "http://wa.me/9496177148": "9496177148",
+   "https://t.me/josephithomas": "Chat with Me"
+  },
+  "hash": "a1e92283fbd8558aa95a09d9fef535ac779da2f2a86dd308da60ada9dd83f8f2",
   "etag": null,
-  "modified": "Wed, 30 Dec 2026 09:14:19 GMT",
+  "modified": "Wed, 30 Dec 2026 18:56:40 GMT",
   "missing": 0
  },
  "https://tituslibrary.weebly.com/edunews.html": {
@@ -244,7 +247,7 @@
   "resources": {},
   "hash": "8cfa6e2d3283ffe179cb5997fd403ee56dd00dda62566eede6a86c3a02251a37",
   "etag": null,
-  "modified": "Wed, 30 Dec 2026 09:14:20 GMT",
+  "modified": "Wed, 30 Dec 2026 18:56:40 GMT",
   "missing": 0
  },
  "https://tituslibrary.weebly.com/marks.html": {
@@ -271,12 +274,12 @@
   },
   "hash": "edeab157fed18169f0742595c4f2a08e34c3870a4130972e5d5b4347174ec173",
   "etag": null,
-  "modified": "Wed, 30 Dec 2026 09:14:20 GMT",
+  "modified": "Wed, 30 Dec 2026 18:56:41 GMT",
   "missing": 0
  },
  "https://tituslibrary.weebly.com/btqg.html": {
   "title": "Blooms Taxonomy Question Generator",
-  "content": "Blooms Taxonomy Question Generator Bloom's Question Generator Creating · L6 Evaluating · L5 Analyzing · L4 Applying · L3 Understanding · L2 Remembering · L1 Input Paragraph Subject Area General / Any Subject Science Social Studies Mathematics English Language Environmental Studies (EVS) History Geography Biology Physics Chemistry Economics Civics / Political Science Psychology Education / Pedagogy Class / Grade Level Primary (Class 1–5) Upper Primary (Class 6–8) Secondary (Class 9–10) Higher Secondary (11–12) Undergraduate Postgraduate Select Bloom's Levels Remembering List, Define, Recall, Identify Understanding Explain, Summarize, Describe Applying Use, Demonstrate, Solve Analyzing Compare, Examine, Differentiate Evaluating Justify, Critique, Assess Creating Design, Compose, Construct Questions per level: 2 3 4 5 ✦ Generate Questions Generating questions across cognitive levels... 🧠 Your generated questions will appear here",
+  "content": "Blooms Taxonomy Question Generator Bloom's Question Generator Creating · L6 Evaluating · L5 Analyzing · L4 Applying · L3 Understanding · L2 Remembering · L1 Input Paragraph Subject Area General / Any Subject Science Social Studies Mathematics English Language Environmental Studies (EVS) History Geography Biology Physics Chemistry Economics Civics / Political Science Psychology Education / Pedagogy Class / Grade Level Primary (Class 1–5) Upper Primary (Class 6–8) Secondary (Class 9–10) Higher Secondary (11–12) Undergraduate Postgraduate Select Bloom's Levels Remembering List, Define, Recall, Identify Understanding Explain, Summarize, Describe Applying Use, Demonstrate, Solve Analyzing Compare, Examine, Differentiate Evaluating Justify, Critique, Assess Creating Design, Compose, Construct Questions per level: 2 3 4 5 ✦ Generate Questions Generating questions across cognitive levels... 🧠 Your generated questions will appear here Chat with Me",
   "links": [
    "https://tituslibrary.weebly.com/",
    "https://tituslibrary.weebly.com/bed.html",
@@ -290,15 +293,18 @@
    "https://tituslibrary.weebly.com/syllabi.html",
    "https://tituslibrary.weebly.com/toolsmadebyme.html"
   ],
-  "resources": {},
-  "hash": "1e8158907aa9fcefcf31dabe3b32aae10f288585ad173b2ab196090bd3c0b8da",
+  "resources": {
+   "http://wa.me/9496177148": "9496177148",
+   "https://t.me/josephithomas": "Chat with Me"
+  },
+  "hash": "1a39af767289d839d0f5b4a0c3f0b57e4c92358eb562f9b56138817741b3fa40",
   "etag": null,
-  "modified": "Wed, 30 Dec 2026 09:14:21 GMT",
+  "modified": null,
   "missing": 0
  },
  "https://tituslibrary.weebly.com/bibtex2xml.html": {
   "title": "BibTeX to Word XML",
-  "content": "BibTeX to Word XML Converter BibTeX to Word XML Converter Upload BibTeX file (.bib): Convert Copy to Clipboard Download .xml Clear Processing...",
+  "content": "BibTeX to Word XML Converter BibTeX to Word XML Converter Upload BibTeX file (.bib): Convert Copy to Clipboard Download .xml Clear Processing... Chat with Me",
   "links": [
    "https://tituslibrary.weebly.com/",
    "https://tituslibrary.weebly.com/bed.html",
@@ -312,10 +318,13 @@
    "https://tituslibrary.weebly.com/syllabi.html",
    "https://tituslibrary.weebly.com/toolsmadebyme.html"
   ],
-  "resources": {},
-  "hash": "02c2c5b59edab0b3dcd0db4a405c6f89ac9a7fd6e869a122d6e8350e049d6664",
+  "resources": {
+   "http://wa.me/9496177148": "9496177148",
+   "https://t.me/josephithomas": "Chat with Me"
+  },
+  "hash": "80e91231adfc92536ba7e968c00dbdb42acbfd1e277c44672fb0ec28fd0a5443",
   "etag": null,
-  "modified": "Wed, 30 Dec 2026 09:14:21 GMT",
+  "modified": null,
   "missing": 0
  },
  "https://tituslibrary.weebly.com/cvmaker.html": {
@@ -340,7 +349,7 @@
   },
   "hash": "f4b0d84630e0274bdbd96189b359ef6cdabc65c02e9534f39a92f2ec3c418a53",
   "etag": null,
-  "modified": "Wed, 30 Dec 2026 09:14:21 GMT",
+  "modified": null,
   "missing": 0
  },
  "https://tituslibrary.weebly.com/fos.html": {
@@ -367,7 +376,7 @@
  },
  "https://tituslibrary.weebly.com/cvs.html": {
   "title": "CV (Simple Version)",
-  "content": "Teacher CV Generator — Kerala Edition Profile Education Experience Research Certs Skills Extras Full Name Email Phone Address / City LinkedIn / Website Teaching Level Select level Primary (Class 1–5) Upper Primary (Class 6–8) Secondary (Class 9–10) Higher Secondary (Class 11–12) Undergraduate College Postgraduate / Research Subject Specialisation Teaching Philosophy / Personal Statement ✦ AI ✦ Generate with AI (Grok Style) Degrees Add Degree 12th Grade Board Year Percentage / Grade Stream 10th Grade Board Year Percentage / Grade School Add Experience Research Interests Publications Add Publication Conferences / Seminars Attended Add Conference Thesis / Dissertation Title Degree Year Guide / Supervisor Eligibility Tests Add Test (NET/SET/TET/JRF…) Professional Certifications Add Certification Workshops / Training Add Workshop Pedagogical Skills Add Skill Technology & Digital Tools Add Tool Languages Add Language Awards & Honours Add Award Extracurricular / Co-curricular Add Activity References Add Reference Preview CV HTML PDF Fill in your details and click Preview CV to see your professional CV here.",
+  "content": "Teacher CV Generator — Kerala Edition Profile Education Experience Research Certs Skills Extras Full Name Email Phone Address / City LinkedIn / Website Teaching Level Select level Primary (Class 1–5) Upper Primary (Class 6–8) Secondary (Class 9–10) Higher Secondary (Class 11–12) Undergraduate College Postgraduate / Research Subject Specialisation Teaching Philosophy / Personal Statement ✦ AI ✦ Generate with AI (Grok Style) Degrees Add Degree 12th Grade Board Year Percentage / Grade Stream 10th Grade Board Year Percentage / Grade School Add Experience Research Interests Publications Add Publication Conferences / Seminars Attended Add Conference Thesis / Dissertation Title Degree Year Guide / Supervisor Eligibility Tests Add Test (NET/SET/TET/JRF…) Professional Certifications Add Certification Workshops / Training Add Workshop Pedagogical Skills Add Skill Technology & Digital Tools Add Tool Languages Add Language Awards & Honours Add Award Extracurricular / Co-curricular Add Activity References Add Reference Preview CV HTML PDF Fill in your details and click Preview CV to see your professional CV here. Chat with Me",
   "links": [
    "https://tituslibrary.weebly.com/",
    "https://tituslibrary.weebly.com/bed.html",
@@ -381,15 +390,18 @@
    "https://tituslibrary.weebly.com/syllabi.html",
    "https://tituslibrary.weebly.com/toolsmadebyme.html"
   ],
-  "resources": {},
-  "hash": "937f64eac7a4a7475af461088d3908c32825ed7e57710eedf21dff5208efa35e",
+  "resources": {
+   "http://wa.me/9496177148": "9496177148",
+   "https://t.me/josephithomas": "Chat with Me"
+  },
+  "hash": "9439cac9a492c167ed71fa5029f081623d01bb2bc0318ad6b9ff002928753784",
   "etag": null,
-  "modified": "Wed, 30 Dec 2026 09:14:22 GMT",
+  "modified": null,
   "missing": 0
  },
  "https://tituslibrary.weebly.com/medsgpancgpa.html": {
   "title": "M.Ed SGPA and CGPA Calulator",
-  "content": "M.Ed SGPA and CGPA Calculator M.Ed SGPA & CGPA Calculator (MGU 2019, with Internship) M.Ed SGPA & CGPA Calculator (MGU 2019 Syllabus) Supports Internal, External & Internship marks ➕ Add Semester □ Calculate CGPA □ Download LaTeX (.tex) □ LaTeX Output",
+  "content": "M.Ed SGPA and CGPA Calculator M.Ed SGPA & CGPA Calculator (MGU 2019, with Internship) M.Ed SGPA & CGPA Calculator (MGU 2019 Syllabus) Supports Internal, External & Internship marks ➕ Add Semester □ Calculate CGPA □ Download LaTeX (.tex) □ LaTeX Output Chat with Me",
   "links": [
    "https://tituslibrary.weebly.com/",
    "https://tituslibrary.weebly.com/bed.html",
@@ -403,15 +415,18 @@
    "https://tituslibrary.weebly.com/syllabi.html",
    "https://tituslibrary.weebly.com/toolsmadebyme.html"
   ],
-  "resources": {},
-  "hash": "b20fac92d17799b462abbe26ef65d686b576b7ce98f133a12347a6ce8ad3361b",
+  "resources": {
+   "http://wa.me/9496177148": "9496177148",
+   "https://t.me/josephithomas": "Chat with Me"
+  },
+  "hash": "12da8ed24d9569f6c827144c5607c1e393acc2f36c17f3655076ab7110e65163",
   "etag": null,
-  "modified": "Wed, 30 Dec 2026 09:14:23 GMT",
+  "modified": null,
   "missing": 0
  },
  "https://tituslibrary.weebly.com/goi.html": {
   "title": "GOI Initiatives for Students",
-  "content": "UGC and other GoI Initiatives Here I am bringing together key academic and ethical programs spearheaded by the University Grants Commission (UGC) and GoI to empower, inform, and inspire the student community across higher education institutions. Highlighted initiatives such as Shodh-Chakra provide comprehensive digital support throughout the research lifecycle, Mulya Pravah 2.0 advances human values and professional ethics within campuses, and the Ph.D. Excellence Citation celebrates outstanding doctoral achievement. Collectively, these national initiatives reflect the UGC’s commitment to fostering scholarly excellence, cultivating ethical standards, and building a robust knowledge ecosystem in alignment with India’s National Education Policy and contemporary academic best practices. Scholarships Portal of Government of India National Scholarship Portal (NSP) , is a centralized digital platform launched by the Government of India to streamline the application and disbursement process for various scholarship schemes. It caters to students across different educational levels—Pre-Matric, Post-Matric, and higher education—offering access to scholarships from multiple ministries such as Minority Affairs, Tribal Affairs, and Social Justice. A key feature of the portal is the One Time Registration (OTR), a unique 14-digit number linked to Aadhaar that simplifies future applications. To enhance security and transparency, the portal uses face authentication and integrates with Common Service Centres (CSCs), allowing students to complete applications locally for a nominal fee. Accessibility tools like text resizing and contrast modes ensure inclusive access, and recent updates include Aadhaar-based DBT enhancements via the Bharat Aadhaar Seeding Enabler (BASE) platform . Savitribai Jyotirao Phule Fellowship for Single Girl Child Savitribai Jyotirao Phule Fellowship for Single Girl Child is a Fellowship Scheme by the University Grants Commission (UGC), Department of Higher Education, for pursuing research work leading to the award of a Ph.D. degree. The target group of this scheme are the ‘single girl child’, i.e. the only girl child in the family without having any brother or sister. A girl scholar who is one of the twin daughters/fraternal daughters is also eligible to apply for fellowship under the scheme. The number of slots for the fellowship will be decided every year on the basis of eligible applications complete in all respects, received through online mode. The tenure of the fellowship is for five years and will be effective from 1st April of the selection year or the actual date of joining under the fellowship in the University/College/Institute, whichever is later. Fellowship will be granted upto the date of submission of Ph.D. Thesis or 5 years of tenure whichever is earlier. No extension is permissible beyond the total period of five years, and the fellow ceases to be a UGC research fellow immediately after the expiry of the due date. Sodh Chakra Shodh-Chakra is an initiative of Information and Library Network (INFLIBNET) Centre under the guidance of University Grants Commission (UGC) to help the academi c community during their research life cycle. Shodh-Chakra provides a unique space to the researcher, guide/supervisor and university to manage the research lifecycle of a research scholar. This will work as a digital workspace wherein researchers can collect, store, organize and cite their research work. The Shodh-Chakra would help researchers to create their profile and manage their preferences. The process of using the portal starts with signing an MoU between University and INFLIBNET Centre. The university/institute has to provide valid information of the researcher and supervisor. Further, researcher can login into system and avail the features of Shodh-Chakra. The system will generate login credentials to researchers, supervisors and universities.​ Mulaya Prawah UGC Mulya Pravah 2.0 is a set of guidelines by India's University Grants Commission (UGC) designed to instill human values and professional ethics within higher education institutions. It's an updated version of the earlier Mulya Pravah (2019) and aims to promote integrity, accountability, and a respect for constitutional values among students, faculty, and staff to build ethical, value-based institutions. The initiative seeks to foster a culture of transparency, enforce ethical conduct, and ensure decision-making serves the public interest. Scholarships by Government of Kerala The Scholarships section of Kerala’s Department of Higher Education website offers a comprehensive gateway to financial aid opportunities for students across academic levels and disciplines. It features a wide array of schemes including national scholarships like the Post-Graduate Indira Gandhi Scholarship for Single Girl Child, AICTE’s PRAGATI for girl students, and fellowships from the Ministry of Minority Affairs. State-level support includes initiatives from the Department of Collegiate Education and the Kerala State Backward Classes Development Corporation, covering educational assistance, overseas scholarships, and coaching aid for competitive exams. The portal also highlights international scholarships from institutions in the UK, Sweden, Australia, and Italy, making it a vital resource for students seeking both local and global academic support UGC Ph.D Excellence Citation Awards The University Grants Commission (UGC) of India has established the PhD Excellence Citation to recognize and reward exceptional doctoral research across key academic disciplines, including sciences, engineering and technology, social sciences, Indian languages, and management. Each year, universities accredited by NAAC and recognized by the UGC can nominate up to five of their best PhD theses—one per discipline—awarded in the preceding year, with nominations reviewed through a rigorous two-stage process at both the university and UGC levels. Ten citations are awarded annually (two in each discipline), with selection criteria focusing on originality, research impact, methodological strength, clarity, publication quality, and the effective presentation of the thesis. The awards are presented on September 5, Teachers’ Day, serving not only to honor outstanding research but also to inspire scholarly excellence and align with the vision of the National Education Policy 2020 to foster a robust and innovative research ecosystem in Indian higher education.",
+  "content": "UGC and other GoI Initiatives Here I am bringing together key academic and ethical programs spearheaded by the University Grants Commission (UGC) and GoI to empower, inform, and inspire the student community across higher education institutions. Highlighted initiatives such as Shodh-Chakra provide comprehensive digital support throughout the research lifecycle, Mulya Pravah 2.0 advances human values and professional ethics within campuses, and the Ph.D. Excellence Citation celebrates outstanding doctoral achievement. Collectively, these national initiatives reflect the UGC’s commitment to fostering scholarly excellence, cultivating ethical standards, and building a robust knowledge ecosystem in alignment with India’s National Education Policy and contemporary academic best practices. Scholarships Portal of Government of India National Scholarship Portal (NSP) , is a centralized digital platform launched by the Government of India to streamline the application and disbursement process for various scholarship schemes. It caters to students across different educational levels—Pre-Matric, Post-Matric, and higher education—offering access to scholarships from multiple ministries such as Minority Affairs, Tribal Affairs, and Social Justice. A key feature of the portal is the One Time Registration (OTR), a unique 14-digit number linked to Aadhaar that simplifies future applications. To enhance security and transparency, the portal uses face authentication and integrates with Common Service Centres (CSCs), allowing students to complete applications locally for a nominal fee. Accessibility tools like text resizing and contrast modes ensure inclusive access, and recent updates include Aadhaar-based DBT enhancements via the Bharat Aadhaar Seeding Enabler (BASE) platform . Savitribai Jyotirao Phule Fellowship for Single Girl Child Savitribai Jyotirao Phule Fellowship for Single Girl Child is a Fellowship Scheme by the University Grants Commission (UGC), Department of Higher Education, for pursuing research work leading to the award of a Ph.D. degree. The target group of this scheme are the ‘single girl child’, i.e. the only girl child in the family without having any brother or sister. A girl scholar who is one of the twin daughters/fraternal daughters is also eligible to apply for fellowship under the scheme. The number of slots for the fellowship will be decided every year on the basis of eligible applications complete in all respects, received through online mode. The tenure of the fellowship is for five years and will be effective from 1st April of the selection year or the actual date of joining under the fellowship in the University/College/Institute, whichever is later. Fellowship will be granted upto the date of submission of Ph.D. Thesis or 5 years of tenure whichever is earlier. No extension is permissible beyond the total period of five years, and the fellow ceases to be a UGC research fellow immediately after the expiry of the due date. Sodh Chakra Shodh-Chakra is an initiative of Information and Library Network (INFLIBNET) Centre under the guidance of University Grants Commission (UGC) to help the academi c community during their research life cycle. Shodh-Chakra provides a unique space to the researcher, guide/supervisor and university to manage the research lifecycle of a research scholar. This will work as a digital workspace wherein researchers can collect, store, organize and cite their research work. The Shodh-Chakra would help researchers to create their profile and manage their preferences. The process of using the portal starts with signing an MoU between University and INFLIBNET Centre. The university/institute has to provide valid information of the researcher and supervisor. Further, researcher can login into system and avail the features of Shodh-Chakra. The system will generate login credentials to researchers, supervisors and universities.​ Mulaya Prawah UGC Mulya Pravah 2.0 is a set of guidelines by India's University Grants Commission (UGC) designed to instill human values and professional ethics within higher education institutions. It's an updated version of the earlier Mulya Pravah (2019) and aims to promote integrity, accountability, and a respect for constitutional values among students, faculty, and staff to build ethical, value-based institutions. The initiative seeks to foster a culture of transparency, enforce ethical conduct, and ensure decision-making serves the public interest. Scholarships by Government of Kerala The Scholarships section of Kerala’s Department of Higher Education website offers a comprehensive gateway to financial aid opportunities for students across academic levels and disciplines. It features a wide array of schemes including national scholarships like the Post-Graduate Indira Gandhi Scholarship for Single Girl Child, AICTE’s PRAGATI for girl students, and fellowships from the Ministry of Minority Affairs. State-level support includes initiatives from the Department of Collegiate Education and the Kerala State Backward Classes Development Corporation, covering educational assistance, overseas scholarships, and coaching aid for competitive exams. The portal also highlights international scholarships from institutions in the UK, Sweden, Australia, and Italy, making it a vital resource for students seeking both local and global academic support UGC Ph.D Excellence Citation Awards The University Grants Commission (UGC) of India has established the PhD Excellence Citation to recognize and reward exceptional doctoral research across key academic disciplines, including sciences, engineering and technology, social sciences, Indian languages, and management. Each year, universities accredited by NAAC and recognized by the UGC can nominate up to five of their best PhD theses—one per discipline—awarded in the preceding year, with nominations reviewed through a rigorous two-stage process at both the university and UGC levels. Ten citations are awarded annually (two in each discipline), with selection criteria focusing on originality, research impact, methodological strength, clarity, publication quality, and the effective presentation of the thesis. The awards are presented on September 5, Teachers’ Day, serving not only to honor outstanding research but also to inspire scholarly excellence and align with the vision of the National Education Policy 2020 to foster a robust and innovative research ecosystem in Indian higher education. Chat with Me",
   "links": [
    "https://tituslibrary.weebly.com/",
    "https://tituslibrary.weebly.com/bed.html",
@@ -431,16 +446,18 @@
    "https://shodhchakra.inflibnet.ac.in/": "Sodh Chakra",
    "https://www.ugc.gov.in/pdfnews/8799370_Mulya-Parvah_Guideline.pdf": "UGC Mulya Pravah 2.0",
    "https://highereducation.kerala.gov.in/index.php/academic/scholarships": "Scholarships section of Kerala’s Department of Higher Education website",
-   "https://phdexcellence.ugc.ac.in/": "PhD Excellence Citation"
+   "https://phdexcellence.ugc.ac.in/": "PhD Excellence Citation",
+   "http://wa.me/9496177148": "9496177148",
+   "https://t.me/josephithomas": "Chat with Me"
   },
-  "hash": "b5032173f57a07f8c68b245e158fec5cd1ec6e27d7cc3718655de4b957c77e9b",
+  "hash": "401665ba963f25d796c8e6f34a0f108d5d86c8971ab00db65c620a01494438e6",
   "etag": null,
-  "modified": "Wed, 30 Dec 2026 09:14:23 GMT",
+  "modified": "Wed, 30 Dec 2026 18:56:45 GMT",
   "missing": 0
  },
  "https://tituslibrary.weebly.com/searchthissite.html": {
   "title": "Search Site",
-  "content": "Titus Library · Hybrid Search □ ✕ Advanced syntax: title:calc* · tools OR oa · NOT M.Ed. · category:papers All ⚙ Tools □ OA □ Papers □ Library • Other ★ Favorites ✦ Semantic Search □ Keyword Search ⟳ Auto Update Advanced Initialising… Updating… □ Help & Features Guide ↑ Back to search □ Search Basics Type to search Just start typing — results update live, matching titles, descriptions and categories. ✕ Clear Click the ✕ inside the search box (or press Esc ) to clear your query and see all resources again. Category chips Filter results to Tools, Open Access, Papers (question papers), Library, Other, or your ★ Favorites. Each chip shows a live count. Sort dropdown Reorder results by Relevance (default), Title A–Z, or Category. New: □ Keyword & Contextual Search □ Keyword Search Toggle Keyword Search for exact/phrase matching with boosted scores for title matches. Great for precise terms like tool names or codes. ✦ Contextual (Semantic) Semantic search now uses richer context (title + snippet + category). It understands intent even better (e.g., \"grade calculator for B.Ed\" finds relevant tools contextually). Hybrid Modes Combine modes: Keyword + Semantic for best of both worlds. Score tags show breakdown (⚡ fuzzy, ✦ semantic, □ keyword). ✦ Semantic Search — Two-Layer Engine MiniLM (online) When network allows, loads a ~23 MB transformer model (MiniLM-L6) that understands the meaning of your query. Try \"help calculating my grades\" — it finds CGPA calculators without matching a single letter. TF-IDF (offline) If MiniLM can't load (firewall, slow connection, offline), the page instantly falls back to an in-browser TF-IDF vector index built in milliseconds. No download needed — semantic scoring still works, just without deep language understanding. Hybrid mode Results blend semantic and fuzzy scores. A badge shows which engine is active: ✦ Hybrid (MiniLM) , ◈ Hybrid (TF-IDF) , or ⚡ Fuzzy . Score tags Each card shows its ⚡ fuzzy %, ✦ semantic %, □ keyword %, and ⬡ hybrid % scores so you can see why a result ranked where it did. ⚙ Advanced Search Syntax field:value Search a specific field only. E.g. title:calculator or category:tools . word* Truncation / wildcard — matches any word starting with that stem. E.g. calc* matches \"calculator\", \"calculation,\" etc. A OR B Boolean OR — matches resources containing either term. E.g. tools OR oa . NOT word Excludes results containing that term. E.g. CGPA NOT M.Ed. . Tip: Toggle Advanced in the toolbar to activate this syntax. Turn it off to go back to plain fuzzy/semantic search. ★ Personalization ★ Favorite Click the star on any card to save it. View saved items via the ★ Favorites chip. ⎘ Copy link Click the copy icon on a card to copy its URL to your clipboard. Recent searches Click into the search box to see your last 8 searches as a quick-access dropdown. ◐ Dark mode Toggle a dark color theme — your preference is remembered. □ Other Tools □ Voice search Click the microphone and speak your query (requires browser mic permission). □ Surprise me Opens a random resource in a new tab — a fun way to discover something new. ⟳ Auto Update Crawls the live site's sitemap to discover newly published pages and adds them to the index automatically. ↑ Back to top Appears once you've scrolled down — click to smoothly scroll back. ⌨ Keyboard Shortcuts ↑ / ↓ While focused in the search box, navigate up and down through result cards. Enter Open the currently highlighted result card. Esc Clear the current search query. ↑ Back to search ↑",
+  "content": "Titus Library · Hybrid Search □ ✕ Advanced syntax: title:calc* · tools OR oa · NOT M.Ed. · category:papers All ⚙ Tools □ OA □ Papers □ Library • Other ★ Favorites ✦ Semantic Search □ Keyword Search ⟳ Auto Update Advanced Initialising… Updating… □ Help & Features Guide ↑ Back to search □ Search Basics Type to search Just start typing — results update live, matching titles, descriptions and categories. ✕ Clear Click the ✕ inside the search box (or press Esc ) to clear your query and see all resources again. Category chips Filter results to Tools, Open Access, Papers (question papers), Library, Other, or your ★ Favorites. Each chip shows a live count. Sort dropdown Reorder results by Relevance (default), Title A–Z, or Category. New: □ Keyword & Contextual Search □ Keyword Search Toggle Keyword Search for exact/phrase matching with boosted scores for title matches. Great for precise terms like tool names or codes. ✦ Contextual (Semantic) Semantic search now uses richer context (title + snippet + category). It understands intent even better (e.g., \"grade calculator for B.Ed\" finds relevant tools contextually). Hybrid Modes Combine modes: Keyword + Semantic for best of both worlds. Score tags show breakdown (⚡ fuzzy, ✦ semantic, □ keyword). ✦ Semantic Search — Two-Layer Engine MiniLM (online) When network allows, loads a ~23 MB transformer model (MiniLM-L6) that understands the meaning of your query. Try \"help calculating my grades\" — it finds CGPA calculators without matching a single letter. TF-IDF (offline) If MiniLM can't load (firewall, slow connection, offline), the page instantly falls back to an in-browser TF-IDF vector index built in milliseconds. No download needed — semantic scoring still works, just without deep language understanding. Hybrid mode Results blend semantic and fuzzy scores. A badge shows which engine is active: ✦ Hybrid (MiniLM) , ◈ Hybrid (TF-IDF) , or ⚡ Fuzzy . Score tags Each card shows its ⚡ fuzzy %, ✦ semantic %, □ keyword %, and ⬡ hybrid % scores so you can see why a result ranked where it did. ⚙ Advanced Search Syntax field:value Search a specific field only. E.g. title:calculator or category:tools . word* Truncation / wildcard — matches any word starting with that stem. E.g. calc* matches \"calculator\", \"calculation,\" etc. A OR B Boolean OR — matches resources containing either term. E.g. tools OR oa . NOT word Excludes results containing that term. E.g. CGPA NOT M.Ed. . Tip: Toggle Advanced in the toolbar to activate this syntax. Turn it off to go back to plain fuzzy/semantic search. ★ Personalization ★ Favorite Click the star on any card to save it. View saved items via the ★ Favorites chip. ⎘ Copy link Click the copy icon on a card to copy its URL to your clipboard. Recent searches Click into the search box to see your last 8 searches as a quick-access dropdown. ◐ Dark mode Toggle a dark color theme — your preference is remembered. □ Other Tools □ Voice search Click the microphone and speak your query (requires browser mic permission). □ Surprise me Opens a random resource in a new tab — a fun way to discover something new. ⟳ Auto Update Crawls the live site's sitemap to discover newly published pages and adds them to the index automatically. ↑ Back to top Appears once you've scrolled down — click to smoothly scroll back. ⌨ Keyboard Shortcuts ↑ / ↓ While focused in the search box, navigate up and down through result cards. Enter Open the currently highlighted result card. Esc Clear the current search query. ↑ Back to search ↑ Chat with Me",
   "links": [
    "https://tituslibrary.weebly.com/",
    "https://tituslibrary.weebly.com/bed.html",
@@ -455,15 +472,18 @@
    "https://tituslibrary.weebly.com/syllabi.html",
    "https://tituslibrary.weebly.com/toolsmadebyme.html"
   ],
-  "resources": {},
-  "hash": "6bb06e2cab8d0023324ed1029237d07e9df075672101b92d306421afff52e8e9",
+  "resources": {
+   "http://wa.me/9496177148": "9496177148",
+   "https://t.me/josephithomas": "Chat with Me"
+  },
+  "hash": "6261b17848712148c8dac1e96fe63f46b42898b320cfb59ddce56a3703744d43",
   "etag": null,
-  "modified": "Wed, 30 Dec 2026 09:14:24 GMT",
+  "modified": null,
   "missing": 0
  },
  "https://tituslibrary.weebly.com/pp.html": {
   "title": "pedopocket (web version)",
-  "content": "PedoPocket : B.Ed Curriculum Reference Notebook ➕ Add □ View 0 □ Category ⭐ Starred 0 □ Queue 0 □ Flashcards □ Stats □ Notes □ Import/Export Add New Reference Entry Quick Templates □ Theorist □ Teaching Method □ Definition □ Research Concept □ Policy/Framework Category Word Meaning / Glossary Key Definition / Concept Pedagogical Term Theorist / Theory Teaching Method / Approach Curriculum Framework / Policy Assessment & Evaluation Child Psychology / Development Research & Methodology Other Reference Term / Title Meaning / Definition / Notes Tags (comma-separated, optional) Difficulty (optional) — not set -- □ Easy □ Medium □ Hard Related Subject / Paper (optional) Source (optional) ➕ Add Entry ✕ Newest first Oldest first A → Z Z → A Most revised Due for review Search All difficulty □ Easy □ Medium □ Hard ☑ Select ✕ Clear ⏰ Due review □ Queue only 0 selected All ⭐ □ □ ✕ ⭐ Starred Entries □ Reading Queue □ Flashcard Quiz All Categories All entries ⭐ Starred □ Hard only ⏰ Due review ▶ Start □ Shuffle □ Pick a category and press Start or Shuffle. □ Statistics & Insights □ Scratch Pad & Notes H • ✅ ❌ ⚠ -- □ Clear □ Export Auto-saved to your browser. Use the Export button to keep a copy. □ Export Download all your notes for backup or sharing. Export as JSON (backup) Export as .txt □ Import Restore from a PedoPocket JSON or .txt export file. Merge with existing Replace all □ Import (JSON or TXT) × ✏️ Edit Entry Category Word Meaning / Glossary Key Definition / Concept Pedagogical Term Theorist / Theory Teaching Method / Approach Curriculum Framework / Policy Assessment & Evaluation Child Psychology / Development Research & Methodology Other Reference Term / Title Meaning Tags (comma-separated) Difficulty — not set -- □ Easy □ Medium □ Hard Subject / Paper Source Save Changes Cancel × × □ Random Term Another □ Close × ⌨️ Keyboard Shortcuts Ctrl+F Focus Search Ctrl+N Open Quick Add Ctrl+S Save (in edit modal) Escape Close any modal / FAB ? Show this shortcuts guide Alt+1…9 Switch to tab 1–9 × □ Achievements × □ Set Exam Date Exam Date Exam Label (optional) Set Countdown Clear × □ Choose Theme Dark Mode ☀️ Light □ Dark ⚡ Quick Add Category Word Meaning / Glossary Key Definition / Concept Pedagogical Term Theorist / Theory Teaching Method / Approach Curriculum Framework / Policy Assessment & Evaluation Child Psychology / Development Research & Methodology Other Reference Term Meaning Add Entry Cancel +",
+  "content": "PedoPocket : B.Ed Curriculum Reference Notebook ➕ Add □ View 0 □ Category ⭐ Starred 0 □ Queue 0 □ Flashcards □ Stats □ Notes □ Import/Export Add New Reference Entry Quick Templates □ Theorist □ Teaching Method □ Definition □ Research Concept □ Policy/Framework Category Word Meaning / Glossary Key Definition / Concept Pedagogical Term Theorist / Theory Teaching Method / Approach Curriculum Framework / Policy Assessment & Evaluation Child Psychology / Development Research & Methodology Other Reference Term / Title Meaning / Definition / Notes Tags (comma-separated, optional) Difficulty (optional) — not set -- □ Easy □ Medium □ Hard Related Subject / Paper (optional) Source (optional) ➕ Add Entry ✕ Newest first Oldest first A → Z Z → A Most revised Due for review Search All difficulty □ Easy □ Medium □ Hard ☑ Select ✕ Clear ⏰ Due review □ Queue only 0 selected All ⭐ □ □ ✕ ⭐ Starred Entries □ Reading Queue □ Flashcard Quiz All Categories All entries ⭐ Starred □ Hard only ⏰ Due review ▶ Start □ Shuffle □ Pick a category and press Start or Shuffle. □ Statistics & Insights □ Scratch Pad & Notes H • ✅ ❌ ⚠ -- □ Clear □ Export Auto-saved to your browser. Use the Export button to keep a copy. □ Export Download all your notes for backup or sharing. Export as JSON (backup) Export as .txt □ Import Restore from a PedoPocket JSON or .txt export file. Merge with existing Replace all □ Import (JSON or TXT) × ✏️ Edit Entry Category Word Meaning / Glossary Key Definition / Concept Pedagogical Term Theorist / Theory Teaching Method / Approach Curriculum Framework / Policy Assessment & Evaluation Child Psychology / Development Research & Methodology Other Reference Term / Title Meaning Tags (comma-separated) Difficulty — not set -- □ Easy □ Medium □ Hard Subject / Paper Source Save Changes Cancel × × □ Random Term Another □ Close × ⌨️ Keyboard Shortcuts Ctrl+F Focus Search Ctrl+N Open Quick Add Ctrl+S Save (in edit modal) Escape Close any modal / FAB ? Show this shortcuts guide Alt+1…9 Switch to tab 1–9 × □ Achievements × □ Set Exam Date Exam Date Exam Label (optional) Set Countdown Clear × □ Choose Theme Dark Mode ☀️ Light □ Dark ⚡ Quick Add Category Word Meaning / Glossary Key Definition / Concept Pedagogical Term Theorist / Theory Teaching Method / Approach Curriculum Framework / Policy Assessment & Evaluation Child Psychology / Development Research & Methodology Other Reference Term Meaning Add Entry Cancel + Chat with Me",
   "links": [
    "https://tituslibrary.weebly.com/",
    "https://tituslibrary.weebly.com/bed.html",
@@ -477,15 +497,18 @@
    "https://tituslibrary.weebly.com/syllabi.html",
    "https://tituslibrary.weebly.com/toolsmadebyme.html"
   ],
-  "resources": {},
-  "hash": "1db9b5f1599094af3d923083ce6de7cda78ef2b36d6e8875f59a1fba9e436da4",
+  "resources": {
+   "http://wa.me/9496177148": "9496177148",
+   "https://t.me/josephithomas": "Chat with Me"
+  },
+  "hash": "3aa1d4f89018a89f708bbe1a3a390002a232b11b51ee617c6d96842430f5ba2c",
   "etag": null,
-  "modified": "Wed, 30 Dec 2026 09:14:24 GMT",
+  "modified": null,
   "missing": 0
  },
  "https://tituslibrary.weebly.com/lrmps.html": {
   "title": "Literature Review Matrix for Pedagogical Sciences",
-  "content": "Literature Review Matrix For B.Ed & M.Ed Students • NEP 2020 + Full Import/Export Professional literature review tool with UN Sustainable Development Goals (SDG) mapping, NEP 2020 alignment, APA formatting, BibTeX/Zotero support, CSV, Markdown & LaTeX import/export. Add / Edit Entry Source Type: -- Select Source Type -- Journal Article Book Book Chapter Conference Paper Report / Technical Paper Website / Online Resource Thesis / Dissertation Custom Source Type Author(s) (Comma separated) Year Title Journal / Publisher SDG Alignment NEP 2020 Tags Key Teaching Practices / Findings NEP 2020 Implications Notes Attachment (File Upload) Add / Update Entry Clear Form Export CSV Export JSON Export Markdown Export LaTeX Export BibTeX Import Any Format Clear All Data Source APA Citation Citation Key Title SDGs NEP Tags Key Practices Attachment Actions",
+  "content": "Literature Review Matrix For B.Ed & M.Ed Students • NEP 2020 + Full Import/Export Professional literature review tool with UN Sustainable Development Goals (SDG) mapping, NEP 2020 alignment, APA formatting, BibTeX/Zotero support, CSV, Markdown & LaTeX import/export. Add / Edit Entry Source Type: -- Select Source Type -- Journal Article Book Book Chapter Conference Paper Report / Technical Paper Website / Online Resource Thesis / Dissertation Custom Source Type Author(s) (Comma separated) Year Title Journal / Publisher SDG Alignment NEP 2020 Tags Key Teaching Practices / Findings NEP 2020 Implications Notes Attachment (File Upload) Add / Update Entry Clear Form Export CSV Export JSON Export Markdown Export LaTeX Export BibTeX Import Any Format Clear All Data Source APA Citation Citation Key Title SDGs NEP Tags Key Practices Attachment Actions Chat with Me",
   "links": [
    "https://tituslibrary.weebly.com/",
    "https://tituslibrary.weebly.com/bed.html",
@@ -499,10 +522,13 @@
    "https://tituslibrary.weebly.com/syllabi.html",
    "https://tituslibrary.weebly.com/toolsmadebyme.html"
   ],
-  "resources": {},
-  "hash": "3a2a22925a1eda94cd9e5baf7c519a4cfdc5eead0b2b065a017656f7d6042d8b",
+  "resources": {
+   "http://wa.me/9496177148": "9496177148",
+   "https://t.me/josephithomas": "Chat with Me"
+  },
+  "hash": "23b912acb43d2006281c9ab6fee9aeaf8061323e904c2e58f2fbc93410285990",
   "etag": null,
-  "modified": "Wed, 30 Dec 2026 09:14:24 GMT",
+  "modified": "Wed, 30 Dec 2026 18:56:47 GMT",
   "missing": 0
  },
  "https://tituslibrary.weebly.com/tv.html": {
@@ -527,7 +553,7 @@
   },
   "hash": "8b7aa6c4b3345b4837839dc0546aa910c6d1dbea359384818ae007ec874883be",
   "etag": null,
-  "modified": "Wed, 30 Dec 2026 09:14:25 GMT",
+  "modified": "Wed, 30 Dec 2026 18:56:48 GMT",
   "missing": 0
  },
  "https://tituslibrary.weebly.com/search4articles.html": {
@@ -570,7 +596,7 @@
   },
   "hash": "2989791791d4f0f7371936267f524ce8677cffdecd366195c667f7bbc362132d",
   "etag": null,
-  "modified": "Wed, 30 Dec 2026 09:14:25 GMT",
+  "modified": null,
   "missing": 0
  },
  "https://tituslibrary.weebly.com/useful-links.html": {
@@ -734,7 +760,7 @@
   },
   "hash": "ae760f755c4d41722a045728c8b8fdba56e37c524da6d5c736f56dfa76699141",
   "etag": null,
-  "modified": "Wed, 30 Dec 2026 09:14:26 GMT",
+  "modified": "Wed, 30 Dec 2026 18:56:49 GMT",
   "missing": 0
  },
  "https://tituslibrary.weebly.com/shelflocator.html": {
@@ -761,12 +787,12 @@
   },
   "hash": "82f82fc50a77118fc1cd51ece77d0c4e134efbf9f16ad35d163e9482f607abe0",
   "etag": null,
-  "modified": "Wed, 30 Dec 2026 09:14:26 GMT",
+  "modified": null,
   "missing": 0
  },
  "https://tituslibrary.weebly.com/searchoa.html": {
   "title": "Open Access Federated Search Tool",
-  "content": "",
+  "content": "Chat with Me",
   "links": [
    "https://tituslibrary.weebly.com/",
    "https://tituslibrary.weebly.com/bed.html",
@@ -780,15 +806,18 @@
    "https://tituslibrary.weebly.com/syllabi.html",
    "https://tituslibrary.weebly.com/toolsmadebyme.html"
   ],
-  "resources": {},
-  "hash": "cc13095a361778b85a30679acfce4485e0e9059b1f4314ca5bf3afc2daf35e65",
+  "resources": {
+   "http://wa.me/9496177148": "9496177148",
+   "https://t.me/josephithomas": "Chat with Me"
+  },
+  "hash": "c142c63a3fc3a1b66a4901cf6e4b0b277f8d103d027f306cb3acd415841785ac",
   "etag": null,
-  "modified": "Wed, 30 Dec 2026 09:14:27 GMT",
+  "modified": "Wed, 30 Dec 2026 18:56:50 GMT",
   "missing": 0
  },
  "https://tituslibrary.weebly.com/lsg.html": {
   "title": "Letter Shooting game",
-  "content": "Letter Shooter – Scroll-friendly Controls: • Mouse – aim & shoot • WASD / arrows – move ship • Type A-Z – instant-shot that letter Score: 0 Level: 1 Lives: 3 Game Over Your final score: 0 Play Again",
+  "content": "Letter Shooter – Scroll-friendly Controls: • Mouse – aim & shoot • WASD / arrows – move ship • Type A-Z – instant-shot that letter Score: 0 Level: 1 Lives: 3 Game Over Your final score: 0 Play Again Chat with Me",
   "links": [
    "https://tituslibrary.weebly.com/",
    "https://tituslibrary.weebly.com/bed.html",
@@ -802,10 +831,13 @@
    "https://tituslibrary.weebly.com/syllabi.html",
    "https://tituslibrary.weebly.com/toolsmadebyme.html"
   ],
-  "resources": {},
-  "hash": "2d426d126c25a93cb14d14c533048255d4033cfaccc81f837be20b8c35f0eb08",
+  "resources": {
+   "http://wa.me/9496177148": "9496177148",
+   "https://t.me/josephithomas": "Chat with Me"
+  },
+  "hash": "2ad3abf8b5543bc342ae11930e4a7d3e2f587fa851eaffcceb0a8ea6d4cae885",
   "etag": null,
-  "modified": "Wed, 30 Dec 2026 09:14:27 GMT",
+  "modified": null,
   "missing": 0
  },
  "https://tituslibrary.weebly.com/pos.html": {
@@ -871,7 +903,7 @@
   },
   "hash": "5d00495ba38a48dd3565322518fb1d83755a34e89ce57c485d5ec3bb57e1bc17",
   "etag": null,
-  "modified": "Wed, 30 Dec 2026 09:14:28 GMT",
+  "modified": "Wed, 30 Dec 2026 18:56:52 GMT",
   "missing": 0
  },
  "https://tituslibrary.weebly.com/xml2bibtex.html": {
@@ -938,7 +970,7 @@
   },
   "hash": "76b26f90fd92ef4cd50ebaa21ea6f57d0a91c1c579733f0385aa09ee84fb30f0",
   "etag": null,
-  "modified": "Wed, 30 Dec 2026 09:14:29 GMT",
+  "modified": "Wed, 30 Dec 2026 18:56:53 GMT",
   "missing": 0
  },
  "https://tituslibrary.weebly.com/gpy.html": {
@@ -992,12 +1024,12 @@
   },
   "hash": "e804aa27768ffa1d8395d87e833fa296cae4e7a0a8eb7534be9449eee1283102",
   "etag": null,
-  "modified": "Wed, 30 Dec 2026 09:14:29 GMT",
+  "modified": "Wed, 30 Dec 2026 18:56:54 GMT",
   "missing": 0
  },
  "https://tituslibrary.weebly.com/jsugg.html": {
   "title": "Journal Suggestor",
-  "content": "Journal Suggestors JournalGuide Open Access Journal Finder Jane Edanz Journal Selector Wiley's Journal Finder Springer Nature Journal Suggestor Elsevier Journal Finder Trinka Journal Finder",
+  "content": "Journal Suggestors JournalGuide Open Access Journal Finder Jane Edanz Journal Selector Wiley's Journal Finder Springer Nature Journal Suggestor Elsevier Journal Finder Trinka Journal Finder Chat with Me",
   "links": [
    "https://tituslibrary.weebly.com/",
    "https://tituslibrary.weebly.com/bed.html",
@@ -1019,11 +1051,13 @@
    "https://journalfinder.wiley.com/": "Wiley's Journal Finder",
    "https://journalsuggester.springer.com/": "Springer Nature Journal Suggestor",
    "https://journalfinder.elsevier.com/": "Elsevier Journal Finder",
-   "https://www.trinka.ai/journal-finder": "Trinka Journal Finder"
+   "https://www.trinka.ai/journal-finder": "Trinka Journal Finder",
+   "http://wa.me/9496177148": "9496177148",
+   "https://t.me/josephithomas": "Chat with Me"
   },
-  "hash": "1caf18c5070afa8cd84b2bdf47118fa567fb043ac136c880b676b6c5dcf24c1d",
+  "hash": "0a76834136cbef36fb958f3c3adf7657e6553e35c1cdd474681e052fba5951c7",
   "etag": null,
-  "modified": "Wed, 30 Dec 2026 09:14:30 GMT",
+  "modified": "Wed, 30 Dec 2026 18:56:54 GMT",
   "missing": 0
  },
  "https://tituslibrary.weebly.com/dashboard.html": {
@@ -1050,12 +1084,12 @@
   },
   "hash": "6dd8c546f02b47d64842e33cbe936bb72e8e5ba88e53f9d63436ac68b16abc63",
   "etag": null,
-  "modified": "Wed, 30 Dec 2026 09:14:30 GMT",
+  "modified": "Wed, 30 Dec 2026 18:56:55 GMT",
   "missing": 0
  },
  "https://tituslibrary.weebly.com/oa.html": {
   "title": "More Open Access Resources",
-  "content": "More Open Access Resources SemOpenAlex - SemOpenAlex provides comprehensive information on scientific publications and related entities. Shibata - Multidisciplinary Academic Search Engine Vidwan - Experts Database and Researchers' Network TogoDB - Browse various Public Databases CiNii- Open Access Research Database of Japanese academic communities ​ One Petro - online library of technical literature for the oil and gas exploration and production (E&P) industry. Access to OnePetro is available to the general public. Cool4Ed - It has a collection of Course Materials Showcases where faculty, staff, and students can find free and open educational resources aligned with 52 CID courses. Easy discovery of almost 5,000 free and open eTextbooks within a collection of over 70,000 free and open educational resources. PeDocs - Repository for Educational Scientific Literature Fach Portal - German Education Portal R3Data - Research Data Repositories Research Projects Database - Research Project Database details the accomplished and ongoing funded projects, carried out by various faculty members working at various universities in India. Currently, it contains more than 13600 research projects' information funded by multiple funding agencies viz. UGC , ICAR , ICMR , DST and DBT etc. ​ Google Datasets - Datasets hosted in Repositories Around the World VOCEDplus - International Research Database for Tertiary Education WHO - Institutional Repository of WHO Inter-University Consortium for Political and Social Research - Multidisciplinary Datasets​​ PTSDpubs database - freely available, online database providing access to the worldwide literature on PTSD and other mental health consequences of exposure to traumatic events ​ Database of Religious History - qualitative encyclopedia of religious cultural history National Diet Library, Japan - Various services of National Diet Library, Japan which is in open access domain can be accessed. J-Stage - Online access to more than 4,000 journals, conference proceedings, and other academic publications from more than 2,400 publishers in Japan Digital Library NAES of Ukraine - This library contains electronic versions and digital copies of scientific works created by academy researchers based on studies in the fields of educational, social, and behavioral sciences. Dergi Park - Access Open Access Academic Journals Published in Turkey ​ Scripta Paedagogica - digital text archive on the history of education in the German-speaking area compiled by the BBF with more than a million digitized pages, which is continually enhanced by the BBF. Scripta Pedagogica contains works covering the period from the 16th to the 20th century, comprising historical journal on education and on religious pedagogy, reference volumes and school school annual reports, monographs, registers of teachers, curricula and children’s books. ​ GEI Digital - Digitized school textbooks from the 17th century to 1918, covering subjects like history, geography, politics, and reading instruction NBDC - Japanese Open Access Bio Science Repository Our World in Data - Get Primary Information including Statistical Data on a variety of Topics UIS Data Browser - wide range of open data on Education Worldwide. ​ AlphaXiv - AlphaXiv is a discovery and discussion platform for research papers hosted on arXiv.org . It’s designed to help users. Explore trending arXiv papers across domains like AI, quantum computing, and mathematics, Discuss and bookmark papers with other researchers and enthusiasts. Follow authors and communities to stay updated on new developments etc Public Books - You can download books, journal articles, etc. from this Public Books Database. Darwin Online - Complete Works of Charles Darwin Organic E-Prints - international open access archive for papers and projects related to research in organic food and farming. The archive contains full-text papers in electronic form together with bibliographic information, abstracts and other metadata Cryptology ePrint Archive - Cryptology ePrint Archive provides rapid access to recent research in cryptology AMSER - Applied Maths and Applied Math and Science Education Repository OER Knowledge Cloud - It is a repository for journal articles, books, data, research, reports, and any other information about Open Educational Resources (OER). This searchable database is updated and maintained by professional librarians and volunteers. The data is fully searchable and all resources are either fully extractable from the Cloud or are linked with a relevant URL. ​ Open Verse - extensive library of free stock photos, images, and audio files that are openly licensed and freely available to use! Common Crawl - free, open repository of web crawl data that can be used by anyone. Skills Commons - free and open learning materials and program support materials for job-driven workforce development. Writing Commons - peer-reviewed open education resource (OER) for college-level writers. Writing Commons was developed from a highly regarded text into one of the most heavily used open textbooks on the web. Open Washington - Links to sites that offer open access textbooks and other resources in many disciplines and levels. zbMATH - ​ The world's most comprehensive and longest-running abstracting and reviewing service in pure and applied mathematics Shamaa - A comprehensive digital platform that provides open access to educational studies produced in Arab countries Avibase - Avibase is an extensive database information system about all birds of the world DataLab - Provides a wide range of data collected by the Institute of Education Sciences, National Center for Education Statistics (NCES). IsisCB Explore - This is a research tool for the history of science, whose core dataset comes from bibliographical citations in the Isis Bibliography of the History of Science. Vidhya Mitra - The portal provides facility to search and browse all hosted content wherein a learner can easily access the desired material including audio/video learning material, textual material, multimedia-enriched materials etc. through a single interface. National Center for Philosophy and Social Sciences Documentation (NCPSSD) - Provides comprehensive access to full-text scholarly journals, academic books, and classic texts in the humanities, history, philosophy and social sciences. Registration is required to login to fully use these resources. Tests and Measures in the Social Sciences - Archives psychosocial tests and instruments from books Biodiversity Heritage Library - digitized taxonomic literature, representing tens of thousands of titles and >100,000 volumes ​ CNKI - world's largest provider of Chinese academic information WolframAlpha - online service that answers factual queries by computing answers from externally sourced data. ArchivesHub - UK archival collections from over 200 institutions SSOAR - Social Science Open Access Repository Madipedia​ - ​ mathematics education in German-speaking countries Grokipedia - reimagining encyclopedic knowledge through AI dynamism and collaborative intelligence. Directory of Open Access Social Sciences Resources - A gateway to a wide range of open-access resources for social science research in India Ankify - Convert Notes & PDFs to Anki Flashcards Otter - Otter is the AI Notetaker that builds your knowledge base and powers your workflow with transcription, automated summaries, AI Chat, and more.",
+  "content": "More Open Access Resources SemOpenAlex - SemOpenAlex provides comprehensive information on scientific publications and related entities. Shibata - Multidisciplinary Academic Search Engine Vidwan - Experts Database and Researchers' Network TogoDB - Browse various Public Databases CiNii- Open Access Research Database of Japanese academic communities ​ One Petro - online library of technical literature for the oil and gas exploration and production (E&P) industry. Access to OnePetro is available to the general public. Cool4Ed - It has a collection of Course Materials Showcases where faculty, staff, and students can find free and open educational resources aligned with 52 CID courses. Easy discovery of almost 5,000 free and open eTextbooks within a collection of over 70,000 free and open educational resources. PeDocs - Repository for Educational Scientific Literature Fach Portal - German Education Portal R3Data - Research Data Repositories Research Projects Database - Research Project Database details the accomplished and ongoing funded projects, carried out by various faculty members working at various universities in India. Currently, it contains more than 13600 research projects' information funded by multiple funding agencies viz. UGC , ICAR , ICMR , DST and DBT etc. ​ Google Datasets - Datasets hosted in Repositories Around the World VOCEDplus - International Research Database for Tertiary Education WHO - Institutional Repository of WHO Inter-University Consortium for Political and Social Research - Multidisciplinary Datasets​​ PTSDpubs database - freely available, online database providing access to the worldwide literature on PTSD and other mental health consequences of exposure to traumatic events ​ Database of Religious History - qualitative encyclopedia of religious cultural history National Diet Library, Japan - Various services of National Diet Library, Japan which is in open access domain can be accessed. J-Stage - Online access to more than 4,000 journals, conference proceedings, and other academic publications from more than 2,400 publishers in Japan Digital Library NAES of Ukraine - This library contains electronic versions and digital copies of scientific works created by academy researchers based on studies in the fields of educational, social, and behavioral sciences. Dergi Park - Access Open Access Academic Journals Published in Turkey ​ Scripta Paedagogica - digital text archive on the history of education in the German-speaking area compiled by the BBF with more than a million digitized pages, which is continually enhanced by the BBF. Scripta Pedagogica contains works covering the period from the 16th to the 20th century, comprising historical journal on education and on religious pedagogy, reference volumes and school school annual reports, monographs, registers of teachers, curricula and children’s books. ​ GEI Digital - Digitized school textbooks from the 17th century to 1918, covering subjects like history, geography, politics, and reading instruction NBDC - Japanese Open Access Bio Science Repository Our World in Data - Get Primary Information including Statistical Data on a variety of Topics UIS Data Browser - wide range of open data on Education Worldwide. ​ AlphaXiv - AlphaXiv is a discovery and discussion platform for research papers hosted on arXiv.org . It’s designed to help users. Explore trending arXiv papers across domains like AI, quantum computing, and mathematics, Discuss and bookmark papers with other researchers and enthusiasts. Follow authors and communities to stay updated on new developments etc Public Books - You can download books, journal articles, etc. from this Public Books Database. Darwin Online - Complete Works of Charles Darwin Organic E-Prints - international open access archive for papers and projects related to research in organic food and farming. The archive contains full-text papers in electronic form together with bibliographic information, abstracts and other metadata Cryptology ePrint Archive - Cryptology ePrint Archive provides rapid access to recent research in cryptology AMSER - Applied Maths and Applied Math and Science Education Repository OER Knowledge Cloud - It is a repository for journal articles, books, data, research, reports, and any other information about Open Educational Resources (OER). This searchable database is updated and maintained by professional librarians and volunteers. The data is fully searchable and all resources are either fully extractable from the Cloud or are linked with a relevant URL. ​ Open Verse - extensive library of free stock photos, images, and audio files that are openly licensed and freely available to use! Common Crawl - free, open repository of web crawl data that can be used by anyone. Skills Commons - free and open learning materials and program support materials for job-driven workforce development. Writing Commons - peer-reviewed open education resource (OER) for college-level writers. Writing Commons was developed from a highly regarded text into one of the most heavily used open textbooks on the web. Open Washington - Links to sites that offer open access textbooks and other resources in many disciplines and levels. zbMATH - ​ The world's most comprehensive and longest-running abstracting and reviewing service in pure and applied mathematics Shamaa - A comprehensive digital platform that provides open access to educational studies produced in Arab countries Avibase - Avibase is an extensive database information system about all birds of the world DataLab - Provides a wide range of data collected by the Institute of Education Sciences, National Center for Education Statistics (NCES). IsisCB Explore - This is a research tool for the history of science, whose core dataset comes from bibliographical citations in the Isis Bibliography of the History of Science. Vidhya Mitra - The portal provides facility to search and browse all hosted content wherein a learner can easily access the desired material including audio/video learning material, textual material, multimedia-enriched materials etc. through a single interface. National Center for Philosophy and Social Sciences Documentation (NCPSSD) - Provides comprehensive access to full-text scholarly journals, academic books, and classic texts in the humanities, history, philosophy and social sciences. Registration is required to login to fully use these resources. Tests and Measures in the Social Sciences - Archives psychosocial tests and instruments from books Biodiversity Heritage Library - digitized taxonomic literature, representing tens of thousands of titles and >100,000 volumes ​ CNKI - world's largest provider of Chinese academic information WolframAlpha - online service that answers factual queries by computing answers from externally sourced data. ArchivesHub - UK archival collections from over 200 institutions SSOAR - Social Science Open Access Repository Madipedia​ - ​ mathematics education in German-speaking countries Grokipedia - reimagining encyclopedic knowledge through AI dynamism and collaborative intelligence. Directory of Open Access Social Sciences Resources - A gateway to a wide range of open-access resources for social science research in India Ankify - Convert Notes & PDFs to Anki Flashcards Otter - Otter is the AI Notetaker that builds your knowledge base and powers your workflow with transcription, automated summaries, AI Chat, and more. Chat with Me",
   "links": [
    "https://tituslibrary.weebly.com/",
    "https://tituslibrary.weebly.com/bed.html",
@@ -1130,11 +1164,13 @@
    "https://grokipedia.com/": "Grokipedia",
    "https://www.icssr.org/nassdoc/directory-of-open-access-social-science-resources/": "Directory of Open Access Social Sciences Resources",
    "https://www.ankify.app/": "Ankify",
-   "https://otter.ai/": "Otter"
+   "https://otter.ai/": "Otter",
+   "http://wa.me/9496177148": "9496177148",
+   "https://t.me/josephithomas": "Chat with Me"
   },
-  "hash": "ea91b48b4341032ea811b9c7c90bdfdd18d3e5bf085727805834b685530f7e51",
+  "hash": "d920a448aed8783ffe4d67836e75cc70080557553f28ea3158008e63663c2b84",
   "etag": null,
-  "modified": "Wed, 30 Dec 2026 09:14:30 GMT",
+  "modified": "Wed, 30 Dec 2026 18:56:56 GMT",
   "missing": 0
  },
  "https://tituslibrary.weebly.com/bedcgpacalc.html": {
@@ -1199,7 +1235,7 @@
   },
   "hash": "3b36e7d06a9c4cc792ef60c94f26232c5a2c6a3979a0329179ec2df093b06dfd",
   "etag": null,
-  "modified": "Wed, 30 Dec 2026 09:14:31 GMT",
+  "modified": "Wed, 30 Dec 2026 18:56:57 GMT",
   "missing": 0
  },
  "https://tituslibrary.weebly.com/utub4pedagogy.html": {
@@ -1232,12 +1268,12 @@
   },
   "hash": "be53a8816d6de20cc15de80fe87ccc47d582a0c0016438c228de792c19ab49fb",
   "etag": null,
-  "modified": "Wed, 30 Dec 2026 09:14:32 GMT",
+  "modified": "Wed, 30 Dec 2026 18:56:57 GMT",
   "missing": 0
  },
  "https://tituslibrary.weebly.com/conversiontool.html": {
   "title": "Conversion Tool",
-  "content": "Advanced Unit Converter Advanced Unit Converter Category: Value: From Unit: To Unit: Convert Result: Unit Management Add Custom Unit Manage Units Currency Rates Add Custom Unit Category: Unit Name: Symbol: Description: Conversion Factor: Factor to convert to base unit (e.g., 1000 for km to m) Add Unit Manage Custom Units Category: Name Symbol Factor Description Actions Manage Currency Exchange Rates Base currency: USD Rates are relative to the base currency (1 USD = X [currency]) Currency Code Exchange Rate Actions Fetch Latest Rates Save Rates Reset to Default",
+  "content": "Advanced Unit Converter Advanced Unit Converter Category: Value: From Unit: To Unit: Convert Result: Unit Management Add Custom Unit Manage Units Currency Rates Add Custom Unit Category: Unit Name: Symbol: Description: Conversion Factor: Factor to convert to base unit (e.g., 1000 for km to m) Add Unit Manage Custom Units Category: Name Symbol Factor Description Actions Manage Currency Exchange Rates Base currency: USD Rates are relative to the base currency (1 USD = X [currency]) Currency Code Exchange Rate Actions Fetch Latest Rates Save Rates Reset to Default Chat with Me",
   "links": [
    "https://tituslibrary.weebly.com/",
    "https://tituslibrary.weebly.com/bed.html",
@@ -1251,15 +1287,18 @@
    "https://tituslibrary.weebly.com/syllabi.html",
    "https://tituslibrary.weebly.com/toolsmadebyme.html"
   ],
-  "resources": {},
-  "hash": "0d45cb1ba6ebbffac604e7fe8da1ee765675f855c152eaaccd35d1a9db3d21d6",
+  "resources": {
+   "http://wa.me/9496177148": "9496177148",
+   "https://t.me/josephithomas": "Chat with Me"
+  },
+  "hash": "5433d596217a0a90fa86af96067225bc3c9dc7f43bac32872e66d535dbc68600",
   "etag": null,
-  "modified": "Wed, 30 Dec 2026 09:14:32 GMT",
+  "modified": "Wed, 30 Dec 2026 18:56:58 GMT",
   "missing": 0
  },
  "https://tituslibrary.weebly.com/mcqgenerator.html": {
   "title": "MCQ & Paragraph Question Generator with Media and Bloom's Tagging",
-  "content": "MCQ & Paragraph Question Generator with Media and Bloom's Tagging MCQ & Paragraph Question Generator with Media and Bloom's Taxonomy Tagging Instructions: How to Use This Program This program allows you to create Multiple Choice (MCQ) and Paragraph questions, optionally with media (photographs, videos, or audio), and evaluate them based on Bloom's Taxonomy for cognitive skill alignment. Features: Create Questions : Select Multiple Choice to create questions with four options and a correct answer, or Paragraph for open-ended questions requiring detailed responses. MCQ Example : For Bloom's \"Remembering\", ask \"What is the capital of France?\" with options (Paris, London, Berlin, Madrid). For \"Evaluating\", ask \"Which strategy is most effective for reducing carbon emissions?\" with options describing different policies. Paragraph Example : For Bloom's \"Creating\", ask \"Design a sustainable city plan for a population of 100,000.\" Optionally add media: choose Photograph , Video , or Audio , and upload a file (max 500MB). For example, use a photo of a historical event for a question about its significance. Select a Bloom's Taxonomy level : Remembering : Recall facts (e.g., list definitions). Understanding : Explain concepts (e.g., summarize a theory). Applying : Use knowledge in new contexts (e.g., solve a problem). Analyzing : Break down information (e.g., compare systems). Evaluating : Make judgments (e.g., assess solutions). Creating : Produce original work (e.g., design a project). Click Add Question . Ensure all required fields are filled (question, options for MCQ, correct option for MCQ, and media if selected). Add Media : Choose Photograph (e.g., PNG, JPEG), Video (e.g., MP4, WebM), or Audio (e.g., MP3, WAV). Upload files under 500MB. Large files (e.g., high-resolution videos) may require more browser memory and processing time. Tip : Use media to enhance engagement, e.g., a video clip for a question about motion physics or an audio narration for a literature question. Media is stored temporarily in the browser; re-upload if the page is refreshed. View Questions : Questions display with their media (if any), question text, and Bloom's level description. MCQs show options with the correct one in green; Paragraph questions show only the question. Media previews include images, playable videos, or audio players. Click Delete to remove a question, which also clears its media from memory. Evaluate Bloom's Taxonomy : Click Evaluate Bloom's Taxonomy (enabled after adding at least one question). View: Total questions and distribution by Bloom's level (count and percentage). A bar chart visualizing the distribution. Analysis comparing lower-order (Remembering, Understanding) vs. higher-order (Applying, Analyzing, Evaluating, Creating) skills. Recommendations to balance cognitive levels (e.g., add Creating questions for creativity). Interpretation : A balanced question set includes both lower-order (foundational knowledge) and higher-order (critical thinking) questions. Adjust based on recommendations to meet learning objectives. Tips and Troubleshooting : Use modern browsers (e.g., Chrome, Firefox, Edge) for best media playback compatibility. Ensure media files are in common formats (e.g., PNG/JPEG for images, MP4 for videos, MP3 for audio). If you see errors (e.g., \"file too large\" or \"invalid file type\"), check file size (max 500MB) or format. Questions and media are not saved after page refresh; export or save your work externally if needed. For MCQs, ensure options are distinct to avoid confusion, and align the question with the selected Bloom's level. Create New Question Multiple Choice Paragraph No Media Photograph Video Audio Option 1 Option 2 Option 3 Option 4 Remembering Understanding Applying Analyzing Evaluating Creating Add Question Evaluate Bloom's Taxonomy Generated Questions Bloom's Taxonomy Evaluation",
+  "content": "MCQ & Paragraph Question Generator with Media and Bloom's Tagging MCQ & Paragraph Question Generator with Media and Bloom's Taxonomy Tagging Instructions: How to Use This Program This program allows you to create Multiple Choice (MCQ) and Paragraph questions, optionally with media (photographs, videos, or audio), and evaluate them based on Bloom's Taxonomy for cognitive skill alignment. Features: Create Questions : Select Multiple Choice to create questions with four options and a correct answer, or Paragraph for open-ended questions requiring detailed responses. MCQ Example : For Bloom's \"Remembering\", ask \"What is the capital of France?\" with options (Paris, London, Berlin, Madrid). For \"Evaluating\", ask \"Which strategy is most effective for reducing carbon emissions?\" with options describing different policies. Paragraph Example : For Bloom's \"Creating\", ask \"Design a sustainable city plan for a population of 100,000.\" Optionally add media: choose Photograph , Video , or Audio , and upload a file (max 500MB). For example, use a photo of a historical event for a question about its significance. Select a Bloom's Taxonomy level : Remembering : Recall facts (e.g., list definitions). Understanding : Explain concepts (e.g., summarize a theory). Applying : Use knowledge in new contexts (e.g., solve a problem). Analyzing : Break down information (e.g., compare systems). Evaluating : Make judgments (e.g., assess solutions). Creating : Produce original work (e.g., design a project). Click Add Question . Ensure all required fields are filled (question, options for MCQ, correct option for MCQ, and media if selected). Add Media : Choose Photograph (e.g., PNG, JPEG), Video (e.g., MP4, WebM), or Audio (e.g., MP3, WAV). Upload files under 500MB. Large files (e.g., high-resolution videos) may require more browser memory and processing time. Tip : Use media to enhance engagement, e.g., a video clip for a question about motion physics or an audio narration for a literature question. Media is stored temporarily in the browser; re-upload if the page is refreshed. View Questions : Questions display with their media (if any), question text, and Bloom's level description. MCQs show options with the correct one in green; Paragraph questions show only the question. Media previews include images, playable videos, or audio players. Click Delete to remove a question, which also clears its media from memory. Evaluate Bloom's Taxonomy : Click Evaluate Bloom's Taxonomy (enabled after adding at least one question). View: Total questions and distribution by Bloom's level (count and percentage). A bar chart visualizing the distribution. Analysis comparing lower-order (Remembering, Understanding) vs. higher-order (Applying, Analyzing, Evaluating, Creating) skills. Recommendations to balance cognitive levels (e.g., add Creating questions for creativity). Interpretation : A balanced question set includes both lower-order (foundational knowledge) and higher-order (critical thinking) questions. Adjust based on recommendations to meet learning objectives. Tips and Troubleshooting : Use modern browsers (e.g., Chrome, Firefox, Edge) for best media playback compatibility. Ensure media files are in common formats (e.g., PNG/JPEG for images, MP4 for videos, MP3 for audio). If you see errors (e.g., \"file too large\" or \"invalid file type\"), check file size (max 500MB) or format. Questions and media are not saved after page refresh; export or save your work externally if needed. For MCQs, ensure options are distinct to avoid confusion, and align the question with the selected Bloom's level. Create New Question Multiple Choice Paragraph No Media Photograph Video Audio Option 1 Option 2 Option 3 Option 4 Remembering Understanding Applying Analyzing Evaluating Creating Add Question Evaluate Bloom's Taxonomy Generated Questions Bloom's Taxonomy Evaluation Chat with Me",
   "links": [
    "https://tituslibrary.weebly.com/",
    "https://tituslibrary.weebly.com/bed.html",
@@ -1273,10 +1312,13 @@
    "https://tituslibrary.weebly.com/syllabi.html",
    "https://tituslibrary.weebly.com/toolsmadebyme.html"
   ],
-  "resources": {},
-  "hash": "9cc863856f8fc82d22f548b5dc041ea58fe54e42e267ba5d65091ff8c879fab4",
+  "resources": {
+   "http://wa.me/9496177148": "9496177148",
+   "https://t.me/josephithomas": "Chat with Me"
+  },
+  "hash": "0207a623c1caf6cfd9b3255ebda3e50fc576ba66e44bca74a43572fd4a1ff9ef",
   "etag": null,
-  "modified": "Wed, 30 Dec 2026 09:14:32 GMT",
+  "modified": null,
   "missing": 0
  },
  "https://tituslibrary.weebly.com/photo-gallery.html": {
@@ -1301,12 +1343,12 @@
   },
   "hash": "1d6de6a2bdc8f265aa40d02e45b6ed3a81013286672a96819bc3c43c9727ac85",
   "etag": null,
-  "modified": "Wed, 30 Dec 2026 09:14:33 GMT",
+  "modified": "Wed, 30 Dec 2026 18:56:59 GMT",
   "missing": 0
  },
  "https://tituslibrary.weebly.com/fc.html": {
   "title": "Food Chain",
-  "content": "360° Food Chain Circle 360° Full-Circle Food Chain Click each organism **in order** to watch energy flow around the circle. Start with the Sun ! Reset Circle ×",
+  "content": "360° Food Chain Circle 360° Full-Circle Food Chain Click each organism **in order** to watch energy flow around the circle. Start with the Sun ! Reset Circle × Chat with Me",
   "links": [
    "https://tituslibrary.weebly.com/",
    "https://tituslibrary.weebly.com/bed.html",
@@ -1320,10 +1362,13 @@
    "https://tituslibrary.weebly.com/syllabi.html",
    "https://tituslibrary.weebly.com/toolsmadebyme.html"
   ],
-  "resources": {},
-  "hash": "4ac270242b3d6d05bff87f934d9ae4a449ec9fe818abacb0016140c6fc0f910f",
+  "resources": {
+   "http://wa.me/9496177148": "9496177148",
+   "https://t.me/josephithomas": "Chat with Me"
+  },
+  "hash": "07d132df75bf7cd30859416f3f711b783bef473e95efca2ed9fc767a1f448f29",
   "etag": null,
-  "modified": "Wed, 30 Dec 2026 09:14:33 GMT",
+  "modified": null,
   "missing": 0
  },
  "https://tituslibrary.weebly.com/wbxm.html": {
@@ -1404,7 +1449,7 @@
   },
   "hash": "dbf5607e42ccd6a6acd13d77a799e89c56d70a6bc81ee523a9c655e3936cdc18",
   "etag": null,
-  "modified": "Wed, 30 Dec 2026 09:14:35 GMT",
+  "modified": "Wed, 30 Dec 2026 18:57:01 GMT",
   "missing": 0
  },
  "https://tituslibrary.weebly.com/deadlinereminder.html": {
@@ -1464,7 +1509,7 @@
   },
   "hash": "6dfc9a4dc3d9edeff4754c60abb88a50537ee00b3a2b7ecf4ecb8151b55fef86",
   "etag": null,
-  "modified": "Wed, 30 Dec 2026 09:14:35 GMT",
+  "modified": "Wed, 30 Dec 2026 18:57:02 GMT",
   "missing": 0
  },
  "https://tituslibrary.weebly.com/lp.html": {
@@ -1495,7 +1540,7 @@
  },
  "https://tituslibrary.weebly.com/br.html": {
   "title": "Book Reviews",
-  "content": "Book Review Writer — Titus Library Compose Your Review 1 Bibliographic Citation ▼ Book Title * Author(s) Publisher Year Published Pages ISBN Edition Overall Rating ★ ★ ★ ★ ★ Click to rate Reviewer Name Review Date 2 Introduction ▼ Hook / Opening Statement Book Context & Background Thesis Statement * 3 Content Summary ▼ Main Plot / Core Arguments Key Themes 4 Analysis & Evaluation ▼ □ Fiction □ Non-Fiction Character Development Plot Consistency & Pacing Writing Style Evidence & Research Author Expertise Contribution to Field Strengths Weaknesses 5 Conclusion & Recommendation ▼ Summary Evaluation Recommendation Audience Level — Select audience level -- General readers Undergraduate students Postgraduate students Researchers and academics Teachers and educators Actions → □ Post to Library ✕ Cancel Edit □ New Review □ PDF ⬇ HTML □ ZIP □ Live Preview □ Community Reviews Live Preview □ Print / Save PDF No reviews posted yet. All Genres Fiction Non-Fiction Any Rating 5 Stars 4+ Stars 3+ Stars Newest First Oldest First Highest Rated Lowest Rated",
+  "content": "Book Review Writer — Titus Library Compose Your Review 1 Bibliographic Citation ▼ Book Title * Author(s) Publisher Year Published Pages ISBN Edition Overall Rating ★ ★ ★ ★ ★ Click to rate Reviewer Name Review Date 2 Introduction ▼ Hook / Opening Statement Book Context & Background Thesis Statement * 3 Content Summary ▼ Main Plot / Core Arguments Key Themes 4 Analysis & Evaluation ▼ □ Fiction □ Non-Fiction Character Development Plot Consistency & Pacing Writing Style Evidence & Research Author Expertise Contribution to Field Strengths Weaknesses 5 Conclusion & Recommendation ▼ Summary Evaluation Recommendation Audience Level — Select audience level -- General readers Undergraduate students Postgraduate students Researchers and academics Teachers and educators Actions → □ Post to Library ✕ Cancel Edit □ New Review □ PDF ⬇ HTML □ ZIP □ Live Preview □ Community Reviews Live Preview □ Print / Save PDF No reviews posted yet. All Genres Fiction Non-Fiction Any Rating 5 Stars 4+ Stars 3+ Stars Newest First Oldest First Highest Rated Lowest Rated Chat with Me",
   "links": [
    "https://tituslibrary.weebly.com/",
    "https://tituslibrary.weebly.com/bed.html",
@@ -1509,10 +1554,13 @@
    "https://tituslibrary.weebly.com/syllabi.html",
    "https://tituslibrary.weebly.com/toolsmadebyme.html"
   ],
-  "resources": {},
-  "hash": "13e70763eefd1668a28456d649424d7b4cda71e63fe453e21acb534a4fa62f9b",
+  "resources": {
+   "http://wa.me/9496177148": "9496177148",
+   "https://t.me/josephithomas": "Chat with Me"
+  },
+  "hash": "8dac626bbb7e14b519170ed287ad60ea0bc328f44d84f0cf6f58c29ae028b1a5",
   "etag": null,
-  "modified": "Wed, 30 Dec 2026 09:14:36 GMT",
+  "modified": "Wed, 30 Dec 2026 18:57:03 GMT",
   "missing": 0
  },
  "https://tituslibrary.weebly.com/formatting-report.html": {
@@ -1546,7 +1594,7 @@
   },
   "hash": "e55dbafb2bb728ab78c04f399c2c3a1a8042a4ff2fa74cf7f0f90c0e08cc6aef",
   "etag": null,
-  "modified": "Wed, 30 Dec 2026 09:14:37 GMT",
+  "modified": "Wed, 30 Dec 2026 18:57:03 GMT",
   "missing": 0
  },
  "https://tituslibrary.weebly.com/bed.html": {
@@ -1871,12 +1919,11 @@
    "https://tituslibrary.weebly.com/uploads/2/0/1/1/20110073/2017_204.17_physical_science.pdf": "EDU 204.17 PEDAGOGICAL DIMENSIONS OF PHYSICAL SCIENCE",
    "https://tituslibrary.weebly.com/uploads/2/0/1/1/20110073/2016_105.11.pdf": "EDU 105.11- LEARNING TO FUNCTION AS AN ENGLISH TEACHER",
    "https://tituslibrary.weebly.com/uploads/2/0/1/1/20110073/2016_105.16.pdf": "EDU 105.16- LEARNING TO FUNCTION AS A MATHEMATICS TEACHER",
-   "http://wa.me/9496177148": "9496177148",
    "https://t.me/josephithomas": "Chat with Me"
   },
-  "hash": "d1543f5747225dbc09dfd0a1ebbcd1fdbfd0bb05412db35df31e2ab486497d1d",
+  "hash": "2362ee2cfc05761f207c2ddd320e5a276bc43b866de10736fc42c704faa61ec0",
   "etag": null,
-  "modified": "Wed, 30 Dec 2026 09:14:37 GMT",
+  "modified": "Wed, 30 Dec 2026 18:57:04 GMT",
   "missing": 0
  },
  "https://tituslibrary.weebly.com/rfp.html": {
@@ -1943,12 +1990,12 @@
   },
   "hash": "0c39e16bd0f799db1667591dbc582d53eeeb51ea32199d00c4767a4946a67617",
   "etag": null,
-  "modified": "Wed, 30 Dec 2026 09:14:38 GMT",
+  "modified": "Wed, 30 Dec 2026 18:57:05 GMT",
   "missing": 0
  },
  "https://tituslibrary.weebly.com/akh.html": {
   "title": "Academic Knowledge Hub",
-  "content": "↑ Explore Discover the Collection Enter a query to begin Powered by Google Custom Search",
+  "content": "↑ Explore Discover the Collection Enter a query to begin Powered by Google Custom Search Chat with Me",
   "links": [
    "https://tituslibrary.weebly.com/",
    "https://tituslibrary.weebly.com/bed.html",
@@ -1962,10 +2009,13 @@
    "https://tituslibrary.weebly.com/syllabi.html",
    "https://tituslibrary.weebly.com/toolsmadebyme.html"
   ],
-  "resources": {},
-  "hash": "4a1a1624674ebaed7bd9302aebe10b933efafcdc923f3665b93e24946cb30fde",
+  "resources": {
+   "http://wa.me/9496177148": "9496177148",
+   "https://t.me/josephithomas": "Chat with Me"
+  },
+  "hash": "5f9d712ef4d4128b5a3be1fd51006b26ffc9d7cde7e1266a74f8f0189de6b2a3",
   "etag": null,
-  "modified": "Wed, 30 Dec 2026 09:14:38 GMT",
+  "modified": "Wed, 30 Dec 2026 18:57:06 GMT",
   "missing": 0
  },
  "https://tituslibrary.weebly.com/med.html": {
@@ -2140,7 +2190,7 @@
   },
   "hash": "883fca1ae30103df38d04e9018b98aa57abcbac205e035756eb66fc1f1f3ab82",
   "etag": null,
-  "modified": "Wed, 30 Dec 2026 09:14:39 GMT",
+  "modified": "Wed, 30 Dec 2026 18:57:06 GMT",
   "missing": 0
  },
  "https://tituslibrary.weebly.com/studytimer.html": {
@@ -2167,7 +2217,7 @@
  },
  "https://tituslibrary.weebly.com/finemal.html": {
   "title": "Fine Calculator (Malayalam Version)",
-  "content": "ലൈബ്രറി പിഴ കാൽക്കുലേറ്റർ ലൈബ്രറി പിഴ കാൽക്കുലേറ്റർ കടം വാങ്ങിയ പുസ്തകങ്ങളുടെ എണ്ണം: കടം വാങ്ങിയ പുസ്തകങ്ങളുടെ എണ്ണം നൽകുക (കുറഞ്ഞത് 1). ഒരു ദിവസത്തെ ഒരു പുസ്തകത്തിന്റെ പിഴ (രൂപ): പിഴ തുക നൽകുക (സ്ഥിരസ്ഥിതി 1 രൂപ). നൽകിയ തീയതി: dd/mm/yyyy ക്ലിക്ക് ചെയ്ത് ഡേറ്റ് പിക്കർ തുറക്കുക - dd/mm/yyyy ഫോർമാറ്റിൽ പ്രദർശിപ്പിക്കും തിരികെ നൽകേണ്ട തീയതി (സ്വയം കണക്കാക്കിയത്): തിരികെ നൽകിയ തീയതി: dd/mm/yyyy ക്ലിക്ക് ചെയ്ത് ഡേറ്റ് പിക്കർ തുറക്കുക - dd/mm/yyyy ഫോർമാറ്റിൽ പ്രദർശിപ്പിക്കും പിഴ കണക്കാക്കുക ഫോം മായ്ക്കുക വാട്സാപ്പ് നമ്പർ (രാജ്യ കോഡ് സഹിതം): ഫോർമാറ്റ്: +രാജ്യകോഡ് പിന്നാലെ നമ്പർ (ഉദാ: +911234567890). വാട്സാപ്പിലേക്ക് പിഴ അയക്കുക Disclaimer | അവകാശവിമുക്തി This Fine Calculator is provided for informational purposes only. While every effort has been made to ensure accuracy, the results generated are estimates and may not reflect the official fines or policies of the institution. Users are advised to verify final amounts and due dates with the library. The developers and hosting institution are not liable for any discrepancies, losses, or actions taken based on the calculator’s output. ഈ ഫൈൻ കാൽക്കുലേറ്റർ വെബ്സൈറ്റിൽ ലഭ്യമാക്കുന്നത് വെറും വിവരങ്ങൾക്കായാണ്. കണക്കുകൾ ശരിയാക്കാൻ എല്ലാ ശ്രമങ്ങളും നടത്തിയിട്ടുണ്ടെങ്കിലും, ഇതിൽ കാണുന്ന ഫൈനുകൾ സ്ഥാപനത്തിന്റെ ഔദ്യോഗിക നയങ്ങൾക്കോ കൃത്യമായ കണക്കുകളേക്കാളോ വ്യത്യസ്തമായിരിക്കാം. ഫൈനിന്റെ അന്തിമ തുകയും തീയതിയും സ്ഥിരീകഗരിക്കാൻ ഉപയോക്താക്കൾ ലൈബ്രറിയുമായി ബന്ധപ്പെടേണ്ടതാണ്. ഈ കാൽക്കുലേറ്ററിന്റെ ഉപയോഗത്തിൽ ഉണ്ടാകാവുന്ന തെറ്റുകൾക്കും നഷ്ടങ്ങൾക്കും ഡെവലപ്പർമാരും ഹോസ്റ്റിംഗ് സ്ഥാപനവും ഉത്തരവാദികളല്ല. കണക്കുകൂട്ടൽ ചരിത്രം ചരിത്രം മായ്ക്കുക",
+  "content": "ലൈബ്രറി പിഴ കാൽക്കുലേറ്റർ ലൈബ്രറി പിഴ കാൽക്കുലേറ്റർ കടം വാങ്ങിയ പുസ്തകങ്ങളുടെ എണ്ണം: കടം വാങ്ങിയ പുസ്തകങ്ങളുടെ എണ്ണം നൽകുക (കുറഞ്ഞത് 1). ഒരു ദിവസത്തെ ഒരു പുസ്തകത്തിന്റെ പിഴ (രൂപ): പിഴ തുക നൽകുക (സ്ഥിരസ്ഥിതി 1 രൂപ). നൽകിയ തീയതി: dd/mm/yyyy ക്ലിക്ക് ചെയ്ത് ഡേറ്റ് പിക്കർ തുറക്കുക - dd/mm/yyyy ഫോർമാറ്റിൽ പ്രദർശിപ്പിക്കും തിരികെ നൽകേണ്ട തീയതി (സ്വയം കണക്കാക്കിയത്): തിരികെ നൽകിയ തീയതി: dd/mm/yyyy ക്ലിക്ക് ചെയ്ത് ഡേറ്റ് പിക്കർ തുറക്കുക - dd/mm/yyyy ഫോർമാറ്റിൽ പ്രദർശിപ്പിക്കും പിഴ കണക്കാക്കുക ഫോം മായ്ക്കുക വാട്സാപ്പ് നമ്പർ (രാജ്യ കോഡ് സഹിതം): ഫോർമാറ്റ്: +രാജ്യകോഡ് പിന്നാലെ നമ്പർ (ഉദാ: +911234567890). വാട്സാപ്പിലേക്ക് പിഴ അയക്കുക Disclaimer | അവകാശവിമുക്തി This Fine Calculator is provided for informational purposes only. While every effort has been made to ensure accuracy, the results generated are estimates and may not reflect the official fines or policies of the institution. Users are advised to verify final amounts and due dates with the library. The developers and hosting institution are not liable for any discrepancies, losses, or actions taken based on the calculator’s output. ഈ ഫൈൻ കാൽക്കുലേറ്റർ വെബ്സൈറ്റിൽ ലഭ്യമാക്കുന്നത് വെറും വിവരങ്ങൾക്കായാണ്. കണക്കുകൾ ശരിയാക്കാൻ എല്ലാ ശ്രമങ്ങളും നടത്തിയിട്ടുണ്ടെങ്കിലും, ഇതിൽ കാണുന്ന ഫൈനുകൾ സ്ഥാപനത്തിന്റെ ഔദ്യോഗിക നയങ്ങൾക്കോ കൃത്യമായ കണക്കുകളേക്കാളോ വ്യത്യസ്തമായിരിക്കാം. ഫൈനിന്റെ അന്തിമ തുകയും തീയതിയും സ്ഥിരീകഗരിക്കാൻ ഉപയോക്താക്കൾ ലൈബ്രറിയുമായി ബന്ധപ്പെടേണ്ടതാണ്. ഈ കാൽക്കുലേറ്ററിന്റെ ഉപയോഗത്തിൽ ഉണ്ടാകാവുന്ന തെറ്റുകൾക്കും നഷ്ടങ്ങൾക്കും ഡെവലപ്പർമാരും ഹോസ്റ്റിംഗ് സ്ഥാപനവും ഉത്തരവാദികളല്ല. കണക്കുകൂട്ടൽ ചരിത്രം ചരിത്രം മായ്ക്കുക Chat with Me",
   "links": [
    "https://tituslibrary.weebly.com/",
    "https://tituslibrary.weebly.com/bed.html",
@@ -2181,10 +2231,13 @@
    "https://tituslibrary.weebly.com/syllabi.html",
    "https://tituslibrary.weebly.com/toolsmadebyme.html"
   ],
-  "resources": {},
-  "hash": "c6afe23f6cf774f03051903c609682570007c0b666fff4621cab1393217cf70c",
+  "resources": {
+   "http://wa.me/9496177148": "9496177148",
+   "https://t.me/josephithomas": "Chat with Me"
+  },
+  "hash": "1bc208fa6290de187e58a0f9bf850a71ec3a5d2090be763b258d21c99b1ca795",
   "etag": null,
-  "modified": "Wed, 30 Dec 2026 09:14:40 GMT",
+  "modified": null,
   "missing": 0
  },
  "https://tituslibrary.weebly.com/np.html": {
@@ -2258,7 +2311,7 @@
   },
   "hash": "409173b6eb53c3df4c523508f705f2b93f92666ea4c8357d227dbb5ccc50036f",
   "etag": null,
-  "modified": "Wed, 30 Dec 2026 09:14:41 GMT",
+  "modified": "Wed, 30 Dec 2026 18:57:08 GMT",
   "missing": 0
  },
  "https://tituslibrary.weebly.com/toc.html": {
@@ -2297,7 +2350,7 @@
  },
  "https://tituslibrary.weebly.com/go.html": {
   "title": "Government Orders",
-  "content": "https://kcla.co.in/govt-university-orders/ - College Library Related G.Os. book_selection_government_order.pdf File Size: 4122 kb File Type: pdf Download File clarifications regarding the allocation and utilization of Library Fees maintained in the PD Account File Size: 4184 kb File Type: pdf Download File",
+  "content": "https://kcla.co.in/govt-university-orders/ - College Library Related G.Os. book_selection_government_order.pdf File Size: 4122 kb File Type: pdf Download File clarifications regarding the allocation and utilization of Library Fees maintained in the PD Account File Size: 4184 kb File Type: pdf Download File Chat with Me",
   "links": [
    "https://tituslibrary.weebly.com/",
    "https://tituslibrary.weebly.com/bed.html",
@@ -2314,11 +2367,13 @@
   "resources": {
    "https://kcla.co.in/govt-university-orders/": "https://kcla.co.in/govt-university-orders/",
    "https://tituslibrary.weebly.com/uploads/2/0/1/1/20110073/book_selection_government_order.pdf": "book selection government order",
-   "https://tituslibrary.weebly.com/uploads/2/0/1/1/20110073/adobe_scan_03_jun_2026.pdf": "adobe scan 03 jun 2026"
+   "https://tituslibrary.weebly.com/uploads/2/0/1/1/20110073/adobe_scan_03_jun_2026.pdf": "adobe scan 03 jun 2026",
+   "http://wa.me/9496177148": "9496177148",
+   "https://t.me/josephithomas": "Chat with Me"
   },
-  "hash": "2a5c9721987acf5dd48b575d4a0e861ebbf7d5e9ceef3468dda739632c8b13af",
+  "hash": "0122666ac82f4f857cc28c6610264d6ce792cd2077f7bd90b0adc73d5a2aea2f",
   "etag": null,
-  "modified": "Wed, 30 Dec 2026 09:14:41 GMT",
+  "modified": "Wed, 30 Dec 2026 18:57:09 GMT",
   "missing": 0
  },
  "https://tituslibrary.weebly.com/subjectgateway.html": {
@@ -2351,12 +2406,12 @@
   },
   "hash": "bda2a7ebd4390638303288bf473c1ce5931a4d277375ef818fed67381a5e2f6e",
   "etag": null,
-  "modified": "Wed, 30 Dec 2026 09:14:42 GMT",
+  "modified": "Wed, 30 Dec 2026 18:57:10 GMT",
   "missing": 0
  },
  "https://tituslibrary.weebly.com/man.html": {
   "title": "Make a Number",
-  "content": "Make a Number - JS Game Make a Number Three-Card Mode (for younger players) Target: -- New Puzzle",
+  "content": "Make a Number - JS Game Make a Number Three-Card Mode (for younger players) Target: -- New Puzzle Chat with Me",
   "links": [
    "https://tituslibrary.weebly.com/",
    "https://tituslibrary.weebly.com/bed.html",
@@ -2370,10 +2425,13 @@
    "https://tituslibrary.weebly.com/syllabi.html",
    "https://tituslibrary.weebly.com/toolsmadebyme.html"
   ],
-  "resources": {},
-  "hash": "f30882e9d72864c4935c269a1baaffb63fbeef5797b13a7669129deb1963971e",
+  "resources": {
+   "http://wa.me/9496177148": "9496177148",
+   "https://t.me/josephithomas": "Chat with Me"
+  },
+  "hash": "acd502ae0dde3631b761efdf65826f150e1fe9c36dd859e5feaca6a6a31a69a5",
   "etag": null,
-  "modified": "Wed, 30 Dec 2026 09:14:42 GMT",
+  "modified": null,
   "missing": 0
  },
  "https://tituslibrary.weebly.com/insta4pedagogy.html": {
@@ -2406,12 +2464,12 @@
   },
   "hash": "e8ea8ae81bfcb91e501a08e24e19174c7283b91f6dab16783c319bc011f41eb8",
   "etag": null,
-  "modified": "Wed, 30 Dec 2026 09:14:43 GMT",
+  "modified": "Wed, 30 Dec 2026 18:57:11 GMT",
   "missing": 0
  },
  "https://tituslibrary.weebly.com/audiobooks.html": {
   "title": "Audio Books",
-  "content": "To Access any one in the list press alt+(number) 1. AI Tools 2. FAQ 3. Subject Gateway 4. Databases 5. Tools for Researchers 6. Videobooks 7. Search for Articles 8. Open Access Resources for Pedagogical Studies 9. Electronic Theses and Dissertations AudioBooks 1. TomSawyer 2. Huckleberry Fin 3. Around the World in 80 Days 4. Wuthering Heights 5. Sense and Sensibility 6. ഐതിഹ്യമാല(Complete) 7. വിക്രമാദിത്യൻ(Complete) 8. ഇന്ദുലേഖ(Complete) 9. Audiobooks 10. രണ്ടാംമൂഴം Chat with Me",
+  "content": "To Access any one in the list press alt+(number) 1. AI Tools 2. FAQ 3. Subject Gateway 4. Databases 5. Tools for Researchers 6. Videobooks 7. Search for Articles 8. Open Access Resources for Pedagogical Studies 9. Electronic Theses and Dissertations AudioBooks 1. TomSawyer 2. Huckleberry Fin 3. Around the World in 80 Days 4. Wuthering Heights 5. Sense and Sensibility 6. ഐതിഹ്യമാല(Complete) 7. വിക്രമാദിത്യൻ(Complete) 8. ഇന്ദുലേഖ(Complete) 9. Audiobooks 10. രണ്ടാംമൂഴം Chat with Me Click to set custom HTML",
   "links": [
    "https://tituslibrary.weebly.com/",
    "https://tituslibrary.weebly.com/aitoolsforeducators.html",
@@ -2437,36 +2495,14 @@
    "http://wa.me/9496177148": "9496177148",
    "https://t.me/josephithomas": "Chat with Me"
   },
-  "hash": "9aa0f25a349fa965a6898e7bd202d2d339f6a12703ecd72c94bf8b6ad0eae6a1",
+  "hash": "ba55576f9edaa213d911a6c3b6a450cd2af33e6eca3708e322f151751e929dfa",
   "etag": null,
-  "modified": "Wed, 30 Dec 2026 09:14:43 GMT",
+  "modified": "Wed, 30 Dec 2026 18:57:12 GMT",
   "missing": 0
  },
  "https://tituslibrary.weebly.com/aait.html": {
   "title": "Academic AI Tools",
-  "content": "50 AI Tools for Academia — Open Access All Tools Writing Research Data Citation Learning Coding □ □ Omniscient Ninja × Greetings, scholar. Ask me about any category or tool.",
-  "links": [
-   "https://tituslibrary.weebly.com/",
-   "https://tituslibrary.weebly.com/bed.html",
-   "https://tituslibrary.weebly.com/cdn-cgi/l/email-protection",
-   "https://tituslibrary.weebly.com/library.html",
-   "https://tituslibrary.weebly.com/med.html",
-   "https://tituslibrary.weebly.com/oar.html",
-   "https://tituslibrary.weebly.com/phd-course-work.html",
-   "https://tituslibrary.weebly.com/question-papers.html",
-   "https://tituslibrary.weebly.com/staff.html",
-   "https://tituslibrary.weebly.com/syllabi.html",
-   "https://tituslibrary.weebly.com/toolsmadebyme.html"
-  ],
-  "resources": {},
-  "hash": "455871beac33cac132f6c9f323e22b46e0b060868989c1c2a1251e1c52e4190c",
-  "etag": null,
-  "modified": "Wed, 30 Dec 2026 09:14:43 GMT",
-  "missing": 0
- },
- "https://tituslibrary.weebly.com/ktetmocktest.html": {
-  "title": "K-Tet Mock Test",
-  "content": "K-TET Mock Test | Titus II Teachers College – Official Pattern CBT T2 Titus II Teachers College K-TET Computer Based Mock Test · Official Pattern ← College Library Built-in Mock Test Upload PDF Paper Select K-TET Category (Official Structure) 150 Questions · 150 Marks · 2 Hours 30 Minutes · No Negative Marking Category I Lower Primary (Classes I–V) CDP · Lang I · Lang II · Maths · EVS Category II Upper Primary (Classes VI–VIII) CDP · Lang I · Lang II · Maths & Science / Social Science Category III High School (Classes VIII–X) Adolescent Psych · Language · Subject Content+Pedagogy Category IV Language / Specialist / PE Teachers CDP & Aptitude · Language · Subject Content+Pedagogy Category II – Choose stream: Mathematics & Science Social Science Category III – Choose subject: English Mathematics Physical Science Natural Science Social Science Category IV – Choose specialisation: English / Language Physical Education Arabic / Hindi / Sanskrit / Urdu Duration: Full 150 minutes (Real exam) 60 minutes (Practice) 30 minutes (Quick) Proceed to Instructions Upload K-TET / TET Question Paper PDF Upload any previous year K-TET / CTET / STET question paper PDF. The system extracts questions & options and converts them into a full official-pattern K-TET CBT (sections, palette, timer, mark-for-review — identical to the real exam experience). □ Click to select PDF or drag & drop here Best results with text-based / searchable PDFs (scanned image-only PDFs may not parse well) Map to official K-TET structure (recommended): Auto-detect sections from PDF Category I (LP – 5 sections × 30) Category II (UP – CDP + Lang + 60 Subject) Category III (HS – 40 + 30 + 80) Category IV (Specialist – 30 + 40 + 80) Single section (no split) If the PDF has clear section headings the system will use them. Otherwise the selected Category pattern will group questions into official K-TET sections. Duration for uploaded paper: 150 min (Official) 60 min 30 min Proceed to Instructions (K-TET CBT) Designed for students of Titus II Teachers College, Thiruvalla Affiliated to MG University · Recognised by NCTE · NAAC ‘A’ Grade tituscollege.ac.in General Instructions – K-TET Mock Test Please read the following instructions carefully: Total duration of the examination is 150 minutes . The clock will be set at the server. The countdown timer at the top right will display remaining time. When the timer reaches zero, the examination will end by itself. You need not press Submit. The Question Palette on the right shows the status of each question using colours: Not Visited Not Answered Answered Marked for Review Answered & Marked Click on a question number in the Palette to go to that question directly. To change an answer, simply select another option. To mark a question for review, click Mark for Review & Next . You can change answers any number of times before final submission. There is NO negative marking. All questions carry 1 mark each. Qualifying marks: 60% (General) / 55% (SC/ST/OBC/PH). Declaration: I have read and understood the instructions. I agree to follow them. Back I am ready to begin T2 K-TET Mock Test ← College Library 02:30:00 Clear Response Mark for Review & Next Save & Next Submit Test Question Palette Not Visited Not Answered Answered Marked Ans + Marked Answered: 0 | Not Answered: 0 ← Previous Question 1 of 150 Submit Test Titus II Teachers College · K-TET Mock Test 0% 0 / 150 -- 0 Correct 0 Wrong 0 Unattempted 0m Time Taken Open Answer Key & Explanations New Test Answer Key & Explanations Module Official-pattern review · Correct answer + Explanation for every question Uploaded paper has no answer key yet Paste official answer key below (formats accepted: 1-A 2-C 3-B or 1. A 2. C or one letter per line). Then click Apply. Apply Answer Key & Rescore Clear Showing all questions All Correct only Wrong only Unattempted Close Answer Key Module",
+  "content": "50 AI Tools for Academia — Open Access All Tools Writing Research Data Citation Learning Coding □ □ Omniscient Ninja × Greetings, scholar. Ask me about any category or tool. Chat with Me",
   "links": [
    "https://tituslibrary.weebly.com/",
    "https://tituslibrary.weebly.com/bed.html",
@@ -2481,11 +2517,38 @@
    "https://tituslibrary.weebly.com/toolsmadebyme.html"
   ],
   "resources": {
-   "https://tituscollege.ac.in/": "tituscollege.ac.in"
+   "http://wa.me/9496177148": "9496177148",
+   "https://t.me/josephithomas": "Chat with Me"
   },
-  "hash": "23db88b17e5683b2b9a277737d2db84a1a6777c9c79cc7aea13fb39ffaa5626d",
+  "hash": "1fc82c50201fd627e973c0827ac84a43801ab47d6b3df910e79f3edac2ce22d9",
   "etag": null,
-  "modified": "Wed, 30 Dec 2026 09:14:44 GMT",
+  "modified": null,
+  "missing": 0
+ },
+ "https://tituslibrary.weebly.com/ktetmocktest.html": {
+  "title": "K-Tet Mock Test",
+  "content": "K-TET Mock Test | Titus II Teachers College – Official Pattern CBT T2 Titus II Teachers College K-TET Computer Based Mock Test · Official Pattern ← College Library Built-in Mock Test Upload PDF Paper Select K-TET Category (Official Structure) 150 Questions · 150 Marks · 2 Hours 30 Minutes · No Negative Marking Category I Lower Primary (Classes I–V) CDP · Lang I · Lang II · Maths · EVS Category II Upper Primary (Classes VI–VIII) CDP · Lang I · Lang II · Maths & Science / Social Science Category III High School (Classes VIII–X) Adolescent Psych · Language · Subject Content+Pedagogy Category IV Language / Specialist / PE Teachers CDP & Aptitude · Language · Subject Content+Pedagogy Category II – Choose stream: Mathematics & Science Social Science Category III – Choose subject: English Mathematics Physical Science Natural Science Social Science Category IV – Choose specialisation: English / Language Physical Education Arabic / Hindi / Sanskrit / Urdu Duration: Full 150 minutes (Real exam) 60 minutes (Practice) 30 minutes (Quick) Proceed to Instructions Upload K-TET / TET Question Paper PDF Upload any previous year K-TET / CTET / STET question paper PDF. The system extracts questions & options and converts them into a full official-pattern K-TET CBT (sections, palette, timer, mark-for-review — identical to the real exam experience). □ Click to select PDF or drag & drop here Best results with text-based / searchable PDFs (scanned image-only PDFs may not parse well) Map to official K-TET structure (recommended): Auto-detect sections from PDF Category I (LP – 5 sections × 30) Category II (UP – CDP + Lang + 60 Subject) Category III (HS – 40 + 30 + 80) Category IV (Specialist – 30 + 40 + 80) Single section (no split) If the PDF has clear section headings the system will use them. Otherwise the selected Category pattern will group questions into official K-TET sections. Duration for uploaded paper: 150 min (Official) 60 min 30 min Proceed to Instructions (K-TET CBT) Designed for students of Titus II Teachers College, Thiruvalla Affiliated to MG University · Recognised by NCTE · NAAC ‘A’ Grade tituscollege.ac.in General Instructions – K-TET Mock Test Please read the following instructions carefully: Total duration of the examination is 150 minutes . The clock will be set at the server. The countdown timer at the top right will display remaining time. When the timer reaches zero, the examination will end by itself. You need not press Submit. The Question Palette on the right shows the status of each question using colours: Not Visited Not Answered Answered Marked for Review Answered & Marked Click on a question number in the Palette to go to that question directly. To change an answer, simply select another option. To mark a question for review, click Mark for Review & Next . You can change answers any number of times before final submission. There is NO negative marking. All questions carry 1 mark each. Qualifying marks: 60% (General) / 55% (SC/ST/OBC/PH). Declaration: I have read and understood the instructions. I agree to follow them. Back I am ready to begin T2 K-TET Mock Test ← College Library 02:30:00 Clear Response Mark for Review & Next Save & Next Submit Test Question Palette Not Visited Not Answered Answered Marked Ans + Marked Answered: 0 | Not Answered: 0 ← Previous Question 1 of 150 Submit Test Titus II Teachers College · K-TET Mock Test 0% 0 / 150 -- 0 Correct 0 Wrong 0 Unattempted 0m Time Taken Open Answer Key & Explanations New Test Answer Key & Explanations Module Official-pattern review · Correct answer + Explanation for every question Uploaded paper has no answer key yet Paste official answer key below (formats accepted: 1-A 2-C 3-B or 1. A 2. C or one letter per line). Then click Apply. Apply Answer Key & Rescore Clear Showing all questions All Correct only Wrong only Unattempted Close Answer Key Module Chat with Me",
+  "links": [
+   "https://tituslibrary.weebly.com/",
+   "https://tituslibrary.weebly.com/bed.html",
+   "https://tituslibrary.weebly.com/cdn-cgi/l/email-protection",
+   "https://tituslibrary.weebly.com/library.html",
+   "https://tituslibrary.weebly.com/med.html",
+   "https://tituslibrary.weebly.com/oar.html",
+   "https://tituslibrary.weebly.com/phd-course-work.html",
+   "https://tituslibrary.weebly.com/question-papers.html",
+   "https://tituslibrary.weebly.com/staff.html",
+   "https://tituslibrary.weebly.com/syllabi.html",
+   "https://tituslibrary.weebly.com/toolsmadebyme.html"
+  ],
+  "resources": {
+   "https://tituscollege.ac.in/": "tituscollege.ac.in",
+   "http://wa.me/9496177148": "9496177148",
+   "https://t.me/josephithomas": "Chat with Me"
+  },
+  "hash": "84be985db3a1a7dca2ea25896d2217a618899e30c93d5d20de7106178693495c",
+  "etag": null,
+  "modified": "Wed, 30 Dec 2026 18:57:13 GMT",
   "missing": 0
  },
  "https://tituslibrary.weebly.com/essentials4editing.html": {
@@ -2527,56 +2590,12 @@
   },
   "hash": "52d2c5962681c10ae7966f6a5a2e7907e1fd9790f99c10b490d7a75a963193b3",
   "etag": null,
-  "modified": "Wed, 30 Dec 2026 09:14:44 GMT",
+  "modified": "Wed, 30 Dec 2026 18:57:14 GMT",
   "missing": 0
  },
  "https://tituslibrary.weebly.com/wbg.html": {
   "title": "Word Building Game",
-  "content": "□ Word Building Cube 30×30 New Grid Submit Word Clear Current Word Select letters... Score 0 Words Found ( 0 )",
-  "links": [
-   "https://tituslibrary.weebly.com/",
-   "https://tituslibrary.weebly.com/bed.html",
-   "https://tituslibrary.weebly.com/cdn-cgi/l/email-protection",
-   "https://tituslibrary.weebly.com/library.html",
-   "https://tituslibrary.weebly.com/med.html",
-   "https://tituslibrary.weebly.com/oar.html",
-   "https://tituslibrary.weebly.com/phd-course-work.html",
-   "https://tituslibrary.weebly.com/question-papers.html",
-   "https://tituslibrary.weebly.com/staff.html",
-   "https://tituslibrary.weebly.com/syllabi.html",
-   "https://tituslibrary.weebly.com/toolsmadebyme.html"
-  ],
-  "resources": {},
-  "hash": "1585192e31b314e0013d64572fe2daef701fc64dd29d41a1000f554f59c3e007",
-  "etag": null,
-  "modified": "Wed, 30 Dec 2026 09:14:45 GMT",
-  "missing": 0
- },
- "https://tituslibrary.weebly.com/bc.html": {
-  "title": "BibTex Combiner",
-  "content": "BibTeX file combiner — upload multiple .bib files, merge and deduplicate, then download the result. BibTeX combiner Merge multiple .bib files into one clean file Reset Drop .bib files here, or Browse files Merge options Duplicate handling Keep first occurrence Keep last occurrence Keep all (rename keys) Sort entries by Original order Citation key (A–Z) Entry type Year (newest first) First author Output filename Strip comments & preamble Preview All types Merge log Merge files Download .bib",
-  "links": [
-   "https://tituslibrary.weebly.com/",
-   "https://tituslibrary.weebly.com/bed.html",
-   "https://tituslibrary.weebly.com/cdn-cgi/l/email-protection",
-   "https://tituslibrary.weebly.com/library.html",
-   "https://tituslibrary.weebly.com/med.html",
-   "https://tituslibrary.weebly.com/oar.html",
-   "https://tituslibrary.weebly.com/phd-course-work.html",
-   "https://tituslibrary.weebly.com/question-papers.html",
-   "https://tituslibrary.weebly.com/staff.html",
-   "https://tituslibrary.weebly.com/syllabi.html",
-   "https://tituslibrary.weebly.com/toolsmadebyme.html"
-  ],
-  "resources": {},
-  "hash": "28fc749988879c59e0527518b06b8d6f1939ddd0af484a3943f9d4ee2f4fcc6b",
-  "etag": null,
-  "modified": "Wed, 30 Dec 2026 09:14:45 GMT",
-  "missing": 0
- },
- "https://tituslibrary.weebly.com/ctetmt.html": {
-  "title": "CTET MockTest",
-  "content": "CTET Mock Test | Titus II Teachers College – Official Pattern CBT T2 Titus II Teachers College CTET Computer Based Mock Test · Official Pattern ← College Library Built-in Mock Test Upload PDF Paper Select Paper (Official CTET Structure) 150 Questions · 150 Marks · 2 Hours 30 Minutes · No Negative Marking Paper I Primary Stage (Classes I–V) CDP · Language I · Language II · Mathematics · EVS Paper II Elementary Stage (Classes VI–VIII) CDP · Language I · Language II · Your Pedagogy Subject (English / Maths / Sciences / Social Science / Commerce) Choose your B.Ed. Optional / Pedagogy Subject (Titus II Teachers College): English Education Mathematics Education Physical Science Education Natural Science Education Social Science Education Commerce Education Paper II will include 30 CDP + 30 Language I + 30 Language II + 60 questions from your chosen pedagogy subject (content + pedagogy). Duration: Full 150 minutes (Real exam) 60 minutes (Practice) 30 minutes (Quick) Proceed to Instructions Upload CTET / TET Question Paper PDF Upload any previous year CTET / KTET / STET question paper PDF. The system will extract questions and options automatically and convert them into a full CBT mock test. □ Click to select PDF or drag & drop here Supports text-based CTET style papers (scanned image-only PDFs may not parse well) Duration for uploaded paper: 150 min 60 min 30 min Proceed to Instructions Designed for students of Titus II Teachers College, Thiruvalla Affiliated to MG University · Recognised by NCTE · NAAC ‘A’ Grade tituscollege.ac.in Tip for Weebly: Do not paste this full code into a Weebly HTML embed box. Upload the file or host it and link/iframe it (see instructions). General Instructions – CTET Mock Test Please read the following instructions carefully: Total duration of the examination is 150 minutes . The clock will be set at the server. The countdown timer at the top right will display remaining time. When the timer reaches zero, the examination will end by itself. You need not press Submit. The Question Palette on the right shows the status of each question using colours: Not Visited Not Answered Answered Marked for Review Answered & Marked Click on a question number in the Palette to go to that question directly. To change an answer, simply select another option. To mark a question for review, click Mark for Review & Next . You can change answers any number of times before final submission. There is NO negative marking. All questions carry 1 mark each. Qualifying marks: 60% (General) / 55% (Reserved categories). Declaration: I have read and understood the instructions. I agree to follow them. Back I am ready to begin T2 CTET Mock Test – Paper I ← College Library 02:30:00 Clear Response Mark for Review & Next Save & Next Question Palette Not Visited Not Answered Answered Marked Ans + Marked Answered: 0 | Not Answered: 0 ← Previous Question 1 of 150 Submit Test Titus II Teachers College · CTET Mock Test 0% 0 / 150 -- 0 Correct 0 Wrong 0 Unattempted 0m Time Taken Review Answers New Test",
+  "content": "□ Word Building Cube 30×30 New Grid Submit Word Clear Current Word Select letters... Score 0 Words Found ( 0 ) Chat with Me",
   "links": [
    "https://tituslibrary.weebly.com/",
    "https://tituslibrary.weebly.com/bed.html",
@@ -2591,16 +2610,17 @@
    "https://tituslibrary.weebly.com/toolsmadebyme.html"
   ],
   "resources": {
-   "https://tituscollege.ac.in/": "tituscollege.ac.in"
+   "http://wa.me/9496177148": "9496177148",
+   "https://t.me/josephithomas": "Chat with Me"
   },
-  "hash": "cc0c87f93a09fc929f1eb0df51a8685d3b16220b19705d3b835291652b1119f1",
+  "hash": "1c74ed8be36dd0f57b906037b03986002fbc50b8d02cc8b1d2e95e8f5b6898ed",
   "etag": null,
-  "modified": "Wed, 30 Dec 2026 09:14:46 GMT",
+  "modified": "Wed, 30 Dec 2026 18:57:14 GMT",
   "missing": 0
  },
- "https://tituslibrary.weebly.com/litmap.html": {
-  "title": "Explore Related Literature",
-  "content": "DOI to Litmaps Explore Related Literature with Litmaps Open in Litmaps",
+ "https://tituslibrary.weebly.com/bc.html": {
+  "title": "BibTex Combiner",
+  "content": "BibTeX file combiner — upload multiple .bib files, merge and deduplicate, then download the result. BibTeX combiner Merge multiple .bib files into one clean file Reset Drop .bib files here, or Browse files Merge options Duplicate handling Keep first occurrence Keep last occurrence Keep all (rename keys) Sort entries by Original order Citation key (A–Z) Entry type Year (newest first) First author Output filename Strip comments & preamble Preview All types Merge log Merge files Download .bib Chat with Me",
   "links": [
    "https://tituslibrary.weebly.com/",
    "https://tituslibrary.weebly.com/bed.html",
@@ -2614,10 +2634,64 @@
    "https://tituslibrary.weebly.com/syllabi.html",
    "https://tituslibrary.weebly.com/toolsmadebyme.html"
   ],
-  "resources": {},
-  "hash": "69c8a478eaa092222ad39bd8e680f48124cc9530fd5695b60deb15049162dfad",
+  "resources": {
+   "http://wa.me/9496177148": "9496177148",
+   "https://t.me/josephithomas": "Chat with Me"
+  },
+  "hash": "d657cc52d6c03291b560dce19abfb0cfd0d96b4f7ee22bed787b0b8774b8ef10",
   "etag": null,
-  "modified": "Wed, 30 Dec 2026 09:14:46 GMT",
+  "modified": "Wed, 30 Dec 2026 18:57:15 GMT",
+  "missing": 0
+ },
+ "https://tituslibrary.weebly.com/ctetmt.html": {
+  "title": "CTET MockTest",
+  "content": "CTET Mock Test | Titus II Teachers College – Official Pattern CBT T2 Titus II Teachers College CTET Computer Based Mock Test · Official Pattern ← College Library Built-in Mock Test Upload PDF Paper Select Paper (Official CTET Structure) 150 Questions · 150 Marks · 2 Hours 30 Minutes · No Negative Marking Paper I Primary Stage (Classes I–V) CDP · Language I · Language II · Mathematics · EVS Paper II Elementary Stage (Classes VI–VIII) CDP · Language I · Language II · Your Pedagogy Subject (English / Maths / Sciences / Social Science / Commerce) Choose your B.Ed. Optional / Pedagogy Subject (Titus II Teachers College): English Education Mathematics Education Physical Science Education Natural Science Education Social Science Education Commerce Education Paper II will include 30 CDP + 30 Language I + 30 Language II + 60 questions from your chosen pedagogy subject (content + pedagogy). Duration: Full 150 minutes (Real exam) 60 minutes (Practice) 30 minutes (Quick) Proceed to Instructions Upload CTET / TET Question Paper PDF Upload any previous year CTET / KTET / STET question paper PDF. The system will extract questions and options automatically and convert them into a full CBT mock test. □ Click to select PDF or drag & drop here Supports text-based CTET style papers (scanned image-only PDFs may not parse well) Duration for uploaded paper: 150 min 60 min 30 min Proceed to Instructions Designed for students of Titus II Teachers College, Thiruvalla Affiliated to MG University · Recognised by NCTE · NAAC ‘A’ Grade tituscollege.ac.in Tip for Weebly: Do not paste this full code into a Weebly HTML embed box. Upload the file or host it and link/iframe it (see instructions). General Instructions – CTET Mock Test Please read the following instructions carefully: Total duration of the examination is 150 minutes . The clock will be set at the server. The countdown timer at the top right will display remaining time. When the timer reaches zero, the examination will end by itself. You need not press Submit. The Question Palette on the right shows the status of each question using colours: Not Visited Not Answered Answered Marked for Review Answered & Marked Click on a question number in the Palette to go to that question directly. To change an answer, simply select another option. To mark a question for review, click Mark for Review & Next . You can change answers any number of times before final submission. There is NO negative marking. All questions carry 1 mark each. Qualifying marks: 60% (General) / 55% (Reserved categories). Declaration: I have read and understood the instructions. I agree to follow them. Back I am ready to begin T2 CTET Mock Test – Paper I ← College Library 02:30:00 Clear Response Mark for Review & Next Save & Next Question Palette Not Visited Not Answered Answered Marked Ans + Marked Answered: 0 | Not Answered: 0 ← Previous Question 1 of 150 Submit Test Titus II Teachers College · CTET Mock Test 0% 0 / 150 -- 0 Correct 0 Wrong 0 Unattempted 0m Time Taken Review Answers New Test Chat with Me",
+  "links": [
+   "https://tituslibrary.weebly.com/",
+   "https://tituslibrary.weebly.com/bed.html",
+   "https://tituslibrary.weebly.com/cdn-cgi/l/email-protection",
+   "https://tituslibrary.weebly.com/library.html",
+   "https://tituslibrary.weebly.com/med.html",
+   "https://tituslibrary.weebly.com/oar.html",
+   "https://tituslibrary.weebly.com/phd-course-work.html",
+   "https://tituslibrary.weebly.com/question-papers.html",
+   "https://tituslibrary.weebly.com/staff.html",
+   "https://tituslibrary.weebly.com/syllabi.html",
+   "https://tituslibrary.weebly.com/toolsmadebyme.html"
+  ],
+  "resources": {
+   "https://tituscollege.ac.in/": "tituscollege.ac.in",
+   "http://wa.me/9496177148": "9496177148",
+   "https://t.me/josephithomas": "Chat with Me"
+  },
+  "hash": "198232924b426a1017d09bc808c257fb697b14a5e326ac615fba8afd2cc42481",
+  "etag": null,
+  "modified": null,
+  "missing": 0
+ },
+ "https://tituslibrary.weebly.com/litmap.html": {
+  "title": "Explore Related Literature",
+  "content": "DOI to Litmaps Explore Related Literature with Litmaps Open in Litmaps Chat with Me",
+  "links": [
+   "https://tituslibrary.weebly.com/",
+   "https://tituslibrary.weebly.com/bed.html",
+   "https://tituslibrary.weebly.com/cdn-cgi/l/email-protection",
+   "https://tituslibrary.weebly.com/library.html",
+   "https://tituslibrary.weebly.com/med.html",
+   "https://tituslibrary.weebly.com/oar.html",
+   "https://tituslibrary.weebly.com/phd-course-work.html",
+   "https://tituslibrary.weebly.com/question-papers.html",
+   "https://tituslibrary.weebly.com/staff.html",
+   "https://tituslibrary.weebly.com/syllabi.html",
+   "https://tituslibrary.weebly.com/toolsmadebyme.html"
+  ],
+  "resources": {
+   "http://wa.me/9496177148": "9496177148",
+   "https://t.me/josephithomas": "Chat with Me"
+  },
+  "hash": "a0116679f513bd12db629c220bdc8a7cc0af4268a980c6e69f456612c11d2349",
+  "etag": null,
+  "modified": null,
   "missing": 0
  },
  "https://tituslibrary.weebly.com/libraryhappenings.html": {
@@ -2642,7 +2716,7 @@
   },
   "hash": "54d356161678a178f7371a6408f3b24ff503b165ea5fec0e6db6222f16cfefe7",
   "etag": null,
-  "modified": "Wed, 30 Dec 2026 09:14:46 GMT",
+  "modified": "Wed, 30 Dec 2026 18:57:18 GMT",
   "missing": 0
  },
  "https://tituslibrary.weebly.com/aiagents.html": {
@@ -2681,12 +2755,12 @@
   },
   "hash": "4af4864607ccf3e0e55c3bf754b49e61de7647d7ae437c533c4ab74e105bb827",
   "etag": null,
-  "modified": "Wed, 30 Dec 2026 09:14:47 GMT",
+  "modified": "Wed, 30 Dec 2026 18:57:18 GMT",
   "missing": 0
  },
  "https://tituslibrary.weebly.com/events.html": {
   "title": "Library Events",
-  "content": "Events Our library is more than a place to read—it’s a vibrant hub of discovery, creativity, and community. Every day, visitors step into a space where stories come alive, ideas are shared, and knowledge is celebrated. From engaging events and workshops to quiet corners for reflection, the library offers something for everyone—students, teachers, researchers, and lifelong learners alike. Whether you’re exploring new books, attending cultural programs, or connecting with fellow readers, the library is where curiosity meets opportunity.​ Library Orientation - 2025 National Library Week Celebration - 2025",
+  "content": "Events Our library is more than a place to read—it’s a vibrant hub of discovery, creativity, and community. Every day, visitors step into a space where stories come alive, ideas are shared, and knowledge is celebrated. From engaging events and workshops to quiet corners for reflection, the library offers something for everyone—students, teachers, researchers, and lifelong learners alike. Whether you’re exploring new books, attending cultural programs, or connecting with fellow readers, the library is where curiosity meets opportunity.​ Library Orientation - 2025 National Library Week Celebration - 2025 Chat with Me",
   "links": [
    "https://tituslibrary.weebly.com/",
    "https://tituslibrary.weebly.com/bed.html",
@@ -2700,10 +2774,13 @@
    "https://tituslibrary.weebly.com/syllabi.html",
    "https://tituslibrary.weebly.com/toolsmadebyme.html"
   ],
-  "resources": {},
-  "hash": "f95f78150997faec4a419e8433bfef987f6ae76b0f4c74157216510bd2ca6c73",
+  "resources": {
+   "http://wa.me/9496177148": "9496177148",
+   "https://t.me/josephithomas": "Chat with Me"
+  },
+  "hash": "e3a308b24efa71deb4f065eef6a2be389884b516196dde1142c777cc4785635a",
   "etag": null,
-  "modified": "Wed, 30 Dec 2026 09:14:47 GMT",
+  "modified": "Wed, 30 Dec 2026 18:57:19 GMT",
   "missing": 0
  },
  "https://tituslibrary.weebly.com/databases.html": {
@@ -2771,12 +2848,12 @@
   },
   "hash": "a613dcc17c0bb0af79d050128258f7388e8f137c78ef0d1f373d65a5f5b5f3e7",
   "etag": null,
-  "modified": "Wed, 30 Dec 2026 09:14:48 GMT",
+  "modified": "Wed, 30 Dec 2026 18:57:20 GMT",
   "missing": 0
  },
  "https://tituslibrary.weebly.com/subjectlocator.html": {
   "title": "Subject Finder",
-  "content": "Library Subject Finder – Titus II Teachers College Library Subject Finder Titus II Teachers College Library · 2024 Rack Chart Search by: Rack number (e.g. 1, 10, 8A, R1), Shelf (e.g. S8, 20, 21/S1), Classification number (e.g. 370.15, 001-154), or Subject name (e.g. Psychology, Mathematics, English) Find Details Shelf Locator Subject Locator Library Home",
+  "content": "Library Subject Finder – Titus II Teachers College Library Subject Finder Titus II Teachers College Library · 2024 Rack Chart Search by: Rack number (e.g. 1, 10, 8A, R1), Shelf (e.g. S8, 20, 21/S1), Classification number (e.g. 370.15, 001-154), or Subject name (e.g. Psychology, Mathematics, English) Find Details Shelf Locator Subject Locator Library Home Chat with Me",
   "links": [
    "https://tituslibrary.weebly.com/",
    "https://tituslibrary.weebly.com/bed.html",
@@ -2792,15 +2869,18 @@
    "https://tituslibrary.weebly.com/syllabi.html",
    "https://tituslibrary.weebly.com/toolsmadebyme.html"
   ],
-  "resources": {},
-  "hash": "c728b95158adfc6028024cf99c4698f968a73b471adca249ba6a80457951f227",
+  "resources": {
+   "http://wa.me/9496177148": "9496177148",
+   "https://t.me/josephithomas": "Chat with Me"
+  },
+  "hash": "e4f76aedbba0280ba13fbb6f748d5b38e07d28c7fc78fa7580d7026ea03a427f",
   "etag": null,
-  "modified": "Wed, 30 Dec 2026 09:14:48 GMT",
+  "modified": null,
   "missing": 0
  },
  "https://tituslibrary.weebly.com/lbrp.html": {
   "title": "List of Books per Rack Per Paper",
-  "content": "Titus II Teachers College - LBRP Mapping Engine + Semantic Search + Mind Map □ Titus II Teachers College - LBRP Mapping Engine B.Ed (MG University 2018) + M.Ed (All 4 Semesters) Syllabus-Aligned Library Resource Placement Tool Optionals offered at Titus: English • Mathematics • Physical Science • Natural Science • Social Science • Commerce Books relevant to both programmes show both course codes • Separate B.Ed / M.Ed filters • Semantic Search + Autocomplete • Interactive Syllabus Mind Map Subject Locator Shelf Locator Library Home B.Ed Syllabus M.Ed Syllabus Step 1: Load the library catalog Load Default Catalog (from server) — or -- Upload List of Books.csv Ready. Click a button above to load books. If the default catalog fails (CORS / network), use the Upload button and select the List of Books.csv file. Smart search ranks by relevance • Autocomplete suggestions appear as you type • Handles typos & partial words All Subjects All Programmes B.Ed only M.Ed only Books useful for Both All B.Ed Courses All M.Ed Courses Reset Export CSV Export PDF Syllabus Mind Map Syllabus Mind Map – Click any course to filter books Expand All Collapse Close Tip: Click a course node (e.g. “B.Ed Sem1 EDU 101…”) → the table below instantly filters to matching books. Blue branches = B.Ed • Purple branches = M.Ed Filters Clear all Refine this collection Racks Subjects Authors Year of Publication Programme All 0 B.Ed 0 M.Ed 0 Both 0 Favorites Favorites only 0 No books loaded Favorites Table Cards 1 2 3 Auto Width 320px Reset widths Title Author Call No Rack Shelf Subject Best For (Syllabus) Download This CSV File and upload for the proper functioning of this tool. File Size: 2116 kb File Type: csv Download File",
+  "content": "Titus II Teachers College - LBRP Mapping Engine + Semantic Search + Mind Map □ Titus II Teachers College - LBRP Mapping Engine B.Ed (MG University 2018) + M.Ed (All 4 Semesters) Syllabus-Aligned Library Resource Placement Tool Optionals offered at Titus: English • Mathematics • Physical Science • Natural Science • Social Science • Commerce Books relevant to both programmes show both course codes • Separate B.Ed / M.Ed filters • Semantic Search + Autocomplete • Interactive Syllabus Mind Map Subject Locator Shelf Locator Library Home B.Ed Syllabus M.Ed Syllabus Step 1: Load the library catalog Load Default Catalog (from server) — or -- Upload List of Books.csv Ready. Click a button above to load books. If the default catalog fails (CORS / network), use the Upload button and select the List of Books.csv file. Smart search ranks by relevance • Autocomplete suggestions appear as you type • Handles typos & partial words All Subjects All Programmes B.Ed only M.Ed only Books useful for Both All B.Ed Courses All M.Ed Courses Reset Export CSV Export PDF Syllabus Mind Map Syllabus Mind Map – Click any course to filter books Expand All Collapse Close Tip: Click a course node (e.g. “B.Ed Sem1 EDU 101…”) → the table below instantly filters to matching books. Blue branches = B.Ed • Purple branches = M.Ed Filters Clear all Refine this collection Racks Subjects Authors Year of Publication Programme All 0 B.Ed 0 M.Ed 0 Both 0 Favorites Favorites only 0 No books loaded Favorites Table Cards 1 2 3 Auto Width 320px Reset widths Title Author Call No Rack Shelf Subject Best For (Syllabus) Download This CSV File and upload for the proper functioning of this tool. File Size: 2116 kb File Type: csv Download File Chat with Me",
   "links": [
    "https://tituslibrary.weebly.com/",
    "https://tituslibrary.weebly.com/bed.html",
@@ -2817,16 +2897,18 @@
    "https://tituslibrary.weebly.com/toolsmadebyme.html"
   ],
   "resources": {
-   "https://tituslibrary.weebly.com/uploads/2/0/1/1/20110073/list_of_books.csv": "list of books"
+   "https://tituslibrary.weebly.com/uploads/2/0/1/1/20110073/list_of_books.csv": "list of books",
+   "http://wa.me/9496177148": "9496177148",
+   "https://t.me/josephithomas": "Chat with Me"
   },
-  "hash": "19fee123a83a4b826598dfb6c59a66cbdd350ea0d94f33224d5b13fbd0b63b23",
+  "hash": "72b9a5835d396ac456d4618323ef18f5ff8a4b787caaea31d5dabdcae105acb9",
   "etag": null,
-  "modified": "Wed, 30 Dec 2026 09:14:48 GMT",
+  "modified": "Wed, 30 Dec 2026 18:57:21 GMT",
   "missing": 0
  },
  "https://tituslibrary.weebly.com/ctm.html": {
   "title": "CodeType Master",
-  "content": "CodeType Master – QWERTY Expert Trainer TITUS II TEACHERS COLLEGE LIBRARY Home Library Staff OA Resources Web Opac Syllabi Question Papers Tools by Dr. Joseph I Thomas Levels Free Practice Dashboard Achievements ⬇ Download Offline Reset Progress Choose Your Challenge – 10 Levels to Expert Progressive difficulty using reward-based learning. Unlock the next level by meeting the targets. At Level 10 you will be a true QWERTY programming typing expert. Reward Learning Loop: Correct keystrokes → combo multiplier → XP & coins → unlocks & badges → stronger motivation → faster skill growth. Accuracy is rewarded more than raw speed. Level 1 – Home Row Foundations ← Back to Levels 0 WPM 100% Accuracy 0s Time 0 Errors 0 Combo Restart Skip (Practice only) Your Progress Dashboard Achievements & Badges Level Complete! Continue",
+  "content": "CodeType Master – QWERTY Expert Trainer TITUS II TEACHERS COLLEGE LIBRARY Home Library Staff OA Resources Web Opac Syllabi Question Papers Tools by Dr. Joseph I Thomas Levels Free Practice Dashboard Achievements ⬇ Download Offline Reset Progress Choose Your Challenge – 10 Levels to Expert Progressive difficulty using reward-based learning. Unlock the next level by meeting the targets. At Level 10 you will be a true QWERTY programming typing expert. Reward Learning Loop: Correct keystrokes → combo multiplier → XP & coins → unlocks & badges → stronger motivation → faster skill growth. Accuracy is rewarded more than raw speed. Level 1 – Home Row Foundations ← Back to Levels 0 WPM 100% Accuracy 0s Time 0 Errors 0 Combo Restart Skip (Practice only) Your Progress Dashboard Achievements & Badges Level Complete! Continue Chat with Me",
   "links": [
    "https://tituslibrary.weebly.com/",
    "https://tituslibrary.weebly.com/bed.html",
@@ -2841,11 +2923,13 @@
    "https://tituslibrary.weebly.com/toolsmadebyme.html"
   ],
   "resources": {
-   "http://www.tstc.libsoft.org": "Web Opac"
+   "http://www.tstc.libsoft.org": "Web Opac",
+   "http://wa.me/9496177148": "9496177148",
+   "https://t.me/josephithomas": "Chat with Me"
   },
-  "hash": "6941d39790f0752174eb927f43a7303243f79a9d5bb5820eb3ff5f169461e620",
+  "hash": "ba70aa2f57ca3aba2538c6807e304f01e67e14afa817a37e09251d731b0ee84a",
   "etag": null,
-  "modified": "Wed, 30 Dec 2026 09:14:49 GMT",
+  "modified": null,
   "missing": 0
  },
  "https://tituslibrary.weebly.com/referencing.html": {
@@ -2879,7 +2963,7 @@
   },
   "hash": "1283387770d59c0f984fcf6722a07f9fa9648808d45c2f180cd0613bb5d0e052",
   "etag": null,
-  "modified": "Wed, 30 Dec 2026 09:14:49 GMT",
+  "modified": "Wed, 30 Dec 2026 18:57:22 GMT",
   "missing": 0
  },
  "https://tituslibrary.weebly.com/syllabi.html": {
@@ -2927,12 +3011,12 @@
   },
   "hash": "c74ae508dd6277f27813e46b53570582f0297084da673fb9ccc128cdc4a75022",
   "etag": null,
-  "modified": "Wed, 30 Dec 2026 09:14:50 GMT",
+  "modified": "Wed, 30 Dec 2026 18:57:23 GMT",
   "missing": 0
  },
  "https://tituslibrary.weebly.com/doi2article.html": {
   "title": "DOI to Article",
-  "content": "Enhanced DOI PDF Fetcher v5 — Robust Open Access PDFs & BibTeX Enhanced DOI PDF Fetcher v5 Reliable multi-source open-access PDFs + BibTeX for researchers Enter DOIs (one per line) or upload a .txt / .csv file. Supports regular DOIs, arXiv IDs, bioRxiv/medRxiv, and SSRN. Upload DOI list (.txt or .csv) Legal notice: This tool only queries public open-access discovery services and returns legal open-access versions when available. It does not bypass paywalls. Please respect publisher terms, institutional policies, and copyright law. Sources used (in priority order): Crossref → arXiv / bioRxiv / medRxiv / SSRN → Europe PMC → PubMed Central → Unpaywall → OpenAlex → Semantic Scholar → CORE → OpenAIRE → Digital Commons → Publisher OA endpoints (BMC/SpringerOpen, PLOS, MDPI, Wiley OA, Frontiers) → manual fallback links. Automatically download found PDFs Contact email (for Unpaywall / NCBI polite pool): Unpaywall requires a real email. Without it, that source is skipped. Not stored on any server — only sent to Unpaywall/NCBI as they request. Library proxy prefix (optional): Fetch PDFs Download All (ZIP) Download BibTeX Download RIS Download CSV report Clear Results BibTeX References No references yet. Fetch some DOIs to see BibTeX entries here.",
+  "content": "Enhanced DOI PDF Fetcher v5 — Robust Open Access PDFs & BibTeX Enhanced DOI PDF Fetcher v5 Reliable multi-source open-access PDFs + BibTeX for researchers Enter DOIs (one per line) or upload a .txt / .csv file. Supports regular DOIs, arXiv IDs, bioRxiv/medRxiv, and SSRN. Upload DOI list (.txt or .csv) Legal notice: This tool only queries public open-access discovery services and returns legal open-access versions when available. It does not bypass paywalls. Please respect publisher terms, institutional policies, and copyright law. Sources used (in priority order): Crossref → arXiv / bioRxiv / medRxiv / SSRN → Europe PMC → PubMed Central → Unpaywall → OpenAlex → Semantic Scholar → CORE → OpenAIRE → Digital Commons → Publisher OA endpoints (BMC/SpringerOpen, PLOS, MDPI, Wiley OA, Frontiers) → manual fallback links. Automatically download found PDFs Contact email (for Unpaywall / NCBI polite pool): Unpaywall requires a real email. Without it, that source is skipped. Not stored on any server — only sent to Unpaywall/NCBI as they request. Library proxy prefix (optional): Fetch PDFs Download All (ZIP) Download BibTeX Download RIS Download CSV report Clear Results BibTeX References No references yet. Fetch some DOIs to see BibTeX entries here. Chat with Me",
   "links": [
    "https://tituslibrary.weebly.com/",
    "https://tituslibrary.weebly.com/bed.html",
@@ -2946,15 +3030,18 @@
    "https://tituslibrary.weebly.com/syllabi.html",
    "https://tituslibrary.weebly.com/toolsmadebyme.html"
   ],
-  "resources": {},
-  "hash": "99ff0a61ac9b1296e0d94d24352cf898362b406b042e3a72e19921dddd91a5db",
+  "resources": {
+   "http://wa.me/9496177148": "9496177148",
+   "https://t.me/josephithomas": "Chat with Me"
+  },
+  "hash": "f2fcf4df83d5d1a6e846567f04adb35e23c3a499ac26f8734ebfe16a9e566586",
   "etag": null,
-  "modified": "Wed, 30 Dec 2026 09:14:50 GMT",
+  "modified": null,
   "missing": 0
  },
  "https://tituslibrary.weebly.com/isbn2buk.html": {
   "title": "ISBN to PDF of book",
-  "content": "Enhanced Book Finder - Legal Sources □ Enhanced Book Finder □ Access to Legal Book Sources Worldwide □ ISBN (10 or 13 digits): Book Title: □ Search by ISBN □ Search by Title □ Show All Sources □ Random Source Filter by Category: All Categories Clear Filters Searching for book information... ✅ 100% Legal Sources This tool provides access to legitimate, legal sources. • All sources respect copyright and author rights • Many offer free access to public domain books • Academic and library sources require valid credentials • Some sources offer free trials or limited free access • Updated regularly with new sources and institutions",
+  "content": "Enhanced Book Finder - Legal Sources □ Enhanced Book Finder □ Access to Legal Book Sources Worldwide □ ISBN (10 or 13 digits): Book Title: □ Search by ISBN □ Search by Title □ Show All Sources □ Random Source Filter by Category: All Categories Clear Filters Searching for book information... ✅ 100% Legal Sources This tool provides access to legitimate, legal sources. • All sources respect copyright and author rights • Many offer free access to public domain books • Academic and library sources require valid credentials • Some sources offer free trials or limited free access • Updated regularly with new sources and institutions Chat with Me",
   "links": [
    "https://tituslibrary.weebly.com/",
    "https://tituslibrary.weebly.com/bed.html",
@@ -2968,15 +3055,18 @@
    "https://tituslibrary.weebly.com/syllabi.html",
    "https://tituslibrary.weebly.com/toolsmadebyme.html"
   ],
-  "resources": {},
-  "hash": "20c4005fffcb7762c3596a94cca5ce8e4d8157a346df2f89eee728ea9cf80a96",
+  "resources": {
+   "http://wa.me/9496177148": "9496177148",
+   "https://t.me/josephithomas": "Chat with Me"
+  },
+  "hash": "73206d52f6ef22b38ed1fc575dc77015c41a075854eb50e9e14d7c6c5ea1869c",
   "etag": null,
-  "modified": "Wed, 30 Dec 2026 09:14:51 GMT",
+  "modified": null,
   "missing": 0
  },
  "https://tituslibrary.weebly.com/medcgpa.html": {
   "title": "M.Ed CGPA Index Calculator",
-  "content": "□ M.Ed CGPA Index Calculator Programme Grade Point Average (PGPA): Programme Credit: Core Course Grade: Core Course Credit: Calculate Index + Grade",
+  "content": "□ M.Ed CGPA Index Calculator Programme Grade Point Average (PGPA): Programme Credit: Core Course Grade: Core Course Credit: Calculate Index + Grade Chat with Me",
   "links": [
    "https://tituslibrary.weebly.com/",
    "https://tituslibrary.weebly.com/bed.html",
@@ -2990,15 +3080,18 @@
    "https://tituslibrary.weebly.com/syllabi.html",
    "https://tituslibrary.weebly.com/toolsmadebyme.html"
   ],
-  "resources": {},
-  "hash": "8e1c0fb4dde2a328fbe3f95f0729ceb1bad090534b1f343d876db60c296eb76f",
+  "resources": {
+   "http://wa.me/9496177148": "9496177148",
+   "https://t.me/josephithomas": "Chat with Me"
+  },
+  "hash": "1aff37f882ee74242d29b8e0906f9835ea1e13c97c01d8025894d4938b5a8028",
   "etag": null,
-  "modified": "Wed, 30 Dec 2026 09:14:51 GMT",
+  "modified": "Wed, 30 Dec 2026 18:57:25 GMT",
   "missing": 0
  },
  "https://tituslibrary.weebly.com/doi2xml.html": {
   "title": "DOI to Bibliography",
-  "content": "DOI to Bibliography XML Generator Enter DOI to Generate Bibliography XML Download XML",
+  "content": "DOI to Bibliography XML Generator Enter DOI to Generate Bibliography XML Download XML Chat with Me",
   "links": [
    "https://tituslibrary.weebly.com/",
    "https://tituslibrary.weebly.com/bed.html",
@@ -3012,10 +3105,13 @@
    "https://tituslibrary.weebly.com/syllabi.html",
    "https://tituslibrary.weebly.com/toolsmadebyme.html"
   ],
-  "resources": {},
-  "hash": "70aa50c40864bc478a435c1ae0bf9c63e8bbd60a25c03f1ef799888eb80d6764",
+  "resources": {
+   "http://wa.me/9496177148": "9496177148",
+   "https://t.me/josephithomas": "Chat with Me"
+  },
+  "hash": "f95c55654f85615dca2838b30fdf9f791afc19336c20270c946ccb942b2c63cf",
   "etag": null,
-  "modified": "Wed, 30 Dec 2026 09:14:51 GMT",
+  "modified": null,
   "missing": 0
  },
  "https://tituslibrary.weebly.com/radio.html": {
@@ -3040,7 +3136,7 @@
   },
   "hash": "793574908de7f562178ce5f2289752fdaf438519bfb11a4de1f01f0fdab3d947",
   "etag": null,
-  "modified": "Wed, 30 Dec 2026 09:14:52 GMT",
+  "modified": "Wed, 30 Dec 2026 18:57:26 GMT",
   "missing": 0
  },
  "https://tituslibrary.weebly.com/abf.html": {
@@ -3067,7 +3163,7 @@
  },
  "https://tituslibrary.weebly.com/toolsmadebyme.html": {
   "title": "Tools Made by Dr. Joseph I Thomas",
-  "content": "TSTC Digital Tool Finder with Dynamic Indexing Dr. Juhanon Mar Thoma Memorial Library ? Search Guide − Hide Filters Keyword / Boolean Reverse Search (Concept) Use Reverse Search to describe what you want to do in plain language Reset Copy Link Building live index from page... Live suggestions from this page: Advanced Search Operators (capitalize AND, OR, NOT, NEAR, N, W, ADJ, TO) Boolean: AND , OR , NOT , -term Phrase & Nesting: \"exact phrase\" , (A OR B) AND C Truncation: stem* , *suffix Wildcards: wom?n , colo#r , colo$r , \"a * tool\" Proximity: N5 / NEAR/5 (any order), W2 / ADJ2 (in order) Fuzzy / Slop: term~ , word~2 , \"a b\"~3 Fields & Subject: TI: , AB: , TIAB: , AU: , DE , SU: , site: , num: , [ti] Range: lo..hi , [lo TO hi] , num:1..10 Live examples generated from this page: Tools made by Dr. Joseph I Thomas Search & Discovery Tools Federated Search Tool – Explore open access repositories collectively Compare Results: Grok, Perplexity, You.com – Meta-Search Comparison Tool Search for Journal Articles – Targeted academic article finder DOI to Bibliography – Generate Bibliography for DOI of articles (supports multiple entries) DOI to Article - Find article by providing DOI ISBN to Book - Find the PDF of a book by providing ISBN Find Articles by ORCiD ID - View list of publications by providing ORCiD ID OrCiD Publication Checker - Checks whether ur publication in OrCiD is uploaded to Research Gate ​ Open Access Book Finder – Locate free scholarly books Subject Gateway – Navigate content by theme Search This Website – Easy Search Tool for site content Smart Research Alert System - Get Full-Text papers from various sources SDG Mapping Tool – Map your research topic, lesson plan, or text to the UN Sustainable Development Goals with academic papers, World Bank data, and suggested refinements. JADE (Journal Advisor for Education) - JADE (Journal Advisor for Education) is a free, standalone tool for pedagogical science scholars that uses a custom Term Frequency-Inverse Document Frequency semantic matching engine to recommend journals, articles, and books based on a user's research abstract without requiring API keys or paid AI services. Academic Tools SGPA & CGPA Calculator (B.Ed.) - Instantly compute semester-wise and cumulative scores for B.Ed. students. SGPA Calculator (B.Ed) - Instantly compute semester-wise and cumulative SGPA scores for B.Ed. students. CGPA Progress Dashboard (B.Ed.) - Visualize academic growth with a dynamic B.Ed. CGPA tracker. SGPA & CGPA Calculator (M.Ed.) - Calculate grades tailored to M.Ed. evaluation formats. CGPA Progress Dashboard (M.Ed.) - Monitor M.Ed. academic performance using an interactive progress chart. Stream-Based CGPA Calculator - Generate CGPA based on chosen B.Ed./M.Ed. specialization tracks. Educator Resources Sample Lesson Plan Generator – Auto-create structured Lesson Plans Shelf Locator – Organized Access to Educational Resources Subject Locator - Library Subject Locator MCQ Question Generator with Media and Bloom's Tagging - An AI-powered tool designed to generate MCQs based on Bloom’s Taxonomy. Paragraph Question Generator based on Bloom's Taxonomy - An AI-powered tool designed to generate Paragraph Questions based on Bloom’s Taxonomy PPT to Lesson Notes Converter - Upload any presentation file (.pptx, .ppt, .odp, .ppsx) and instantly generate structured lesson notes, Bloom's Taxonomy-aligned learning objectives, a question bank, and a full lesson plan. Works completely offline. CTET MockTest - Perform a CTET Mock Test for a Performance Evaluation and Self Appraisal - Installable Version , Executable Version , Online Version KTET MockTest - Perform a KTET Mock Test for a Performance Evaluation and Self Appraisal - Installable Version , Executable Version , Online Version Student Life Tools Deadline Reminder Tool – Stay ahead of submissions Home Library Manager (ver. 6.3) , (ver. 9.0) - A library management software for home libraries that works in Windows. v 9.0 - simple version, v 6.3 - advanced version . Simple Version (HTML) , Advanced Version (HTML) Bibliotheca - Personal Digital Library Software. Acid/Base Formulae and Ph Values - Identify Acids bases and Ph Values Serials Control Software for Home Libraries - This software is a library management system for cataloguing and tracking periodicals (journals, magazines). It enables batch entry of volumes, loan/return tracking with borrower records, and identifies missing issues in collections. Features include multi-user access with role-based security, advanced search capabilities, financial analytics, and CSV/HTML export functionality. Calculation Toolkit for Students - This toolkit is a multipurpose tool for various purposes in student life Advanced Calculation Toolkit for Students - a more advanced toolkit with export options APA and MLA Citation and Bibliography Generator Tool - Traditional generator with DOI Scanning Capabilities. Unzip and Use!! (Caution. : Can Contain Errors for generated contents) APA and MLA Citation 2 in 1 Tool - A 2-in-1 Tool that will help generate APA and MLA Citations and bibliography Education News - Live updates from various news sources on what is trending in Education now Education News (Quick Overview) : Only a brief overview will be provided. Fine Calculator – Automate library or fee calculations Fine Calculator (Malayalam Version) - Malayalam Version PDF to Audio Converter – Turn documents into listenable formats Study-Timer Tool - You can plan your studies with this timer. Pronunciation Companion - You can check out words and sentences on how to pronounce them in British and American Accent Books per Rack Per Paper - Instantly maps every book to B.Ed/M.Ed syllabus papers and physical rack locations for quick access and efficient library management. Literature Review Mapping Tool - This tool serves as a personal database where students can systematically log sources, with fields tailored to teacher education research. ArticleVault Pro ​ - ArticleVault Pro is a single-file HTML/JS tool which automatically or manually map each one to a course in the MGU B.Ed and M.Ed syllabus, then browse, search, and filter your library by program/semester — with in-browser attachment viewing and add/remove/replace controls, plus citation export and full JSON backup/restore, all persisted locally via localStorage. PedoPocket - This tool works as a personal curriculum reference notebook / study notes app focused on terms, definitions, theorists, methods, and concepts. It has both webversion, and as an installable program . Professional Tools CV Maker (Simple Version ) (Advanced Version) – Build and format resumes efficiently. Conversion Tool - Convert across 25 measurement categories. Review Share - A tool for sharing Book Reviews B.Ed Notes App - Helps you to organize your Notes based on subjects (Sticky Notes Version) Subject Guide - helps students discover curated resources, track module progress, and manage study notes — all offline. HTML Version Installable Version Conferences Alert - Helps get Alerts on upcoming Conferences relevant to Pedagogical Studies Browser OCR - a fully local FineReader-style tool that turns images and PDFs into editable text, searchable PDFs, DOCX, and Excel tables with batch processing, page reordering, and document comparison.​ Word XML File Merger - A program to merge two or more word XMLs to a single word XML that can be imported to Word ​ File Merger - combines 2 or more word/Excel/PowerPoint/PDF files to merge to a single word/Excel/PowerPoint/PDF file. Online Version , Installable Version ​ XML to BibTeX Converter - converts XML to BibTeX BibTeX to XML Converter - converts BibTeX to Word XML BibTeX Combiner - Combines BibTex Files ​ XML converter for Journal Articles - converter for journal articles ​ ResearchGate to ORCiD Publication Importer - A browser-based tool that parses, cleans, and packages your ResearchGate publications into a ready-to-upload BibTeX file for ORCID. TSTC Professional PDF Suite - A zero-setup, all-in-one PDF workspace with a conversational PDF Ninja assistant—merge, protect, convert, OCR, and more in one professional app. Installable Version​ Executable File Version B.Ed Students Assets and Resources Manager - Installable Version , Executable Version - B.Ed Students Assets and Resource Manager is a program developed in Python to help B.Ed students effectively organise their academic assets. Universal File Converter - Installable Version , Executable Version - An enterprise-grade, platform-independent file transformation ecosystem engineered to seamlessly convert between more than 3,800 format combinations across 172 unique file types Universal File Splitter - Installable Version , Executable Version - D edicated institutional document utility created as the exact counterpart and reverse companion to Universal File Merger . TSTC WebCraft - Installable Version , Executable Version - Dreamweaver equivalent software for webpage editing Titus Academic Document Manager - Installable Version , Executable Version - A general-purpose tool for indexing, organizing, searching, and deduplicating academic documents/files (images, text, PDFs, PowerPoint, Word). It emphasizes bulk file management, categorization by subject, and review of pending items​ TSTC Universal File Encryptor - Installable Version , Executable Version - provides a secure cryptographic engine for protecting sensitive files through password-based encryption and decryption, along with secure deletion capabilities TSTC QR Studio - Installable Version , Executable Version - Professional fully standalone desktop QR Code Generator & Tracker . Offline URL Shortner and QR Code Generator - Installable Version , Executable Version - The offline-first, zero-cost URL shortener and QR studio that redirects globally 24/7 via GitHub Pages with Short.io-grade city and device analytics Book Wishlist Architect - Installable Version , Executable Version - Book Wishlist Architect is a smart library catalog manager that features automated metadata fetching (via Title/ISBN), drag-and-drop CSV importing, location-based nearby bookstore and library searching, dynamic sorting and filtering tools, comprehensive keyboard shortcuts, and direct web shopping integrations, all packed within a portable, auto-configuring desktop application. TSTC RenameX - Installable Version , Executable Version - TSTC RenameX is a desktop-grade universal bulk file renamer combining 8 modular renaming engines, custom JavaScript rules, and live character-level visual diff previews. It guarantees safety through real-time collision detection and dry-run testing, offering direct in-place disk renaming, shell script export, and an interactive Sensei Rename Ninja Bot to guide users step by step. Titus Omini Sort Pro - Installable Version , Executable Version - Titus Omini Sort Pro is a 2-in-1 intelligent Folder and File sorter. Titus Skill Forge - Installable Version , Executable Version - complete studio for turning ordinary documents, standard operating procedures, prompts, or free-form descriptions into production-ready SKILL.md files. These files are designed to work consistently across the major AI agent platforms: Claude (both Code and Desktop), xAI Grok, ChatGPT Custom GPTs, Google Gemini, and Antigravity. Titus Zero-Server Android App Builder - Installable Version , Executable Version , APK Version - zero-server desktop and on-device Android app builder that packages live websites or offline HTML/CSS/JS bundles into standalone, locally signed Android APKs. Script to APK Builder - Installable Version , Executable Version , APK Version - Windows desktop tool that turns a single code or script file into a real Android .apk app you can install on your phone. APK2Script Studio - Installable Version , Executable Version , APK Version - APK2Script Studio converts any Android `.apk` into a single standalone working program file plus a double-clickable Windows `.exe` and DPI-safe `_Setup.exe` installer Educational Games Letter Shooting Game - A Game for Relaxation Make a number - A number-making game ​ Multiplication Quiz - Learn Multiplication Table Advanced NLP Analyser - Learn Parts of Speech ​ Food Chain - Learn Food Chain Word Building Game - Learn new Words Figure of Speech - Learn Figure of Speech CodeType Master (Online Version) , (Offline Version) , (Installable Version) - Improve Typing speed (gamified). □ Library Help Titus Library Assistant ✕ Welcome to Dr. Juhanon Mar Thoma Memorial Library! Ask about anything on our website: Library Staff OA Resources Web OPAC Syllabi Question Papers Dr. Joseph's Tools Timings Send Go to Top",
+  "content": "TSTC Digital Tool Finder with Dynamic Indexing Dr. Juhanon Mar Thoma Memorial Library ? Search Guide − Hide Filters Keyword / Boolean Reverse Search (Concept) Use Reverse Search to describe what you want to do in plain language Reset Copy Link Building live index from page... Live suggestions from this page: Advanced Search Operators (capitalize AND, OR, NOT, NEAR, N, W, ADJ, TO) Boolean: AND , OR , NOT , -term Phrase & Nesting: \"exact phrase\" , (A OR B) AND C Truncation: stem* , *suffix Wildcards: wom?n , colo#r , colo$r , \"a * tool\" Proximity: N5 / NEAR/5 (any order), W2 / ADJ2 (in order) Fuzzy / Slop: term~ , word~2 , \"a b\"~3 Fields & Subject: TI: , AB: , TIAB: , AU: , DE , SU: , site: , num: , [ti] Range: lo..hi , [lo TO hi] , num:1..10 Live examples generated from this page: Tools made by Dr. Joseph I Thomas Search & Discovery Tools Federated Search Tool – Explore open access repositories collectively Compare Results: Grok, Perplexity, You.com – Meta-Search Comparison Tool Search for Journal Articles – Targeted academic article finder DOI to Bibliography – Generate Bibliography for DOI of articles (supports multiple entries) DOI to Article - Find article by providing DOI ISBN to Book - Find the PDF of a book by providing ISBN Find Articles by ORCiD ID - View list of publications by providing ORCiD ID OrCiD Publication Checker - Checks whether ur publication in OrCiD is uploaded to Research Gate ​ Open Access Book Finder – Locate free scholarly books Subject Gateway – Navigate content by theme Search This Website – Easy Search Tool for site content Smart Research Alert System - Get Full-Text papers from various sources SDG Mapping Tool – Map your research topic, lesson plan, or text to the UN Sustainable Development Goals with academic papers, World Bank data, and suggested refinements. JADE (Journal Advisor for Education) - JADE (Journal Advisor for Education) is a free, standalone tool for pedagogical science scholars that uses a custom Term Frequency-Inverse Document Frequency semantic matching engine to recommend journals, articles, and books based on a user's research abstract without requiring API keys or paid AI services. Academic Tools SGPA & CGPA Calculator (B.Ed.) - Instantly compute semester-wise and cumulative scores for B.Ed. students. SGPA Calculator (B.Ed) - Instantly compute semester-wise and cumulative SGPA scores for B.Ed. students. CGPA Progress Dashboard (B.Ed.) - Visualize academic growth with a dynamic B.Ed. CGPA tracker. SGPA & CGPA Calculator (M.Ed.) - Calculate grades tailored to M.Ed. evaluation formats. CGPA Progress Dashboard (M.Ed.) - Monitor M.Ed. academic performance using an interactive progress chart. Stream-Based CGPA Calculator - Generate CGPA based on chosen B.Ed./M.Ed. specialization tracks. Educator Resources Sample Lesson Plan Generator – Auto-create structured Lesson Plans Shelf Locator – Organized Access to Educational Resources Subject Locator - Library Subject Locator MCQ Question Generator with Media and Bloom's Tagging - An AI-powered tool designed to generate MCQs based on Bloom’s Taxonomy. Paragraph Question Generator based on Bloom's Taxonomy - An AI-powered tool designed to generate Paragraph Questions based on Bloom’s Taxonomy PPT to Lesson Notes Converter - Upload any presentation file (.pptx, .ppt, .odp, .ppsx) and instantly generate structured lesson notes, Bloom's Taxonomy-aligned learning objectives, a question bank, and a full lesson plan. Works completely offline. CTET MockTest - Perform a CTET Mock Test for a Performance Evaluation and Self Appraisal - Installable Version , Executable Version , Online Version KTET MockTest - Perform a KTET Mock Test for a Performance Evaluation and Self Appraisal - Installable Version , Executable Version , Online Version Student Life Tools Deadline Reminder Tool – Stay ahead of submissions Home Library Manager (ver. 6.3) , (ver. 9.0) - A library management software for home libraries that works in Windows. v 9.0 - simple version, v 6.3 - advanced version . Simple Version (HTML) , Advanced Version (HTML) Bibliotheca - Personal Digital Library Software. Acid/Base Formulae and Ph Values - Identify Acids bases and Ph Values Serials Control Software for Home Libraries - This software is a library management system for cataloguing and tracking periodicals (journals, magazines). It enables batch entry of volumes, loan/return tracking with borrower records, and identifies missing issues in collections. Features include multi-user access with role-based security, advanced search capabilities, financial analytics, and CSV/HTML export functionality. Calculation Toolkit for Students - This toolkit is a multipurpose tool for various purposes in student life Advanced Calculation Toolkit for Students - a more advanced toolkit with export options APA and MLA Citation and Bibliography Generator Tool - Traditional generator with DOI Scanning Capabilities. Unzip and Use!! (Caution. : Can Contain Errors for generated contents) APA and MLA Citation 2 in 1 Tool - A 2-in-1 Tool that will help generate APA and MLA Citations and bibliography Education News - Live updates from various news sources on what is trending in Education now Education News (Quick Overview) : Only a brief overview will be provided. Fine Calculator – Automate library or fee calculations Fine Calculator (Malayalam Version) - Malayalam Version PDF to Audio Converter – Turn documents into listenable formats Study-Timer Tool - You can plan your studies with this timer. Pronunciation Companion - You can check out words and sentences on how to pronounce them in British and American Accent Books per Rack Per Paper - Instantly maps every book to B.Ed/M.Ed syllabus papers and physical rack locations for quick access and efficient library management. Literature Review Mapping Tool - This tool serves as a personal database where students can systematically log sources, with fields tailored to teacher education research. ArticleVault Pro ​ - ArticleVault Pro is a single-file HTML/JS tool which automatically or manually map each one to a course in the MGU B.Ed and M.Ed syllabus, then browse, search, and filter your library by program/semester — with in-browser attachment viewing and add/remove/replace controls, plus citation export and full JSON backup/restore, all persisted locally via localStorage. PedoPocket - This tool works as a personal curriculum reference notebook / study notes app focused on terms, definitions, theorists, methods, and concepts. It has both webversion, and as an installable program . Professional Tools CV Maker (Simple Version ) (Advanced Version) – Build and format resumes efficiently. Conversion Tool - Convert across 25 measurement categories. Review Share - A tool for sharing Book Reviews B.Ed Notes App - Helps you to organize your Notes based on subjects (Sticky Notes Version) Subject Guide - helps students discover curated resources, track module progress, and manage study notes — all offline. HTML Version Installable Version Conferences Alert - Helps get Alerts on upcoming Conferences relevant to Pedagogical Studies Browser OCR - a fully local FineReader-style tool that turns images and PDFs into editable text, searchable PDFs, DOCX, and Excel tables with batch processing, page reordering, and document comparison.​ Word XML File Merger - A program to merge two or more word XMLs to a single word XML that can be imported to Word ​ File Merger - combines 2 or more word/Excel/PowerPoint/PDF files to merge to a single word/Excel/PowerPoint/PDF file. Online Version , Installable Version ​ XML to BibTeX Converter - converts XML to BibTeX BibTeX to XML Converter - converts BibTeX to Word XML BibTeX Combiner - Combines BibTex Files ​ XML converter for Journal Articles - converter for journal articles ​ ResearchGate to ORCiD Publication Importer - A browser-based tool that parses, cleans, and packages your ResearchGate publications into a ready-to-upload BibTeX file for ORCID. TSTC Professional PDF Suite - A zero-setup, all-in-one PDF workspace with a conversational PDF Ninja assistant—merge, protect, convert, OCR, and more in one professional app. Installable Version​ Executable File Version B.Ed Students Assets and Resources Manager - Installable Version , Executable Version - B.Ed Students Assets and Resource Manager is a program developed in Python to help B.Ed students effectively organise their academic assets. Universal File Converter - Installable Version , Executable Version - An enterprise-grade, platform-independent file transformation ecosystem engineered to seamlessly convert between more than 3,800 format combinations across 172 unique file types Universal File Splitter - Installable Version , Executable Version - D edicated institutional document utility created as the exact counterpart and reverse companion to Universal File Merger . TSTC WebCraft - Installable Version , Executable Version - Dreamweaver equivalent software for webpage editing Titus Academic Document Manager - Installable Version , Executable Version - A general-purpose tool for indexing, organizing, searching, and deduplicating academic documents/files (images, text, PDFs, PowerPoint, Word). It emphasizes bulk file management, categorization by subject, and review of pending items​ TSTC Universal File Encryptor - Installable Version , Executable Version - provides a secure cryptographic engine for protecting sensitive files through password-based encryption and decryption, along with secure deletion capabilities TSTC QR Studio - Installable Version , Executable Version - Professional fully standalone desktop QR Code Generator & Tracker . Offline URL Shortner and QR Code Generator - Installable Version , Executable Version - The offline-first, zero-cost URL shortener and QR studio that redirects globally 24/7 via GitHub Pages with Short.io-grade city and device analytics Book Wishlist Architect - Installable Version , Executable Version - Book Wishlist Architect is a smart library catalog manager that features automated metadata fetching (via Title/ISBN), drag-and-drop CSV importing, location-based nearby bookstore and library searching, dynamic sorting and filtering tools, comprehensive keyboard shortcuts, and direct web shopping integrations, all packed within a portable, auto-configuring desktop application. TSTC RenameX - Installable Version , Executable Version - TSTC RenameX is a desktop-grade universal bulk file renamer combining 8 modular renaming engines, custom JavaScript rules, and live character-level visual diff previews. It guarantees safety through real-time collision detection and dry-run testing, offering direct in-place disk renaming, shell script export, and an interactive Sensei Rename Ninja Bot to guide users step by step. Titus Omini Sort Pro - Installable Version , Executable Version - Titus Omini Sort Pro is a 2-in-1 intelligent Folder and File sorter. Titus Skill Forge - Installable Version , Executable Version - complete studio for turning ordinary documents, standard operating procedures, prompts, or free-form descriptions into production-ready SKILL.md files. These files are designed to work consistently across the major AI agent platforms: Claude (both Code and Desktop), xAI Grok, ChatGPT Custom GPTs, Google Gemini, and Antigravity. Titus Zero-Server Android App Builder - Installable Version , Executable Version , APK Version - zero-server desktop and on-device Android app builder that packages live websites or offline HTML/CSS/JS bundles into standalone, locally signed Android APKs. Script to APK Builder - Installable Version , Executable Version , APK Version - Windows desktop tool that turns a single code or script file into a real Android .apk app you can install on your phone. APK2Script Studio - Installable Version , Executable Version , APK Version - APK2Script Studio converts any Android `.apk` into a single standalone working program file plus a double-clickable Windows `.exe` and DPI-safe `_Setup.exe` installer Educational Games Letter Shooting Game - A Game for Relaxation Make a number - A number-making game ​ Multiplication Quiz - Learn Multiplication Table Advanced NLP Analyser - Learn Parts of Speech ​ Food Chain - Learn Food Chain Word Building Game - Learn new Words Figure of Speech - Learn Figure of Speech CodeType Master (Online Version) , (Offline Version) , (Installable Version) - Improve Typing speed (gamified). Chat with Me Go to Top",
   "links": [
    "https://tituslibrary.weebly.com/",
    "https://tituslibrary.weebly.com/abf.html",
@@ -3151,16 +3247,18 @@
    "https://tituslibrary.weebly.com/uploads/2/0/1/1/20110073/pedagogy_conferences_alert.zip": "Conferences Alert",
    "https://tituslibrary.weebly.com/uploads/2/0/1/1/20110073/browser-ocr-pro.zip": "Browser OCR",
    "https://20110073-643541451637140122.preview.editmysite.com/uploads/2/0/1/1/20110073/codetypemaster-offline.rar": "(Offline Version)",
-   "https://20110073-643541451637140122.preview.editmysite.com/uploads/2/0/1/1/20110073/codetypemaster_setup.exe": "(Installable Version)"
+   "https://20110073-643541451637140122.preview.editmysite.com/uploads/2/0/1/1/20110073/codetypemaster_setup.exe": "(Installable Version)",
+   "http://wa.me/9496177148": "9496177148",
+   "https://t.me/josephithomas": "Chat with Me"
   },
-  "hash": "eb9759c320757c3f2b2446d72d6a5360c13fbed6c6ad7ad19c9035d6e580d1d1",
+  "hash": "9e14250059fba1aa99323338f726b9ddb3697859c8aaf38dd4ddefb0399e9be5",
   "etag": null,
-  "modified": "Wed, 30 Dec 2026 09:14:53 GMT",
+  "modified": "Wed, 30 Dec 2026 18:57:27 GMT",
   "missing": 0
  },
  "https://tituslibrary.weebly.com/mult.html": {
   "title": "Multiplication Table",
-  "content": "Multiplication Quiz Multiplication Quiz Loading... Submit Next → Score: 0/0 Press Enter to submit • Space for next question",
+  "content": "Multiplication Quiz Multiplication Quiz Loading... Submit Next → Score: 0/0 Press Enter to submit • Space for next question Chat with Me",
   "links": [
    "https://tituslibrary.weebly.com/",
    "https://tituslibrary.weebly.com/bed.html",
@@ -3174,10 +3272,13 @@
    "https://tituslibrary.weebly.com/syllabi.html",
    "https://tituslibrary.weebly.com/toolsmadebyme.html"
   ],
-  "resources": {},
-  "hash": "4b06b2fc69063e263f50a0fba259b9d06607c8fc29070bb278baa353a2e569e3",
+  "resources": {
+   "http://wa.me/9496177148": "9496177148",
+   "https://t.me/josephithomas": "Chat with Me"
+  },
+  "hash": "9b735514651cf061499d3ecd0b6e11f9b6fce3a9812ff6781f4995e93432b3d0",
   "etag": null,
-  "modified": "Wed, 30 Dec 2026 09:14:53 GMT",
+  "modified": null,
   "missing": 0
  },
  "https://tituslibrary.weebly.com/contact-us.html": {
@@ -3203,12 +3304,12 @@
   },
   "hash": "03de685677be8a28da8efa62e263da2e461357ebd09a10af568b0771af78d6c9",
   "etag": null,
-  "modified": "Wed, 30 Dec 2026 09:14:54 GMT",
+  "modified": "Wed, 30 Dec 2026 18:57:29 GMT",
   "missing": 0
  },
  "https://tituslibrary.weebly.com/xmlconverter4articles.html": {
   "title": "XML Converter for journal articles",
-  "content": "CSV Citation to Word XML Converter CSV Citation to Word XML Converter Upload a CSV file with rows in the format: \"Year\",\"Authors (Year). Title. Journal, Volume(Issue), Pages.\" The program parses journal article citations and converts them to Word XML. Convert to Word XML Clear Download XML",
+  "content": "CSV Citation to Word XML Converter CSV Citation to Word XML Converter Upload a CSV file with rows in the format: \"Year\",\"Authors (Year). Title. Journal, Volume(Issue), Pages.\" The program parses journal article citations and converts them to Word XML. Convert to Word XML Clear Download XML Chat with Me",
   "links": [
    "https://tituslibrary.weebly.com/",
    "https://tituslibrary.weebly.com/bed.html",
@@ -3222,15 +3323,18 @@
    "https://tituslibrary.weebly.com/syllabi.html",
    "https://tituslibrary.weebly.com/toolsmadebyme.html"
   ],
-  "resources": {},
-  "hash": "fbc75663071cf587c52099d45d0fcbeb0f87bc139b165463e3aa4c413e5eb68d",
+  "resources": {
+   "http://wa.me/9496177148": "9496177148",
+   "https://t.me/josephithomas": "Chat with Me"
+  },
+  "hash": "8bd939bf79daa6f3a61a94adf13e2c074c5c3c21d5cbdea7a637a0163fe2f14f",
   "etag": null,
-  "modified": "Wed, 30 Dec 2026 09:14:54 GMT",
+  "modified": "Wed, 30 Dec 2026 18:57:29 GMT",
   "missing": 0
  },
  "https://tituslibrary.weebly.com/pronunciation.html": {
   "title": "English Pronunciation Companion",
-  "content": "British & American Pronunciation Tool Pronunciation Master Discover British & American pronunciations with audio Enter Word Upload PDF Get Pronunciation PDF Click to upload PDF or drag and drop Maximum file size: 10MB Processing PDF... Clear PDF Click on any word to hear its pronunciation",
+  "content": "British & American Pronunciation Tool Pronunciation Master Discover British & American pronunciations with audio Enter Word Upload PDF Get Pronunciation PDF Click to upload PDF or drag and drop Maximum file size: 10MB Processing PDF... Clear PDF Click on any word to hear its pronunciation Chat with Me",
   "links": [
    "https://tituslibrary.weebly.com/",
    "https://tituslibrary.weebly.com/bed.html",
@@ -3244,15 +3348,18 @@
    "https://tituslibrary.weebly.com/syllabi.html",
    "https://tituslibrary.weebly.com/toolsmadebyme.html"
   ],
-  "resources": {},
-  "hash": "b918f9ac5566b4fa6c5e1b7d2546f16d2a9e0de4faa125a261f3851aedab3df7",
+  "resources": {
+   "http://wa.me/9496177148": "9496177148",
+   "https://t.me/josephithomas": "Chat with Me"
+  },
+  "hash": "96300f4ab787bb7cf940d263ad2301292e3bd1a22a691f327d880727496caaa6",
   "etag": null,
-  "modified": "Wed, 30 Dec 2026 09:14:54 GMT",
+  "modified": null,
   "missing": 0
  },
  "https://tituslibrary.weebly.com/opv.html": {
   "title": "ORCiD Publication Viewer",
-  "content": "Publication Viewer — ORCID & PubMed Publication Viewer ORCID & PubMed → BibTeX / XML / CSV ☀ Stats ? Help ORCID PubMed Search + Bulk import (multiple ORCIDs) Import all Year Type Sort Year ↓ Year ↑ Title A–Z Title Z–A Citations ↓ Keyword Publications Statistics Select all Clear Export selection: XML BibTeX CSV Download XML Download BibTeX Download CSV APA Vancouver Chicago Copy citations Show 10 25 50 75 100 All per page How to use Publication Viewer × Fetch, filter, enrich, and export academic publications from ORCID or PubMed. S Searching for publications › Use the main search bar to load publications from two sources: ORCID — enter a valid ORCID iD in the format 0000-0001-2345-6789 . Select ORCID in the source dropdown first. PubMed — enter an author name such as Smith J . Select PubMed in the source dropdown. ORCID returns all registered works for that researcher. PubMed searches up to 100 results by author name. B Bulk ORCID import › Click Bulk import (multiple ORCIDs) beneath the search bar to reveal a text area. Paste one ORCID iD per line. Click Import all to fetch and merge all results into a single deduplicated list. Only valid ORCID-format IDs are processed — invalid lines are silently skipped. F Filtering & sorting › Year — filter to a single publication year. Type — filter by work type. Sort — choose year, title, or citations order. Keyword — live text search across title, journal, and authors. All filters stack. E CrossRef enrichment › Enrichment fills gaps by querying CrossRef using the publication's DOI. Enriched fields: full author names, journal, volume, issue, pages, citation count, and abstract. Only works for publications that have a DOI. ↓ Exporting files › XML — Microsoft Word bibliography XML. BibTeX — for LaTeX, Zotero, Mendeley. CSV — spreadsheet-friendly export. Data is fetched live from ORCID, PubMed, and CrossRef public APIs. No data is stored or sent anywhere else. Formatted citation × APA Vancouver Chicago Copy to clipboard NB: In case of any field is missed in output you can manually add via importing the XML File to 'Manage Sources' in Reference Section of MS Word.",
+  "content": "Publication Viewer — ORCID & PubMed Publication Viewer ORCID & PubMed → BibTeX / XML / CSV ☀ Stats ? Help ORCID PubMed Search + Bulk import (multiple ORCIDs) Import all Year Type Sort Year ↓ Year ↑ Title A–Z Title Z–A Citations ↓ Keyword Publications Statistics Select all Clear Export selection: XML BibTeX CSV Download XML Download BibTeX Download CSV APA Vancouver Chicago Copy citations Show 10 25 50 75 100 All per page How to use Publication Viewer × Fetch, filter, enrich, and export academic publications from ORCID or PubMed. S Searching for publications › Use the main search bar to load publications from two sources: ORCID — enter a valid ORCID iD in the format 0000-0001-2345-6789 . Select ORCID in the source dropdown first. PubMed — enter an author name such as Smith J . Select PubMed in the source dropdown. ORCID returns all registered works for that researcher. PubMed searches up to 100 results by author name. B Bulk ORCID import › Click Bulk import (multiple ORCIDs) beneath the search bar to reveal a text area. Paste one ORCID iD per line. Click Import all to fetch and merge all results into a single deduplicated list. Only valid ORCID-format IDs are processed — invalid lines are silently skipped. F Filtering & sorting › Year — filter to a single publication year. Type — filter by work type. Sort — choose year, title, or citations order. Keyword — live text search across title, journal, and authors. All filters stack. E CrossRef enrichment › Enrichment fills gaps by querying CrossRef using the publication's DOI. Enriched fields: full author names, journal, volume, issue, pages, citation count, and abstract. Only works for publications that have a DOI. ↓ Exporting files › XML — Microsoft Word bibliography XML. BibTeX — for LaTeX, Zotero, Mendeley. CSV — spreadsheet-friendly export. Data is fetched live from ORCID, PubMed, and CrossRef public APIs. No data is stored or sent anywhere else. Formatted citation × APA Vancouver Chicago Copy to clipboard NB: In case of any field is missed in output you can manually add via importing the XML File to 'Manage Sources' in Reference Section of MS Word. Chat with Me",
   "links": [
    "https://tituslibrary.weebly.com/",
    "https://tituslibrary.weebly.com/bed.html",
@@ -3266,15 +3373,18 @@
    "https://tituslibrary.weebly.com/syllabi.html",
    "https://tituslibrary.weebly.com/toolsmadebyme.html"
   ],
-  "resources": {},
-  "hash": "7a834bab628069fca140b49eb52c9975ef4161e92d3194f5bd7e823100e1b293",
+  "resources": {
+   "http://wa.me/9496177148": "9496177148",
+   "https://t.me/josephithomas": "Chat with Me"
+  },
+  "hash": "9a64b94d3d660bb7d0c621b3959f61f2aa5bfdc7cf41d75f80fa359fd0ab5dfa",
   "etag": null,
-  "modified": "Wed, 30 Dec 2026 09:14:55 GMT",
+  "modified": null,
   "missing": 0
  },
  "https://tituslibrary.weebly.com/phd-course-work.html": {
   "title": "Ph.D Course-Work",
-  "content": "Ph.D Course 2026 1. Research Methodology 2. Theory and Concept of Education 3. Research and Publication Ethics ​ To Access any one in the list press alt+(number) 1. Tools for Researchers 2. FAQ 3. Subject Gateway 4. Databases 5. Audiobooks 6. Videobooks 7. Search for Articles 8. AI Tools for Education 9. Electronic Theses and Dissertations",
+  "content": "Ph.D Course 2026 1. Research Methodology 2. Theory and Concept of Education 3. Research and Publication Ethics ​ To Access any one in the list press alt+(number) 1. Tools for Researchers 2. FAQ 3. Subject Gateway 4. Databases 5. Audiobooks 6. Videobooks 7. Search for Articles 8. AI Tools for Education 9. Electronic Theses and Dissertations Chat with Me",
   "links": [
    "https://tituslibrary.weebly.com/",
    "https://tituslibrary.weebly.com/aitoolsforeducators.html",
@@ -3300,16 +3410,18 @@
   "resources": {
    "https://tituslibrary.weebly.com/uploads/2/0/1/1/20110073/research_methodology_2026.pdf": "Research Methodology",
    "https://tituslibrary.weebly.com/uploads/2/0/1/1/20110073/theory_and_concept_-_education_2026.pdf": "Theory and Concept of Education",
-   "https://tituslibrary.weebly.com/uploads/2/0/1/1/20110073/research_and_publication_ethics_2026.pdf": "Research and Publication Ethics"
+   "https://tituslibrary.weebly.com/uploads/2/0/1/1/20110073/research_and_publication_ethics_2026.pdf": "Research and Publication Ethics",
+   "http://wa.me/9496177148": "9496177148",
+   "https://t.me/josephithomas": "Chat with Me"
   },
-  "hash": "7c6a04d47c2924b0f710f8f6d84203ff96b8da14902ecc380ea1174cbf5a8206",
+  "hash": "e613e4fb14e9e60891ad7377c7c261180fe3e7ef675d58fbac2490696e51a8bf",
   "etag": null,
-  "modified": "Wed, 30 Dec 2026 09:14:55 GMT",
+  "modified": "Wed, 30 Dec 2026 18:57:31 GMT",
   "missing": 0
  },
  "https://tituslibrary.weebly.com/qov.html": {
   "title": "Quick overview of news",
-  "content": "Titus II Teachers College - B.Ed News (Google News) Titus II Teachers College B.Ed Subject News from Google News Commerce • English • Mathematics • Natural Science • Physical Science • Social Science All Commerce English Mathematics Natural Science Physical Science Social Science Refresh Ready Latest Stories Loading news from Google News...",
+  "content": "Titus II Teachers College - B.Ed News (Google News) Titus II Teachers College B.Ed Subject News from Google News Commerce • English • Mathematics • Natural Science • Physical Science • Social Science All Commerce English Mathematics Natural Science Physical Science Social Science Refresh Ready Latest Stories Loading news from Google News... Chat with Me",
   "links": [
    "https://tituslibrary.weebly.com/",
    "https://tituslibrary.weebly.com/bed.html",
@@ -3323,15 +3435,18 @@
    "https://tituslibrary.weebly.com/syllabi.html",
    "https://tituslibrary.weebly.com/toolsmadebyme.html"
   ],
-  "resources": {},
-  "hash": "ae57b53c9110e41fb376b4aca392e741ac6d74a82075bff3e1b98369e3e0c2b9",
+  "resources": {
+   "http://wa.me/9496177148": "9496177148",
+   "https://t.me/josephithomas": "Chat with Me"
+  },
+  "hash": "3c211206c985a11a31f8672348087b0f872b77a78d660c1957c8552066c09b19",
   "etag": null,
-  "modified": "Wed, 30 Dec 2026 09:14:56 GMT",
+  "modified": null,
   "missing": 0
  },
  "https://tituslibrary.weebly.com/pdf2audio.html": {
   "title": "PDF to Audio Converter",
-  "content": "□ PDF to Audio Reader Select Voice: □ Speech Speed: 1.0x Convert & Play Pause Resume Stop NB: This Program will work best in Explorer, and Edge.",
+  "content": "□ PDF to Audio Reader Select Voice: □ Speech Speed: 1.0x Convert & Play Pause Resume Stop NB: This Program will work best in Explorer, and Edge. Chat with Me",
   "links": [
    "https://tituslibrary.weebly.com/",
    "https://tituslibrary.weebly.com/bed.html",
@@ -3345,15 +3460,18 @@
    "https://tituslibrary.weebly.com/syllabi.html",
    "https://tituslibrary.weebly.com/toolsmadebyme.html"
   ],
-  "resources": {},
-  "hash": "b560398f22bfa5625dd8a2d45b5b17ca92e1818da3cf8fb7a17ed4b53f345130",
+  "resources": {
+   "http://wa.me/9496177148": "9496177148",
+   "https://t.me/josephithomas": "Chat with Me"
+  },
+  "hash": "8ca01ea71dc0aea89fd8321307ed84f28e216bc45b9dae66c3eb80ed810b69d6",
   "etag": null,
-  "modified": "Wed, 30 Dec 2026 09:14:56 GMT",
+  "modified": "Wed, 30 Dec 2026 18:57:33 GMT",
   "missing": 0
  },
  "https://tituslibrary.weebly.com/fm.html": {
   "title": "File Merger",
-  "content": "Merge Tool Merge Tool runs entirely in your browser — nothing uploaded Excel Word PowerPoint PDF HTML Merge Excel workbooks Choose 2 or more spreadsheet files (.xlsx, .xls, .csv, .ods, .tsv). Sheets are copied into one workbook, or rows are stacked. Extra tools: preview, rename, dedupe, CSV export. Click to choose files or drag them here .xlsx · .xls · .csv · .ods · .tsv One sheet per file Stack rows into one sheet Remove duplicate rows (stack mode) Password (protect): Output name: Merge files Preview Export CSV Clear merged.xlsx is ready Download Recent merges Merge Word documents Merge 2+ documents, or watermark existing ones. Supports .docx, .doc, .rtf, .odt, .txt, .html. Text + image watermarks (merge or Watermark each → ZIP for batch). Output is Word-compatible .docx. Legacy .doc is best-effort text extraction. Click to choose files or drag them here .docx · .doc · .rtf · .odt · .txt · .html Page break between documents Watermark text: Watermark image: Password (protect): Output name: Merge files Watermark each Export HTML Clear merged.docx is ready Download Recent merges Merge PowerPoint presentations Choose 2 or more presentations. Modern .pptx / .ppsx are fully supported (slides + media). Legacy binary .ppt / .pps and OpenDocument .odp have limited / experimental support — convert them to .pptx in PowerPoint or LibreOffice for reliable results. Click to choose files or drag them here .pptx · .ppsx · .ppt · .pps · .odp Slide ranges (optional): Password (protect): Output name: Note: Full slide fidelity (layouts, animations, masters) requires .pptx/.ppsx. Legacy .ppt/.pps and .odp are accepted but may produce incomplete results or fall back to conversion advice. Merge files Slide info Clear merged.pptx is ready Download Recent merges Merge PDFs Merge 2+ PDFs, or process existing files one-by-one. Watermark each / Protect each work on 1 or many files (batch → ZIP). Options: page ranges, rotation, text + image watermarks, password encryption, metadata. Click to choose files or drag them here .pdf Page ranges (optional): Rotate pages: None 90° clockwise 180° 270° clockwise Watermark text: Watermark image: Password (protect): Title: Author: Output name: Merge files Watermark each Protect each Page info Clear merged.pdf is ready Download Recent merges Merge HTML documents Merge 2+ HTML files (.html, .htm, .xhtml, .shtml, .xhtm). Bodies are combined into one document. Options: separator, extract styles, title, and password-protected ZIP output. Click to choose files or drag them here .html · .htm · .xhtml · .shtml · .xhtm Horizontal rule between documents Collect & merge <style> blocks Use only <body> content when present Page title: Password (protect): Output name: Merge files Preview Clear merged.html is ready Download Recent merges",
+  "content": "Merge Tool Merge Tool runs entirely in your browser — nothing uploaded Excel Word PowerPoint PDF HTML Merge Excel workbooks Choose 2 or more spreadsheet files (.xlsx, .xls, .csv, .ods, .tsv). Sheets are copied into one workbook, or rows are stacked. Extra tools: preview, rename, dedupe, CSV export. Click to choose files or drag them here .xlsx · .xls · .csv · .ods · .tsv One sheet per file Stack rows into one sheet Remove duplicate rows (stack mode) Password (protect): Output name: Merge files Preview Export CSV Clear merged.xlsx is ready Download Recent merges Merge Word documents Merge 2+ documents, or watermark existing ones. Supports .docx, .doc, .rtf, .odt, .txt, .html. Text + image watermarks (merge or Watermark each → ZIP for batch). Output is Word-compatible .docx. Legacy .doc is best-effort text extraction. Click to choose files or drag them here .docx · .doc · .rtf · .odt · .txt · .html Page break between documents Watermark text: Watermark image: Password (protect): Output name: Merge files Watermark each Export HTML Clear merged.docx is ready Download Recent merges Merge PowerPoint presentations Choose 2 or more presentations. Modern .pptx / .ppsx are fully supported (slides + media). Legacy binary .ppt / .pps and OpenDocument .odp have limited / experimental support — convert them to .pptx in PowerPoint or LibreOffice for reliable results. Click to choose files or drag them here .pptx · .ppsx · .ppt · .pps · .odp Slide ranges (optional): Password (protect): Output name: Note: Full slide fidelity (layouts, animations, masters) requires .pptx/.ppsx. Legacy .ppt/.pps and .odp are accepted but may produce incomplete results or fall back to conversion advice. Merge files Slide info Clear merged.pptx is ready Download Recent merges Merge PDFs Merge 2+ PDFs, or process existing files one-by-one. Watermark each / Protect each work on 1 or many files (batch → ZIP). Options: page ranges, rotation, text + image watermarks, password encryption, metadata. Click to choose files or drag them here .pdf Page ranges (optional): Rotate pages: None 90° clockwise 180° 270° clockwise Watermark text: Watermark image: Password (protect): Title: Author: Output name: Merge files Watermark each Protect each Page info Clear merged.pdf is ready Download Recent merges Merge HTML documents Merge 2+ HTML files (.html, .htm, .xhtml, .shtml, .xhtm). Bodies are combined into one document. Options: separator, extract styles, title, and password-protected ZIP output. Click to choose files or drag them here .html · .htm · .xhtml · .shtml · .xhtm Horizontal rule between documents Collect & merge <style> blocks Use only <body> content when present Page title: Password (protect): Output name: Merge files Preview Clear merged.html is ready Download Recent merges Chat with Me",
   "links": [
    "https://tituslibrary.weebly.com/",
    "https://tituslibrary.weebly.com/bed.html",
@@ -3367,10 +3485,13 @@
    "https://tituslibrary.weebly.com/syllabi.html",
    "https://tituslibrary.weebly.com/toolsmadebyme.html"
   ],
-  "resources": {},
-  "hash": "9c3ca4be4e23248071e39ec0bf43127297896931b78afd0831d652faa0adbcb7",
+  "resources": {
+   "http://wa.me/9496177148": "9496177148",
+   "https://t.me/josephithomas": "Chat with Me"
+  },
+  "hash": "80057e88f311c809600071c301cc00467dfa07c9e28ec1ab9565e2769cd76ad5",
   "etag": null,
-  "modified": "Wed, 30 Dec 2026 09:14:57 GMT",
+  "modified": "Wed, 30 Dec 2026 18:57:33 GMT",
   "missing": 0
  },
  "https://tituslibrary.weebly.com/videobooks.html": {
@@ -3404,12 +3525,12 @@
   },
   "hash": "a8b8c2ed6189639411af186bb11eb8bfb5f45265203d6063760220d3747cec86",
   "etag": null,
-  "modified": "Wed, 30 Dec 2026 09:14:57 GMT",
+  "modified": "Wed, 30 Dec 2026 18:57:34 GMT",
   "missing": 0
  },
  "https://tituslibrary.weebly.com/bookfinder.html": {
   "title": "Book Search",
-  "content": "Open Access Book Finder Open Access Book Finder Search 300+ platforms for free books, papers, and educational resources API Keys (Optional for DOI Searches) Emerald API Key: ScienceDirect API Key: Obtain keys from Emerald and ScienceDirect . Search Saved Items Examples: 9780140707137 (ISBN) • 10.1000/example (DOI) • quantum physics (keywords) Category Digital Libraries Academic Books Literature Preprints Publishers Education Textbooks Repositories Regional Government Subject Area Computer Science Medicine Physics Mathematics Social Sciences Humanities Business Engineering Arts Law Language All Languages English Spanish French German Chinese Japanese Russian Search All Platforms Save This Search Clear Filters Toggle Infinite Scroll Enter a search term above to find open access resources across 300+ platforms Download Logs Your Saved Items Favorites Saved Searches No favorite platforms saved yet. Click the star icon on any platform to add it to favorites. No saved searches yet. Click \"Save This Search\" to save your search queries.",
+  "content": "Open Access Book Finder Open Access Book Finder Search 300+ platforms for free books, papers, and educational resources API Keys (Optional for DOI Searches) Emerald API Key: ScienceDirect API Key: Obtain keys from Emerald and ScienceDirect . Search Saved Items Examples: 9780140707137 (ISBN) • 10.1000/example (DOI) • quantum physics (keywords) Category Digital Libraries Academic Books Literature Preprints Publishers Education Textbooks Repositories Regional Government Subject Area Computer Science Medicine Physics Mathematics Social Sciences Humanities Business Engineering Arts Law Language All Languages English Spanish French German Chinese Japanese Russian Search All Platforms Save This Search Clear Filters Toggle Infinite Scroll Enter a search term above to find open access resources across 300+ platforms Download Logs Your Saved Items Favorites Saved Searches No favorite platforms saved yet. Click the star icon on any platform to add it to favorites. No saved searches yet. Click \"Save This Search\" to save your search queries. Chat with Me",
   "links": [
    "https://tituslibrary.weebly.com/",
    "https://tituslibrary.weebly.com/bed.html",
@@ -3425,16 +3546,18 @@
   ],
   "resources": {
    "https://www.emerald.com/insight/site-policies/developer": "Emerald",
-   "https://dev.elsevier.com/": "ScienceDirect"
+   "https://dev.elsevier.com/": "ScienceDirect",
+   "http://wa.me/9496177148": "9496177148",
+   "https://t.me/josephithomas": "Chat with Me"
   },
-  "hash": "fd8b2a11b5176178b19959991d7d18d7e82ba4511d19dfe064c09d1a88a75117",
+  "hash": "3039f99bf80476e353818505bc6f0d8054b55d353e8b1b623ba88bc81beadfcb",
   "etag": null,
-  "modified": "Wed, 30 Dec 2026 09:14:57 GMT",
+  "modified": null,
   "missing": 0
  },
  "https://tituslibrary.weebly.com/conversiontool": {
   "title": "Conversion Tool",
-  "content": "Advanced Unit Converter Advanced Unit Converter Category: Value: From Unit: To Unit: Convert Result: Unit Management Add Custom Unit Manage Units Currency Rates Add Custom Unit Category: Unit Name: Symbol: Description: Conversion Factor: Factor to convert to base unit (e.g., 1000 for km to m) Add Unit Manage Custom Units Category: Name Symbol Factor Description Actions Manage Currency Exchange Rates Base currency: USD Rates are relative to the base currency (1 USD = X [currency]) Currency Code Exchange Rate Actions Fetch Latest Rates Save Rates Reset to Default",
+  "content": "Advanced Unit Converter Advanced Unit Converter Category: Value: From Unit: To Unit: Convert Result: Unit Management Add Custom Unit Manage Units Currency Rates Add Custom Unit Category: Unit Name: Symbol: Description: Conversion Factor: Factor to convert to base unit (e.g., 1000 for km to m) Add Unit Manage Custom Units Category: Name Symbol Factor Description Actions Manage Currency Exchange Rates Base currency: USD Rates are relative to the base currency (1 USD = X [currency]) Currency Code Exchange Rate Actions Fetch Latest Rates Save Rates Reset to Default Chat with Me",
   "links": [
    "https://tituslibrary.weebly.com/",
    "https://tituslibrary.weebly.com/bed.html",
@@ -3448,15 +3571,18 @@
    "https://tituslibrary.weebly.com/syllabi.html",
    "https://tituslibrary.weebly.com/toolsmadebyme.html"
   ],
-  "resources": {},
-  "hash": "0d45cb1ba6ebbffac604e7fe8da1ee765675f855c152eaaccd35d1a9db3d21d6",
+  "resources": {
+   "http://wa.me/9496177148": "9496177148",
+   "https://t.me/josephithomas": "Chat with Me"
+  },
+  "hash": "5433d596217a0a90fa86af96067225bc3c9dc7f43bac32872e66d535dbc68600",
   "etag": null,
-  "modified": "Wed, 30 Dec 2026 09:14:32 GMT",
+  "modified": "Wed, 30 Dec 2026 18:57:35 GMT",
   "missing": 0
  },
  "https://tituslibrary.weebly.com/doi2article": {
   "title": "DOI to Article",
-  "content": "Enhanced DOI PDF Fetcher v5 — Robust Open Access PDFs & BibTeX Enhanced DOI PDF Fetcher v5 Reliable multi-source open-access PDFs + BibTeX for researchers Enter DOIs (one per line) or upload a .txt / .csv file. Supports regular DOIs, arXiv IDs, bioRxiv/medRxiv, and SSRN. Upload DOI list (.txt or .csv) Legal notice: This tool only queries public open-access discovery services and returns legal open-access versions when available. It does not bypass paywalls. Please respect publisher terms, institutional policies, and copyright law. Sources used (in priority order): Crossref → arXiv / bioRxiv / medRxiv / SSRN → Europe PMC → PubMed Central → Unpaywall → OpenAlex → Semantic Scholar → CORE → OpenAIRE → Digital Commons → Publisher OA endpoints (BMC/SpringerOpen, PLOS, MDPI, Wiley OA, Frontiers) → manual fallback links. Automatically download found PDFs Contact email (for Unpaywall / NCBI polite pool): Unpaywall requires a real email. Without it, that source is skipped. Not stored on any server — only sent to Unpaywall/NCBI as they request. Library proxy prefix (optional): Fetch PDFs Download All (ZIP) Download BibTeX Download RIS Download CSV report Clear Results BibTeX References No references yet. Fetch some DOIs to see BibTeX entries here.",
+  "content": "Enhanced DOI PDF Fetcher v5 — Robust Open Access PDFs & BibTeX Enhanced DOI PDF Fetcher v5 Reliable multi-source open-access PDFs + BibTeX for researchers Enter DOIs (one per line) or upload a .txt / .csv file. Supports regular DOIs, arXiv IDs, bioRxiv/medRxiv, and SSRN. Upload DOI list (.txt or .csv) Legal notice: This tool only queries public open-access discovery services and returns legal open-access versions when available. It does not bypass paywalls. Please respect publisher terms, institutional policies, and copyright law. Sources used (in priority order): Crossref → arXiv / bioRxiv / medRxiv / SSRN → Europe PMC → PubMed Central → Unpaywall → OpenAlex → Semantic Scholar → CORE → OpenAIRE → Digital Commons → Publisher OA endpoints (BMC/SpringerOpen, PLOS, MDPI, Wiley OA, Frontiers) → manual fallback links. Automatically download found PDFs Contact email (for Unpaywall / NCBI polite pool): Unpaywall requires a real email. Without it, that source is skipped. Not stored on any server — only sent to Unpaywall/NCBI as they request. Library proxy prefix (optional): Fetch PDFs Download All (ZIP) Download BibTeX Download RIS Download CSV report Clear Results BibTeX References No references yet. Fetch some DOIs to see BibTeX entries here. Chat with Me",
   "links": [
    "https://tituslibrary.weebly.com/",
    "https://tituslibrary.weebly.com/bed.html",
@@ -3470,15 +3596,18 @@
    "https://tituslibrary.weebly.com/syllabi.html",
    "https://tituslibrary.weebly.com/toolsmadebyme.html"
   ],
-  "resources": {},
-  "hash": "99ff0a61ac9b1296e0d94d24352cf898362b406b042e3a72e19921dddd91a5db",
+  "resources": {
+   "http://wa.me/9496177148": "9496177148",
+   "https://t.me/josephithomas": "Chat with Me"
+  },
+  "hash": "f2fcf4df83d5d1a6e846567f04adb35e23c3a499ac26f8734ebfe16a9e566586",
   "etag": null,
-  "modified": "Wed, 30 Dec 2026 09:14:50 GMT",
+  "modified": "Wed, 30 Dec 2026 18:57:36 GMT",
   "missing": 0
  },
  "https://tituslibrary.weebly.com/finemal": {
   "title": "Fine Calculator (Malayalam Version)",
-  "content": "ലൈബ്രറി പിഴ കാൽക്കുലേറ്റർ ലൈബ്രറി പിഴ കാൽക്കുലേറ്റർ കടം വാങ്ങിയ പുസ്തകങ്ങളുടെ എണ്ണം: കടം വാങ്ങിയ പുസ്തകങ്ങളുടെ എണ്ണം നൽകുക (കുറഞ്ഞത് 1). ഒരു ദിവസത്തെ ഒരു പുസ്തകത്തിന്റെ പിഴ (രൂപ): പിഴ തുക നൽകുക (സ്ഥിരസ്ഥിതി 1 രൂപ). നൽകിയ തീയതി: dd/mm/yyyy ക്ലിക്ക് ചെയ്ത് ഡേറ്റ് പിക്കർ തുറക്കുക - dd/mm/yyyy ഫോർമാറ്റിൽ പ്രദർശിപ്പിക്കും തിരികെ നൽകേണ്ട തീയതി (സ്വയം കണക്കാക്കിയത്): തിരികെ നൽകിയ തീയതി: dd/mm/yyyy ക്ലിക്ക് ചെയ്ത് ഡേറ്റ് പിക്കർ തുറക്കുക - dd/mm/yyyy ഫോർമാറ്റിൽ പ്രദർശിപ്പിക്കും പിഴ കണക്കാക്കുക ഫോം മായ്ക്കുക വാട്സാപ്പ് നമ്പർ (രാജ്യ കോഡ് സഹിതം): ഫോർമാറ്റ്: +രാജ്യകോഡ് പിന്നാലെ നമ്പർ (ഉദാ: +911234567890). വാട്സാപ്പിലേക്ക് പിഴ അയക്കുക Disclaimer | അവകാശവിമുക്തി This Fine Calculator is provided for informational purposes only. While every effort has been made to ensure accuracy, the results generated are estimates and may not reflect the official fines or policies of the institution. Users are advised to verify final amounts and due dates with the library. The developers and hosting institution are not liable for any discrepancies, losses, or actions taken based on the calculator’s output. ഈ ഫൈൻ കാൽക്കുലേറ്റർ വെബ്സൈറ്റിൽ ലഭ്യമാക്കുന്നത് വെറും വിവരങ്ങൾക്കായാണ്. കണക്കുകൾ ശരിയാക്കാൻ എല്ലാ ശ്രമങ്ങളും നടത്തിയിട്ടുണ്ടെങ്കിലും, ഇതിൽ കാണുന്ന ഫൈനുകൾ സ്ഥാപനത്തിന്റെ ഔദ്യോഗിക നയങ്ങൾക്കോ കൃത്യമായ കണക്കുകളേക്കാളോ വ്യത്യസ്തമായിരിക്കാം. ഫൈനിന്റെ അന്തിമ തുകയും തീയതിയും സ്ഥിരീകഗരിക്കാൻ ഉപയോക്താക്കൾ ലൈബ്രറിയുമായി ബന്ധപ്പെടേണ്ടതാണ്. ഈ കാൽക്കുലേറ്ററിന്റെ ഉപയോഗത്തിൽ ഉണ്ടാകാവുന്ന തെറ്റുകൾക്കും നഷ്ടങ്ങൾക്കും ഡെവലപ്പർമാരും ഹോസ്റ്റിംഗ് സ്ഥാപനവും ഉത്തരവാദികളല്ല. കണക്കുകൂട്ടൽ ചരിത്രം ചരിത്രം മായ്ക്കുക",
+  "content": "ലൈബ്രറി പിഴ കാൽക്കുലേറ്റർ ലൈബ്രറി പിഴ കാൽക്കുലേറ്റർ കടം വാങ്ങിയ പുസ്തകങ്ങളുടെ എണ്ണം: കടം വാങ്ങിയ പുസ്തകങ്ങളുടെ എണ്ണം നൽകുക (കുറഞ്ഞത് 1). ഒരു ദിവസത്തെ ഒരു പുസ്തകത്തിന്റെ പിഴ (രൂപ): പിഴ തുക നൽകുക (സ്ഥിരസ്ഥിതി 1 രൂപ). നൽകിയ തീയതി: dd/mm/yyyy ക്ലിക്ക് ചെയ്ത് ഡേറ്റ് പിക്കർ തുറക്കുക - dd/mm/yyyy ഫോർമാറ്റിൽ പ്രദർശിപ്പിക്കും തിരികെ നൽകേണ്ട തീയതി (സ്വയം കണക്കാക്കിയത്): തിരികെ നൽകിയ തീയതി: dd/mm/yyyy ക്ലിക്ക് ചെയ്ത് ഡേറ്റ് പിക്കർ തുറക്കുക - dd/mm/yyyy ഫോർമാറ്റിൽ പ്രദർശിപ്പിക്കും പിഴ കണക്കാക്കുക ഫോം മായ്ക്കുക വാട്സാപ്പ് നമ്പർ (രാജ്യ കോഡ് സഹിതം): ഫോർമാറ്റ്: +രാജ്യകോഡ് പിന്നാലെ നമ്പർ (ഉദാ: +911234567890). വാട്സാപ്പിലേക്ക് പിഴ അയക്കുക Disclaimer | അവകാശവിമുക്തി This Fine Calculator is provided for informational purposes only. While every effort has been made to ensure accuracy, the results generated are estimates and may not reflect the official fines or policies of the institution. Users are advised to verify final amounts and due dates with the library. The developers and hosting institution are not liable for any discrepancies, losses, or actions taken based on the calculator’s output. ഈ ഫൈൻ കാൽക്കുലേറ്റർ വെബ്സൈറ്റിൽ ലഭ്യമാക്കുന്നത് വെറും വിവരങ്ങൾക്കായാണ്. കണക്കുകൾ ശരിയാക്കാൻ എല്ലാ ശ്രമങ്ങളും നടത്തിയിട്ടുണ്ടെങ്കിലും, ഇതിൽ കാണുന്ന ഫൈനുകൾ സ്ഥാപനത്തിന്റെ ഔദ്യോഗിക നയങ്ങൾക്കോ കൃത്യമായ കണക്കുകളേക്കാളോ വ്യത്യസ്തമായിരിക്കാം. ഫൈനിന്റെ അന്തിമ തുകയും തീയതിയും സ്ഥിരീകഗരിക്കാൻ ഉപയോക്താക്കൾ ലൈബ്രറിയുമായി ബന്ധപ്പെടേണ്ടതാണ്. ഈ കാൽക്കുലേറ്ററിന്റെ ഉപയോഗത്തിൽ ഉണ്ടാകാവുന്ന തെറ്റുകൾക്കും നഷ്ടങ്ങൾക്കും ഡെവലപ്പർമാരും ഹോസ്റ്റിംഗ് സ്ഥാപനവും ഉത്തരവാദികളല്ല. കണക്കുകൂട്ടൽ ചരിത്രം ചരിത്രം മായ്ക്കുക Chat with Me",
   "links": [
    "https://tituslibrary.weebly.com/",
    "https://tituslibrary.weebly.com/bed.html",
@@ -3492,15 +3621,18 @@
    "https://tituslibrary.weebly.com/syllabi.html",
    "https://tituslibrary.weebly.com/toolsmadebyme.html"
   ],
-  "resources": {},
-  "hash": "c6afe23f6cf774f03051903c609682570007c0b666fff4621cab1393217cf70c",
+  "resources": {
+   "http://wa.me/9496177148": "9496177148",
+   "https://t.me/josephithomas": "Chat with Me"
+  },
+  "hash": "1bc208fa6290de187e58a0f9bf850a71ec3a5d2090be763b258d21c99b1ca795",
   "etag": null,
-  "modified": "Wed, 30 Dec 2026 09:14:40 GMT",
+  "modified": "Wed, 30 Dec 2026 18:57:37 GMT",
   "missing": 0
  },
  "https://tituslibrary.weebly.com/xmlconverter4articles": {
   "title": "XML Converter for journal articles",
-  "content": "CSV Citation to Word XML Converter CSV Citation to Word XML Converter Upload a CSV file with rows in the format: \"Year\",\"Authors (Year). Title. Journal, Volume(Issue), Pages.\" The program parses journal article citations and converts them to Word XML. Convert to Word XML Clear Download XML",
+  "content": "CSV Citation to Word XML Converter CSV Citation to Word XML Converter Upload a CSV file with rows in the format: \"Year\",\"Authors (Year). Title. Journal, Volume(Issue), Pages.\" The program parses journal article citations and converts them to Word XML. Convert to Word XML Clear Download XML Chat with Me",
   "links": [
    "https://tituslibrary.weebly.com/",
    "https://tituslibrary.weebly.com/bed.html",
@@ -3514,10 +3646,13 @@
    "https://tituslibrary.weebly.com/syllabi.html",
    "https://tituslibrary.weebly.com/toolsmadebyme.html"
   ],
-  "resources": {},
-  "hash": "fbc75663071cf587c52099d45d0fcbeb0f87bc139b165463e3aa4c413e5eb68d",
+  "resources": {
+   "http://wa.me/9496177148": "9496177148",
+   "https://t.me/josephithomas": "Chat with Me"
+  },
+  "hash": "8bd939bf79daa6f3a61a94adf13e2c074c5c3c21d5cbdea7a637a0163fe2f14f",
   "etag": null,
-  "modified": "Wed, 30 Dec 2026 09:14:54 GMT",
+  "modified": "Wed, 30 Dec 2026 18:57:29 GMT",
   "missing": 0
  }
 }
