@@ -8,7 +8,7 @@ from bs4 import BeautifulSoup
 
 BASE = "https://tituslibrary.weebly.com/"
 HOST = urlsplit(BASE).netloc
-FILES = (".pdf", ".doc", ".docx", ".ppt", ".pptx", ".xls", ".xlsx", ".exe", ".zip", ".rar", ".py")
+FILES = (".pdf", ".doc", ".docx", ".ppt", ".pptx", ".xls", ".xlsx", ".exe", ".zip", ".rar", ".py", ".csv")
 ASSETS = FILES + (".jpg", ".jpeg", ".png", ".gif", ".mp3", ".mp4", ".css", ".js", ".xml")
 SKIP_HOSTS = ("weebly.com", "editmysite.com", "facebook.com", "twitter.com", "instagram.com",
               "whatsapp.net", "telegram.org", "google.com", "youtube.com", "youtu.be")
