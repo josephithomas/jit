@@ -33,7 +33,7 @@ def update(old, fetch=crawler.fetch, delay=0.0):
     linked = set(queue[:len(queue) - len(old)])
     while queue and len(seen) < MAX_PAGES:
         url = queue.pop(0)
-        if url in seen:
+        if url in seen or not crawler.normalize(url):
             continue
         seen.add(url)
         prev = old.get(url)
