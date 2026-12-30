@@ -1,0 +1,35 @@
+name: Auto-Update Library Knowledge Base
+
+on:
+  schedule:
+    - cron: '0 */6 * * *'   # every 6 hours (safer than every 15 min)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-kb:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: pip install beautifulsoup4
+
+      - name: Run indexer
+        run: python library_bot/indexer.py
+
+      - name: Commit updated knowledge
+        run: |
+          git config user.name "Library Bot"
+          git config user.email "library-bot@users.noreply.github.com"
+          git add library_bot/knowledge.json
+          git diff --quiet && git diff --staged --quiet || (
+            git commit -m "chore(library-bot): update website index [skip ci]" &&
+            git push
+          )
