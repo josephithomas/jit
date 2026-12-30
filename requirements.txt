@@ -2,3 +2,6 @@
 # Per-app runtime dependencies live in apps/<app>/requirements.txt.
 pytest
 flake8
+beautifulsoup4
+fastapi
+httpx

@@ -56,10 +56,9 @@ All agents built with this framework tap into generous, zero-cost API tiers with
 | Provider | Free Models Included | Free Allowance / Rate Limits | Best Use Case |
 | :--- | :--- | :--- | :--- |
 | **FreeLLMAPI (recommended)** | 1,313 endpoints from 87 providers | Aggregated free tiers (~10.1B tokens/mo) | Vibe coding, multi-harness agents, smart routing |
-| **Google AI Studio (Gemini)** | `gemini-2.0-flash`, `gemini-1.5-flash`, `gemini-1.5-pro` | **15 RPM**, 1,000,000 TPM, 1,500 requests/day free | Complex reasoning, massive context (1M+ tokens), multimodal |
-| **GroqCloud** | `llama-3.3-70b-versatile`, `llama-3.1-8b-instant`, `gemma2-9b-it` | **30 RPM**, 14,400 requests/day free, 300+ tok/s | Lightning-fast background tool loops & instant responses |
-| **OpenRouter Free Tier** | `deepseek/deepseek-r1:free`, `meta-llama/llama-3.3-70b-instruct:free`, `mistralai/mistral-7b:free` | **200 requests/day** on all `:free` models | Frontier reasoning (DeepSeek R1) & diverse open models |
-| **GitHub Models** | `gpt-4o-mini`, `Phi-3.5-mini-instruct`, `meta-llama-3.1-70b` | **150 requests/day** free with standard GitHub PAT | Safe, OpenAI-compatible enterprise coding agents |
+| **Google AI Studio (Gemini)** | `gemini-3.6-flash` | **15 RPM**, 1,000,000 TPM, 1,500 requests/day free | Complex reasoning, massive context (1M+ tokens), multimodal |
+| **GroqCloud** | `openai/gpt-oss-120b` | Limits change; check the Groq console | Lightning-fast background tool loops & instant responses |
+| **OpenRouter Free Tier** | `openrouter/free` | **200 requests/day** on all `:free` models | Frontier reasoning (DeepSeek R1) & diverse open models |
 | **Hugging Face Serverless** | 100,000+ open-source models (Qwen, Mistral, Zephyr) | Generous community rate tier with free user token | Specialized domain agents, NLP, and code classifiers |
 | **Cloudflare Workers AI** | `deepseek-r1`, `llama-3.3-70b`, `whisper` | **10,000 free neurons/day** | Serverless edge background execution |
 | **Local Ollama / LLaMA.cpp** | Any local GGUF model (`llama3.2`, `qwen2.5-coder`, `mistral`) | **100% Free, infinite tokens, zero telemetry, offline** | Standalone offline Windows software |
@@ -102,7 +101,7 @@ agent_core/
 
 ### Key Capabilities
 - **FreeLLMAPI-first routing**: One OpenAI-compatible endpoint that already aggregates dozens of free providers.
-- **Automatic Fallback Routing**: If FreeLLMAPI is unavailable, the router falls through to Groq → OpenRouter → GitHub Models → Gemini → local Ollama. The agent neverhalts.
+- **Automatic Fallback Routing**: If FreeLLMAPI is unavailable, the router falls through to Groq → OpenRouter → Gemini → local Ollama. The agent neverhalts.
 - **Persistent State**: Execution history, learned micro-skills, and goals are stored in local JSON/SQLite to survive reboots.
 - **Background Daemon Mode**: Runs in a separate daemon thread without blocking host applications or freezing the OS.
 - **Extensible Tool Registry**: Add custom file, network, OS, or calculation tools with a single line: `agent.register_tool(name, func)`.

@@ -2,12 +2,11 @@
 
 Supports seamless failover across:
 0. FreeLLMAPI (local/self-hosted gateway — 87 free providers, 1,313 endpoints, smart routing)
-1. GroqCloud (Free Tier: Llama 3.3 70B, Llama 3.1 8B, Gemma 2)
-2. Google AI Studio / Gemini (Free Tier: Gemini 2.0 Flash, 1.5 Flash)
-3. OpenRouter Free Tier (deepseek/deepseek-r1:free, llama-3.3-70b:free)
-4. GitHub Models (Free Tier via personal access token: gpt-4o-mini, phi-3.5)
-5. Hugging Face Serverless API (Free Tier)
-6. Local Ollama (100% offline, zero-token cost fallback)
+1. GroqCloud (Free Tier: gpt-oss-120b)
+2. Google AI Studio / Gemini (Free Tier: Gemini 3.6 Flash)
+3. OpenRouter Free Tier (openrouter/free)
+4. Hugging Face Serverless API (Free Tier)
+5. Local Ollama (100% offline, zero-token cost fallback)
 
 FreeLLMAPI (https://github.com/tashfeenahmed/freellmapi) is the recommended
 primary gateway for vibe coding. Point coding agents at it with:
@@ -47,28 +46,21 @@ class FreeAIProviderRouter:
                 "name": "Groq",
                 "env_key": "GROQ_API_KEY",
                 "url": "https://api.groq.com/openai/v1/chat/completions",
-                "default_model": "llama-3.3-70b-versatile",
+                "default_model": os.environ.get("GROQ_MODEL", "openai/gpt-oss-120b"),
                 "type": "openai_compatible",
             },
             {
                 "name": "OpenRouter_Free",
                 "env_key": "OPENROUTER_API_KEY",
                 "url": "https://openrouter.ai/api/v1/chat/completions",
-                "default_model": "meta-llama/llama-3.3-70b-instruct:free",
-                "type": "openai_compatible",
-            },
-            {
-                "name": "GitHub_Models",
-                "env_key": "GITHUB_TOKEN",
-                "url": "https://models.inference.ai.azure.com/chat/completions",
-                "default_model": "gpt-4o-mini",
+                "default_model": os.environ.get("OPENROUTER_MODEL", "openrouter/free"),
                 "type": "openai_compatible",
             },
             {
                 "name": "Gemini_Free",
                 "env_key": "GEMINI_API_KEY",
                 "url": "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={key}",
-                "default_model": "gemini-2.0-flash",
+                "default_model": os.environ.get("GEMINI_MODEL", "gemini-3.6-flash"),
                 "type": "gemini_native",
             },
             {
