@@ -25,6 +25,10 @@
     }).then(function (d) { items = d; return d; });
     return load.then(function (all) {
       var qs = words(q);
+            if (!qs.length && /library/i.test(q)) {
+        var home = all.filter(function (i) { return i.type === "page" && /\/library\.html$/.test(i.url); })[0];
+        if (home) return { answer: home.content.slice(0, 500) + "…", sources: [home] };
+      }
       var found = all.map(function (i) {
         var t = words(i.title), c = words(i.content), score = 0, matched = 0;
         qs.forEach(function (w) {
